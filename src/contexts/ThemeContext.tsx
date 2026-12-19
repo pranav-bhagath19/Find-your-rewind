@@ -10,20 +10,21 @@ export const ThemeContext = createContext<{
 } | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>(() => {
+    const stored = localStorage.getItem(THEME_KEY) as Theme | null;
+    if (stored === 'light' || stored === 'dark') return stored;
+    return 'dark';
+  });
 
   useEffect(() => {
-    const stored = localStorage.getItem(THEME_KEY) as Theme | null;
-    const next: Theme = stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(next);
-    document.documentElement.classList.toggle('dark', next === 'dark');
-  }, []);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.toggle('light', theme === 'light');
+  }, [theme]);
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     localStorage.setItem(THEME_KEY, next);
-    document.documentElement.classList.toggle('dark', next === 'dark');
   };
 
   return (

@@ -1,175 +1,133 @@
 @import "tailwindcss";
 
-/* Fathom Design System - All Rewinds rebrand */
-
-/* Fonts */
-@font-face {
-  font-family: 'Sora';
-  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-light.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Sora';
-  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Sora';
-  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-medium.woff2') format('woff2');
-  font-weight: 500 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rounds';
-  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/rounds.ttf') format('truetype');
-  font-weight: 500;
-  font-display: swap;
-}
+/* Axiom Design System - All Rewinds */
 
 @theme {
-  /* Colors - Fathom palette */
-  --color-bg: #000000;
-  --color-bg-elevated: #191919;
-  --color-fg: #faf5f5;
-  --color-muted: #b7b7b7;
-  --color-border: #ffffffbf;
-  --color-border-subtle: #ffffff1f;
-  --color-border-hover: #ffffff33;
+  /* Colors - Axiom dark-first palette */
+  --color-bg: #090909;
+  --color-bg-elevated: #111111;
+  --color-surface-hover: #1a1a1a;
+  --color-fg: #fafafa;
+  --color-muted: #a1a1a1;
+  --color-subtle: #787878;
+  --color-border: #242424;
+  --color-border-subtle: #181818;
+  --color-border-hover: #363636;
 
-  --color-accent: #00beff;
-  --color-accent-hover: #00a3e0;
-  --color-accent-text: #000000;
+  --color-accent: #da5c2b;
+  --color-accent-hover: #e86b3a;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: rgba(218, 92, 43, 0.16);
 
-  --color-accent-pink: #ffa8bb;
-  --color-accent-pink-hover: #ff8fa5;
+  --color-badge-bg: rgba(218, 92, 43, 0.14);
+  --color-badge-text: #f08c65;
 
-  --color-yellow: #fff58c;
-  --color-yellow-hover: #ffe870;
-  --color-yellow-text: #000000;
-
-  --color-gradient-start: #9600ff;
-  --color-gradient-end: #ffa8bb;
-
-  --color-badge-bg: #6a6744;
-  --color-badge-text: #fff4aa;
-
-  --color-card-bg: rgba(255, 255, 255, 0.05);
-  --color-card-hover: rgba(255, 255, 255, 0.07);
-  --color-featured-bg: rgba(255, 255, 255, 0.05);
-
-  --color-overlay: rgba(0, 0, 0, 0.7);
-  --color-glow-start: rgba(0, 190, 255, 0.5);
-  --color-glow-end: rgba(0, 0, 0, 0.2);
-
-  --color-focus: #4d65ff;
+  --color-card: #0f0f0f;
+  --color-card-bg: #0f0f0f;
+  --color-card-hover: #161616;
+  --color-overlay: rgba(9, 9, 9, 0.78);
+  --color-focus: #da5c2b;
 
   /* Radii */
-  --radius-button: 56px;
-  --radius-button-sm: 8px;
+  --radius-button: 6px;
+  --radius-button-sm: 4px;
   --radius-card: 8px;
-  --radius-panel: 30px;
-  --radius-modal: 6px;
-  --radius-badge: 1px;
+  --radius-panel: 8px;
+  --radius-badge: 4px;
+  --radius-progress: 9999px;
 
   /* Shadows */
-  --shadow-glow: inset 0 2px 8px #ffffff29;
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-dropdown: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.5);
-
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 40px;
-  --space-3xl: 48px;
-  --space-4xl: 64px;
-  --space-5xl: 80px;
-  --space-6xl: 96px;
-  --space-7xl: 128px;
-
-  /* Container */
-  --container-max: 1440px;
-  --container-wide: 1552px;
-  --nav-height: 89px;
-  --announcement-height: 60px;
+  --shadow-card: 0 0 0 1px rgba(250, 250, 250, 0.08);
+  --shadow-card-hover: 0 0 0 1px rgba(250, 250, 250, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-dropdown: 0 0 0 1px rgba(250, 250, 250, 0.1), 0 10px 40px 10px rgba(9, 9, 9, 0.7);
 
   /* Fonts */
-  --font-sans: 'Sora', Arial, sans-serif;
-  --font-display: 'Rounds', Arial, sans-serif;
+  --font-sans: 'Geist', Arial, sans-serif;
+  --font-display: 'Geist', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Font sizes */
-  --text-xs: 11.6px;
-  --text-sm: 13.24px;
-  --text-base: 14.68px;
-  --text-lg: 17.4px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
   --text-xl: 20px;
-  --text-2xl: 26px;
+  --text-2xl: 24px;
   --text-3xl: 32px;
-  --text-4xl: 48px;
-  --text-5xl: 64px;
-  --text-6xl: 78.4px;
+  --text-4xl: 44px;
+  --text-5xl: 56px;
 
   /* Line heights */
   --leading-tight: 1.1;
-  --leading-snug: 1.2;
-  --leading-normal: 1.3;
-  --leading-relaxed: 1.5;
-
-  /* Letter spacing */
-  --tracking-tight: -2.5px;
-  --tracking-normal: -0.28px;
-  --tracking-wide: 0.18px;
+  --leading-snug: 1.25;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.55;
 
   /* Transitions */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-
-  /* Durations */
-  --duration-fast: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
   --duration-normal: 200ms;
-  --duration-slow: 260ms;
-  --duration-slower: 350ms;
-  --duration-slowest: 600ms;
-  --duration-shine: 2s;
-
-  /* Z-index */
-  --z-nav: 10;
-  --z-mega: 20;
-  --z-modal: 100;
+  --duration-slow: 350ms;
 }
 
-/* Dark mode - Fathom is primarily dark, but we support light mode too */
+/* Light theme derived from Axiom palette */
 .light {
-  --color-bg: #faf5f5;
+  --color-bg: #fafafa;
   --color-bg-elevated: #ffffff;
-  --color-fg: #000000;
-  --color-muted: #6a6a6a;
-  --color-border: #000000bf;
-  --color-border-subtle: #0000001f;
-  --color-border-hover: #00000033;
-  --color-accent: #0066cc;
-  --color-accent-hover: #0052a3;
+  --color-surface-hover: #f0f0f0;
+  --color-fg: #090909;
+  --color-muted: #555555;
+  --color-subtle: #737373;
+  --color-border: #e2e2e2;
+  --color-border-subtle: #ededed;
+  --color-border-hover: #cccccc;
+  --color-accent: #da5c2b;
+  --color-accent-hover: #c24d20;
   --color-accent-text: #ffffff;
-  --color-accent-pink: #cc3366;
-  --color-accent-pink-hover: #b32a58;
-  --color-yellow: #cc9900;
-  --color-yellow-hover: #b38800;
-  --color-yellow-text: #ffffff;
-  --color-gradient-start: #6600cc;
-  --color-gradient-end: #cc3366;
-  --color-card-bg: rgba(0, 0, 0, 0.05);
-  --color-card-hover: rgba(0, 0, 0, 0.07);
-  --color-featured-bg: rgba(0, 0, 0, 0.03);
-  --color-overlay: rgba(255, 255, 255, 0.9);
-  --color-glow-start: rgba(0, 102, 204, 0.3);
-  --color-glow-end: rgba(255, 255, 255, 0.5);
-  --color-focus: #4d65ff;
+  --color-accent-soft: rgba(218, 92, 43, 0.12);
+  --color-badge-bg: rgba(218, 92, 43, 0.1);
+  --color-badge-text: #b84216;
+  --color-card: #ffffff;
+  --color-card-bg: #ffffff;
+  --color-card-hover: #f5f5f5;
+  --color-overlay: rgba(250, 250, 250, 0.85);
+  --color-focus: #da5c2b;
+  --shadow-card: 0 0 0 1px rgba(9, 9, 9, 0.08);
+  --shadow-card-hover: 0 0 0 1px rgba(9, 9, 9, 0.16), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Light theme overrides for scoped Axiom sections */
+.light .navigation-root .site-header,
+.light .navigation-root .dropdown,
+.light .navigation-root .mobile-dialog {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+.light .navigation-root .desktop-nav a,
+.light .navigation-root .desktop-nav button,
+.light .navigation-root .item-desc {
+  color: var(--color-muted);
+}
+.light .navigation-root .desktop-nav a:hover,
+.light .navigation-root .desktop-nav button:hover,
+.light .navigation-root .desktop-nav button.active,
+.light .navigation-root .menu-item:hover,
+.light .navigation-root .signin:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-fg);
+}
+.light .machine-data-platform-hero-root,
+.light .customer-proof-root,
+.light .challenges-at-petabyte-scale-root,
+.light .no-data-left-behind-root,
+.light .public-query-playground-root,
+.light .compare-axiom-root,
+.light .final-signup-invitation-root,
+.light .footer-root {
+  background: var(--color-bg);
+  color: var(--color-fg);
 }
 
 @layer base {
@@ -181,6 +139,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -190,7 +149,6 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: var(--leading-relaxed);
-    letter-spacing: var(--tracking-normal);
   }
 
   button,
@@ -213,29 +171,9 @@
     text-decoration: none;
   }
 
-  p {
-    margin: 0;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    margin: 0;
-    font-weight: 300;
-    line-height: var(--leading-tight);
-    font-family: var(--font-sans);
-  }
-
-  strong {
-    font-weight: 500;
-  }
-
   :focus-visible {
     outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -247,25 +185,5 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-  }
-}
-
-/* Restore browser defaults inside scoped wrappers */
-@layer utilities {
-  .restore-defaults :where(ol, ul) {
-    list-style: revert;
-    margin: revert;
-    padding: revert;
-  }
-  .restore-defaults :where(h1, h2, h3, h4, h5, h6) {
-    margin: revert;
-    font-size: revert;
-    font-weight: revert;
-  }
-  .restore-defaults :where(img) {
-    max-width: revert;
-  }
-  .restore-defaults :where(p) {
-    margin: revert;
   }
 }
