@@ -1,0 +1,51 @@
+[
+  {
+    "path": "assets/slide-1.avif",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/slide-1.avif",
+    "size": 35458,
+    "sha256": "d14519842353a74bfb3b215732a31e2a85fedb0a501349b49d647a78e640fd8a",
+    "contentType": "image/avif"
+  },
+  {
+    "path": "assets/slide-2.avif",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/slide-2.avif",
+    "size": 38934,
+    "sha256": "78bbb30d5afee79c34aa669cd527d1ae8f96625ab773b3997a923a1fddf45eb2",
+    "contentType": "image/avif"
+  },
+  {
+    "path": "assets/slide-3.avif",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/slide-3.avif",
+    "size": 36598,
+    "sha256": "9cee1921180d90314d043f3e73c98eeab46c9abca132605917827854b4cd2ea4",
+    "contentType": "image/avif"
+  },
+  {
+    "path": "assets/slide-4.avif",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/slide-4.avif",
+    "size": 40580,
+    "sha256": "90e908bfb141cf946d3ed9ac0d73d79f59cfa47266bad1f541fcbc6afb268483",
+    "contentType": "image/avif"
+  },
+  {
+    "path": "assets/sora-light.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/sora-light.woff2",
+    "size": 25032,
+    "sha256": "538d6aa9fd546c0d621ac4fccba07913b4ebfb24128763de9c84eed63ccdc0a7",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/sora-medium.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/sora-medium.woff2",
+    "size": 25116,
+    "sha256": "8bf7601310b1312c20e03a2da462c9fbc966ebaf59bc3917081292d32bb1add9",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/sora-regular.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/c6a7e39b8a0d11dc04013b3266f01197537d87340546e5015b597d28d2877dd2/assets/sora-regular.woff2",
+    "size": 24400,
+    "sha256": "56e721889c3da1ad9d72dea8e6e4cfe2cd6807289db7a6541f28a27cc2bfd3ac",
+    "contentType": "font/woff2"
+  }
+]

@@ -1,81 +1,271 @@
 @import "tailwindcss";
 
-@theme {
-  /* Colors */
-  --color-bg: #ffffff;
-  --color-fg: #0f172a;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-accent-text: #ffffff;
-  --color-card: #ffffff;
-  --color-card-hover: #f8fafc;
-  --color-success: #16a34a;
+/* Fathom Design System - All Rewinds rebrand */
 
-  /* Radii */
-  --radius-card: 0.75rem;
-  --radius-button: 0.375rem;
-  --radius-badge: 9999px;
-  --radius-input: 0.375rem;
-  --radius-progress: 9999px;
-
-  /* Shadows */
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-card-hover:
-    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
-  /* Spacing */
-  --spacing-page: 1.5rem;
-
-  /* Fonts */
-  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
-
-  /* Font sizes */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-5xl: 3rem;
-
-  /* Line heights */
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
+/* Fonts */
+@font-face {
+  font-family: 'Sora';
+  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/sora-medium.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rounds';
+  src: url('https://assets.21st.dev/42nd/studio/3d23d1684eb83296c58bbec14128e4caa445d9fc3e0189b579dd2a54bba0d843/assets/rounds.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
 }
 
-.dark {
-  --color-bg: #0f172a;
-  --color-fg: #f1f5f9;
-  --color-muted: #94a3b8;
-  --color-border: #334155;
-  --color-accent: #60a5fa;
-  --color-accent-hover: #3b82f6;
-  --color-accent-text: #ffffff;
-  --color-card: #0f172a;
-  --color-card-hover: #1e293b;
-  --color-success: #34d399;
+@theme {
+  /* Colors - Fathom palette */
+  --color-bg: #000000;
+  --color-bg-elevated: #191919;
+  --color-fg: #faf5f5;
+  --color-muted: #b7b7b7;
+  --color-border: #ffffffbf;
+  --color-border-subtle: #ffffff1f;
+  --color-border-hover: #ffffff33;
 
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
-  --shadow-card-hover:
-    0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+  --color-accent: #00beff;
+  --color-accent-hover: #00a3e0;
+  --color-accent-text: #000000;
+
+  --color-accent-pink: #ffa8bb;
+  --color-accent-pink-hover: #ff8fa5;
+
+  --color-yellow: #fff58c;
+  --color-yellow-hover: #ffe870;
+  --color-yellow-text: #000000;
+
+  --color-gradient-start: #9600ff;
+  --color-gradient-end: #ffa8bb;
+
+  --color-badge-bg: #6a6744;
+  --color-badge-text: #fff4aa;
+
+  --color-card-bg: rgba(255, 255, 255, 0.05);
+  --color-card-hover: rgba(255, 255, 255, 0.07);
+  --color-featured-bg: rgba(255, 255, 255, 0.05);
+
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-glow-start: rgba(0, 190, 255, 0.5);
+  --color-glow-end: rgba(0, 0, 0, 0.2);
+
+  --color-focus: #4d65ff;
+
+  /* Radii */
+  --radius-button: 56px;
+  --radius-button-sm: 8px;
+  --radius-card: 8px;
+  --radius-panel: 30px;
+  --radius-modal: 6px;
+  --radius-badge: 1px;
+
+  /* Shadows */
+  --shadow-glow: inset 0 2px 8px #ffffff29;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-dropdown: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 80px;
+  --space-6xl: 96px;
+  --space-7xl: 128px;
+
+  /* Container */
+  --container-max: 1440px;
+  --container-wide: 1552px;
+  --nav-height: 89px;
+  --announcement-height: 60px;
+
+  /* Fonts */
+  --font-sans: 'Sora', Arial, sans-serif;
+  --font-display: 'Rounds', Arial, sans-serif;
+
+  /* Font sizes */
+  --text-xs: 11.6px;
+  --text-sm: 13.24px;
+  --text-base: 14.68px;
+  --text-lg: 17.4px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+  --text-6xl: 78.4px;
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.2;
+  --leading-normal: 1.3;
+  --leading-relaxed: 1.5;
+
+  /* Letter spacing */
+  --tracking-tight: -2.5px;
+  --tracking-normal: -0.28px;
+  --tracking-wide: 0.18px;
+
+  /* Transitions */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Durations */
+  --duration-fast: 180ms;
+  --duration-normal: 200ms;
+  --duration-slow: 260ms;
+  --duration-slower: 350ms;
+  --duration-slowest: 600ms;
+  --duration-shine: 2s;
+
+  /* Z-index */
+  --z-nav: 10;
+  --z-mega: 20;
+  --z-modal: 100;
+}
+
+/* Dark mode - Fathom is primarily dark, but we support light mode too */
+.light {
+  --color-bg: #faf5f5;
+  --color-bg-elevated: #ffffff;
+  --color-fg: #000000;
+  --color-muted: #6a6a6a;
+  --color-border: #000000bf;
+  --color-border-subtle: #0000001f;
+  --color-border-hover: #00000033;
+  --color-accent: #0066cc;
+  --color-accent-hover: #0052a3;
+  --color-accent-text: #ffffff;
+  --color-accent-pink: #cc3366;
+  --color-accent-pink-hover: #b32a58;
+  --color-yellow: #cc9900;
+  --color-yellow-hover: #b38800;
+  --color-yellow-text: #ffffff;
+  --color-gradient-start: #6600cc;
+  --color-gradient-end: #cc3366;
+  --color-card-bg: rgba(0, 0, 0, 0.05);
+  --color-card-hover: rgba(0, 0, 0, 0.07);
+  --color-featured-bg: rgba(0, 0, 0, 0.03);
+  --color-overlay: rgba(255, 255, 255, 0.9);
+  --color-glow-start: rgba(0, 102, 204, 0.3);
+  --color-glow-end: rgba(255, 255, 255, 0.5);
+  --color-focus: #4d65ff;
 }
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     margin: 0;
-    color: var(--color-fg);
     background: var(--color-bg);
+    color: var(--color-fg);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    letter-spacing: var(--tracking-normal);
   }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
   a {
     color: inherit;
-    text-decoration: underline;
+    text-decoration: none;
   }
-  button {
-    font-family: inherit;
+
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-weight: 300;
+    line-height: var(--leading-tight);
+    font-family: var(--font-sans);
+  }
+
+  strong {
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Restore browser defaults inside scoped wrappers */
+@layer utilities {
+  .restore-defaults :where(ol, ul) {
+    list-style: revert;
+    margin: revert;
+    padding: revert;
+  }
+  .restore-defaults :where(h1, h2, h3, h4, h5, h6) {
+    margin: revert;
+    font-size: revert;
+    font-weight: revert;
+  }
+  .restore-defaults :where(img) {
+    max-width: revert;
+  }
+  .restore-defaults :where(p) {
+    margin: revert;
   }
 }

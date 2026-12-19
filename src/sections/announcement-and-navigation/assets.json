@@ -1,0 +1,429 @@
+[
+  {
+    "path": "assets/asset-0.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-0.svg",
+    "size": 2221,
+    "sha256": "a31ffa5c1a57d51711814b5325dbf3268bfdffecfc0de84771ce06d151baad46",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-1.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-1.svg",
+    "size": 288,
+    "sha256": "c4cd6d35c64d3d778600e4f3075253674350604dc55e0b8605070b1a2f424837",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-10.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-10.svg",
+    "size": 401,
+    "sha256": "b985a7c8d2e018acd54c270592a6e91ce553018daf65659c8f863296aca2c6bc",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-11.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-11.svg",
+    "size": 835,
+    "sha256": "dff32dd1e97e91ae1acfd5525d75c12a230c68e4dc6fd77152d3a0a6e797eee1",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-12.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-12.svg",
+    "size": 604,
+    "sha256": "50760d51442de38a0ca01739490d09c015e2a322a81f5d8e373d90f9ec3fc3f1",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-13.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-13.svg",
+    "size": 1921,
+    "sha256": "871762159b190eed80e075b5ec3f1ae7c64da8b894c922b232745d1b0528046b",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-14.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-14.svg",
+    "size": 1921,
+    "sha256": "690f016d834acb540b4e6f53b2893809bff6ae3694a075a0121d3b01140fe797",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-15.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-15.svg",
+    "size": 2805,
+    "sha256": "f2277f67623183b6674f31daacc17bef99dfa3b773d99ca8f189a418ebd14348",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-16.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-16.svg",
+    "size": 1994,
+    "sha256": "461174253cc1e1805f35c2b9689655fbbd9602aa2aa2439f399ed987818a5f95",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-17.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-17.svg",
+    "size": 7438,
+    "sha256": "c782358c86d4ffd816fe90ba588d5152c8f75bec454c1d7f3cdda9f712269a87",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-18.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-18.svg",
+    "size": 7436,
+    "sha256": "d1c80576fc56d5c123eaaf9c18363017cf0b8d801285e489bc8d82e7aa95a90b",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-19.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-19.svg",
+    "size": 1858,
+    "sha256": "a606760b3b70ded7b7b9817e49c5cb5722eeaf36d8871c3b907250a9c6fd9282",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-2.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-2.svg",
+    "size": 1581,
+    "sha256": "b74ae6e318ad39abf491223caf9fdfbd7796d33639731d6c287165aab55166c5",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-20.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-20.svg",
+    "size": 1856,
+    "sha256": "6f10574056593b3b6a851180d37ae946838222cdf5462c81daac1fc9490e1455",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-21.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-21.svg",
+    "size": 2631,
+    "sha256": "be275a4a76f350acd638ec1ecb30f3925a436b2b7377db020e3d65a57830b65a",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-22.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-22.svg",
+    "size": 2631,
+    "sha256": "4a553760c8c03f07dfcd51d7af3671c3fee31d705cd67663618a6dfe2e69afe1",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-23.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-23.svg",
+    "size": 2586,
+    "sha256": "2de277753fc2e6fb90fd06ef6516c648abe45d1bde91fe4adfb7a89700ce294b",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-24.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-24.svg",
+    "size": 2710,
+    "sha256": "5ae2b1f053e05f83798260bbe590e689944df877c72c95344cf73d2d284fd261",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-25.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-25.svg",
+    "size": 1519,
+    "sha256": "d7b68bd09769fd63435cd7689fe70650b3f9a8e10f6ab78fd2751ecc1e6d74fe",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-26.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-26.svg",
+    "size": 1454,
+    "sha256": "f6af440a2ee470e1eceb59fba85577d04e65d31e17f3b783eac97cc97b076e7a",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-27.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-27.svg",
+    "size": 1359,
+    "sha256": "ccd2aec8f5f6e0ebf74a9c061967572cec68b73af9a809827ae55b9a8643132d",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-28.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-28.svg",
+    "size": 1285,
+    "sha256": "4f13b8ed2793a157525e9d25db6e6a4261610fb9f0c9fdb6dbc0d34dc1e5c08a",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-29.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-29.svg",
+    "size": 687,
+    "sha256": "f5d4dccb313278618d412afcfa27a49b8547eacf03d8d93ba9401d3a4bbb45ae",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-3.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-3.svg",
+    "size": 1582,
+    "sha256": "58a5989fccc270d55f45f587f165108dc127ad510afd8aeca7e822a70578caf9",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-30.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-30.svg",
+    "size": 614,
+    "sha256": "4f63fd085b23b9680c0dbd29e98607253c893775b213dec73e6f278e9cd29e5e",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-31.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-31.svg",
+    "size": 587,
+    "sha256": "cc5012dec7aca96a59a87f6d595833ab7f04c5a7cdd447889e3d79a30a724d40",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-32.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-32.svg",
+    "size": 518,
+    "sha256": "737f0f1d72d1d20bbfcfa0ebba71454f63ab164b876929263933ff7e3bcd69df",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-33.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-33.svg",
+    "size": 1120,
+    "sha256": "dc972fa2b066c05a508945593a31437d27267255e6117176d5bc366c1ccc0fc0",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-34.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-34.svg",
+    "size": 1047,
+    "sha256": "5c0bcd0f79cd8ffed3fd6bea9f5b5ca21a1e6f7d035bf95e610efcc52496f186",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-35.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-35.svg",
+    "size": 905,
+    "sha256": "6f53942afe44d34637aa77e2f33683e02a066f1e72ce1de68dc9400b171c8a6a",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-36.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-36.svg",
+    "size": 837,
+    "sha256": "45d4379f1b836475c7c6f31da7f044ca1ad36c3fcec86ef1ce1a38eaea566794",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-37.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-37.svg",
+    "size": 1907,
+    "sha256": "90e201cb879a7f6a2f9e0c46df61e87adacafe9cb6da2e2bda2f918d7c2dc1e1",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-38.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-38.svg",
+    "size": 1861,
+    "sha256": "ca89661eaba1cedcd7e9e8049951fdda7e9905b7fdc65471fd50bb4076998ca9",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-39.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-39.svg",
+    "size": 1600,
+    "sha256": "0d04d3c8e526447e289b642696a8da59d3e92f1243841d4c39ce734d65b5a1b3",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-4.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-4.svg",
+    "size": 460,
+    "sha256": "fbcf6422805e1b4be65000ebd37be9f6ac07f2fad95fd733001b6dd052772323",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-40.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-40.svg",
+    "size": 1537,
+    "sha256": "5e5c934e8b2fa37a572212fed228a22233536d01ad86f87332aa44a2c0253828",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-41.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-41.svg",
+    "size": 1780,
+    "sha256": "b4288236795d4bf91c1e55acc4b244c3070b978baa4703082230260a1e851888",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-42.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-42.svg",
+    "size": 1707,
+    "sha256": "b3868b4b0f04df73b6b3ba142d9ba8577fe885e16e42b17ea658bdd33f851787",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-43.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-43.svg",
+    "size": 4941,
+    "sha256": "5105138641c743536764741aedf2dd9f3d8367cf4debd6ba739852355b0891ba",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-44.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-44.svg",
+    "size": 4858,
+    "sha256": "93f0f689c2724150ceb0294ea00f0fa72c2c9195a9cc88ff7c0cc65f1993d8af",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-45.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-45.svg",
+    "size": 1535,
+    "sha256": "5b4b0dcd0508a546bf4ec6f36df814ebae6ac64db508d98e308d6570fb9ba1a2",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-46.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-46.svg",
+    "size": 1451,
+    "sha256": "fc0b4d9585ec4cf349d4b8445c35adec6ae77956613705e416b6e4f4e9658a42",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-47.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-47.svg",
+    "size": 3231,
+    "sha256": "f4e573d13e235f3928fa2404bc73137556375df9f5f2b01050b1f2dda01a2458",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-48.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-48.svg",
+    "size": 3158,
+    "sha256": "dd16c29040a7066c6d9bbb1efe1b16bf3870a7e06c2390dde28c64e2213c7452",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-49.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-49.svg",
+    "size": 1141,
+    "sha256": "86e4823bd4afc319b2cee3b6d8eb9df23fce2749f47dda419a10ae19fc3bcf0e",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-5.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-5.svg",
+    "size": 516,
+    "sha256": "d8d6cd5287cacfeaa40d81d5343f45ad13c089de1c278b5fc37c1bfa217a58c7",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-50.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-50.svg",
+    "size": 1070,
+    "sha256": "c253cfae102b004ba72ce8a82780d767a36c21158833d5b4435b7dbcf24d3ca0",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-51.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-51.svg",
+    "size": 1752,
+    "sha256": "1c67a29eb1c8ee7efc6efca0c931c4b0c457f96305d5d8e47cd7d0fcc9a3ea94",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-52.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-52.svg",
+    "size": 1679,
+    "sha256": "2f3285b52464ff66b6bd621b267a964b423bb17da21cb19a7e2f6cb11b6dee1b",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-53.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-53.svg",
+    "size": 706,
+    "sha256": "90f47a82877644114070c166dd032871f9371ffe8be08f2ec5ebd0528a6cd5d9",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-54.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-54.svg",
+    "size": 708,
+    "sha256": "3d31ebc3bd701f96fe36295276e0d09335e55fb6261b275f9c4d8fdc7d2164ea",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-55.png",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-55.png",
+    "size": 154669,
+    "sha256": "4bbcc8a32b8955c62abf2a7e401d0802c34e28d5a3ad3584cf4e9714eaf2ddda",
+    "contentType": "image/png"
+  },
+  {
+    "path": "assets/asset-56.png",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-56.png",
+    "size": 27383,
+    "sha256": "91b98eb4c1e5c62249a3f7f373180c5e5872e85554ac53cd431f0569b874b85f",
+    "contentType": "image/png"
+  },
+  {
+    "path": "assets/asset-57.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-57.woff2",
+    "size": 25032,
+    "sha256": "538d6aa9fd546c0d621ac4fccba07913b4ebfb24128763de9c84eed63ccdc0a7",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/asset-58.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-58.woff2",
+    "size": 24400,
+    "sha256": "56e721889c3da1ad9d72dea8e6e4cfe2cd6807289db7a6541f28a27cc2bfd3ac",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/asset-59.ttf",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-59.ttf",
+    "size": 105056,
+    "sha256": "90944ac01305ea79c35e84f035e8aca26e61eb0abf08e3de0d2c138d8009c11f",
+    "contentType": "font/ttf"
+  },
+  {
+    "path": "assets/asset-6.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-6.svg",
+    "size": 441,
+    "sha256": "082cc9e43fc8ea944d7055431c34a19f85a69906f63a47051b870005578b2708",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-60.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-60.woff2",
+    "size": 25116,
+    "sha256": "8bf7601310b1312c20e03a2da462c9fbc966ebaf59bc3917081292d32bb1add9",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/asset-7.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-7.svg",
+    "size": 443,
+    "sha256": "6285f14d3d52a204b0caa4edd3daada9c0a52e44ed25f7a48e6b295a959a2e23",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-8.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-8.svg",
+    "size": 3133,
+    "sha256": "ff6af24cb4f06a41986f8aaa4923ff0fdd4a43eb9acef3fe4c106d7d9473e5b7",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/asset-9.svg",
+    "url": "https://assets.21st.dev/42nd/studio/f175629120f450fe19bc4dba1456ca786e5ad7e238faa9d146eab8105892e1b4/assets/asset-9.svg",
+    "size": 632,
+    "sha256": "a6c271e56739106cedd4efdfe2dbde9f1ea8b749b3204aa81b4b0d2a3173ef0a",
+    "contentType": "image/svg+xml"
+  }
+]

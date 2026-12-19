@@ -1,0 +1,30 @@
+[
+  {
+    "path": "assets/fathom-logo.svg",
+    "url": "https://assets.21st.dev/42nd/studio/01cb2bd846dad0ea46704672659bd4a6d03889444f155d9831fa52e26eaf5981/assets/fathom-logo.svg",
+    "size": 2957,
+    "sha256": "0004d4cb2193bb7d6ac86a901ebec5a6dd9f3a2e5de2647c25c8c2ccb9ce6c97",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "path": "assets/sora-light.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/01cb2bd846dad0ea46704672659bd4a6d03889444f155d9831fa52e26eaf5981/assets/sora-light.woff2",
+    "size": 25032,
+    "sha256": "538d6aa9fd546c0d621ac4fccba07913b4ebfb24128763de9c84eed63ccdc0a7",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/sora-regular.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/01cb2bd846dad0ea46704672659bd4a6d03889444f155d9831fa52e26eaf5981/assets/sora-regular.woff2",
+    "size": 24400,
+    "sha256": "56e721889c3da1ad9d72dea8e6e4cfe2cd6807289db7a6541f28a27cc2bfd3ac",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/tt-rounds.ttf",
+    "url": "https://assets.21st.dev/42nd/studio/01cb2bd846dad0ea46704672659bd4a6d03889444f155d9831fa52e26eaf5981/assets/tt-rounds.ttf",
+    "size": 105056,
+    "sha256": "90944ac01305ea79c35e84f035e8aca26e61eb0abf08e3de0d2c138d8009c11f",
+    "contentType": "font/ttf"
+  }
+]

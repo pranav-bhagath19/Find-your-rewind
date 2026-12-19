@@ -1,0 +1,30 @@
+[
+  {
+    "path": "assets/rings.png",
+    "url": "https://assets.21st.dev/42nd/studio/148d1acfee8476aa41e3c00fde339a8eaabc9252c3f9d753c958dc5bb68d2f2a/assets/rings.png",
+    "size": 47605,
+    "sha256": "fb12ae83d42bcf7030fd1c95e6edc186269ef4deb7d4516e717fdec69719cd4b",
+    "contentType": "image/png"
+  },
+  {
+    "path": "assets/rounds-medium.ttf",
+    "url": "https://assets.21st.dev/42nd/studio/148d1acfee8476aa41e3c00fde339a8eaabc9252c3f9d753c958dc5bb68d2f2a/assets/rounds-medium.ttf",
+    "size": 105056,
+    "sha256": "90944ac01305ea79c35e84f035e8aca26e61eb0abf08e3de0d2c138d8009c11f",
+    "contentType": "font/ttf"
+  },
+  {
+    "path": "assets/sora-light.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/148d1acfee8476aa41e3c00fde339a8eaabc9252c3f9d753c958dc5bb68d2f2a/assets/sora-light.woff2",
+    "size": 25032,
+    "sha256": "538d6aa9fd546c0d621ac4fccba07913b4ebfb24128763de9c84eed63ccdc0a7",
+    "contentType": "font/woff2"
+  },
+  {
+    "path": "assets/sora-regular.woff2",
+    "url": "https://assets.21st.dev/42nd/studio/148d1acfee8476aa41e3c00fde339a8eaabc9252c3f9d753c958dc5bb68d2f2a/assets/sora-regular.woff2",
+    "size": 24400,
+    "sha256": "56e721889c3da1ad9d72dea8e6e4cfe2cd6807289db7a6541f28a27cc2bfd3ac",
+    "contentType": "font/woff2"
+  }
+]
