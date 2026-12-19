@@ -1,3 +1,4 @@
+import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 import { CATEGORIES, type Category } from '../types';
 
 interface Props {
@@ -5,10 +6,16 @@ interface Props {
 }
 
 export function CategoryBadge({ category }: Props) {
+  const color = CATEGORY_COLOR_VAR[category];
   return (
     <span
-      className="inline-flex items-center rounded-chip border border-border bg-surface px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-secondary"
-      style={{ fontFamily: 'var(--font-mono)' }}
+      className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border-2"
+      style={{
+        fontFamily: 'var(--font-label)',
+        borderColor: color,
+        color,
+        backgroundColor: 'var(--color-bg)',
+      }}
       aria-label={`Category: ${CATEGORIES[category]}`}
     >
       {CATEGORIES[category]}

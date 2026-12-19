@@ -19,6 +19,19 @@ interface Props {
   showSearchInToolbar?: boolean;
 }
 
+function PixelSadFace() {
+  return (
+    <svg width="48" height="48" viewBox="0 0 8 8" className="mx-auto" style={{ imageRendering: 'pixelated' }} aria-hidden="true">
+      <rect width="8" height="8" fill="#1C1C3A" />
+      <rect x="2" y="2" width="1" height="1" fill="#FACC15" />
+      <rect x="5" y="2" width="1" height="1" fill="#FACC15" />
+      <rect x="2" y="5" width="4" height="1" fill="#FF4D8D" />
+      <rect x="1" y="6" width="1" height="1" fill="#FF4D8D" />
+      <rect x="6" y="6" width="1" height="1" fill="#FF4D8D" />
+    </svg>
+  );
+}
+
 export function Finder({
   query,
   onQueryChange,
@@ -74,14 +87,14 @@ export function Finder({
   };
 
   return (
-    <section id="rewinds" className="py-12 sm:py-16" aria-labelledby="finder-heading">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+    <section id="rewinds" className="py-12" aria-labelledby="finder-heading">
+      <div className="max-w-[1200px] mx-auto px-4">
         <h2 id="finder-heading" className="sr-only">
-          Rewind directory
+          Rewind Finder
         </h2>
 
         {/* Toolbar */}
-        <div className="rounded-card border border-border bg-surface p-4 mb-6 flex flex-col gap-4">
+        <div className="border-4 border-border-bright bg-panel p-4 mb-8 pixel-shadow flex flex-col gap-4">
           {showSearchInToolbar && (
             <div className="max-w-md">
               <SearchBox value={query} onChange={onQueryChange} />
@@ -97,8 +110,8 @@ export function Finder({
                 totalCount={allRewinds.length}
               />
             ) : (
-              <div className="text-sm text-secondary">
-                Showing <span className="text-fg font-medium">{CATEGORIES[fixedCategory]}</span>
+              <div className="text-xs uppercase text-cyan" style={{ fontFamily: 'var(--font-label)' }}>
+                SECTOR: {CATEGORIES[fixedCategory]}
               </div>
             )}
 
@@ -106,8 +119,8 @@ export function Finder({
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="sort-rewinds"
-                  className="text-xs text-muted"
-                  style={{ fontFamily: 'var(--font-mono)' }}
+                  className="text-[11px] uppercase text-secondary"
+                  style={{ fontFamily: 'var(--font-label)' }}
                 >
                   SORT
                 </label>
@@ -115,7 +128,7 @@ export function Finder({
                   id="sort-rewinds"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="rounded-input border border-border bg-bg px-2.5 py-1.5 text-xs font-medium text-fg hover:border-border-hover focus:outline-none focus:ring-2 focus:ring-accent transition"
+                  className="border-2 border-border-bright bg-bg px-2.5 py-1.5 text-xs text-fg"
                 >
                   <option value="newest">Newest</option>
                   <option value="az">A–Z</option>
@@ -127,29 +140,22 @@ export function Finder({
                 role="switch"
                 aria-checked={hideVisited}
                 onClick={() => setHideVisited((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-input border border-border bg-bg px-3 py-1.5 text-xs font-medium text-secondary hover:text-fg hover:border-border-hover transition"
+                className="pixel-btn inline-flex items-center gap-2 border-2 border-border-bright px-3 py-1.5 text-[11px] uppercase"
+                style={{
+                  fontFamily: 'var(--font-label)',
+                  backgroundColor: hideVisited ? 'var(--color-yellow)' : 'var(--color-bg)',
+                  color: hideVisited ? 'var(--color-bg)' : 'var(--color-fg)',
+                }}
               >
-                <span
-                  className={`relative inline-flex w-7 h-4 items-center rounded-chip transition-colors duration-150 ${
-                    hideVisited ? 'bg-accent' : 'bg-surface-raised border border-border-hover'
-                  }`}
-                  aria-hidden="true"
-                >
-                  <span
-                    className={`inline-block w-2.5 h-2.5 rounded-full bg-fg transition-transform duration-150 ${
-                      hideVisited ? 'translate-x-3.5' : 'translate-x-0.5'
-                    }`}
-                  />
-                </span>
-                <span>Hide visited</span>
+                <span>HIDE VISITED: {hideVisited ? 'ON' : 'OFF'}</span>
               </button>
 
               <span
-                className="text-xs text-muted pl-1"
-                style={{ fontFamily: 'var(--font-mono)' }}
+                className="text-xs text-secondary uppercase"
+                style={{ fontFamily: 'var(--font-label)' }}
                 aria-live="polite"
               >
-                {filtered.length} / {baseTotal}
+                {filtered.length}/{baseTotal}
               </span>
             </div>
           </div>
@@ -157,32 +163,43 @@ export function Finder({
 
         {/* Grid or Empty State */}
         {filtered.length === 0 ? (
-          <div className="rounded-card border border-border bg-surface py-16 px-6 text-center">
-            <p className="text-base font-medium text-fg">No rewinds match your current filters.</p>
-            <p className="mt-1 text-sm text-secondary">
-              Try a different search term or reset your active filters.
+          <div className="border-4 border-magenta bg-panel py-14 px-6 text-center pixel-shadow space-y-4">
+            <PixelSadFace />
+            <h3
+              className="text-base sm:text-lg text-magenta"
+              style={{ fontFamily: 'var(--font-pixel)' }}
+            >
+              NO RESULTS FOUND
+            </h3>
+            <p className="text-sm text-secondary">
+              Try another search term or clear your active filters.
             </p>
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 inline-flex items-center rounded-button bg-accent px-4 py-2 text-xs font-medium text-accent-text hover:bg-accent-hover transition duration-150"
+              className="pixel-btn inline-flex items-center px-4 py-2.5 bg-cyan text-bg border-2 border-border-bright text-xs"
+              style={{ fontFamily: 'var(--font-pixel)' }}
             >
-              Clear filters
+              CLEAR FILTERS
             </button>
           </div>
         ) : (
           <motion.ul
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0"
             role="list"
           >
             {filtered.map((r, idx) => (
               <motion.li
                 key={r.id}
                 layout
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, delay: Math.min(idx * 0.04, 0.24) }}
+                transition={{
+                  duration: 0.25,
+                  ease: [0, 0, 1, 1],
+                  delay: Math.min(idx * 0.04, 0.24),
+                }}
               >
                 <Card rewind={r} />
               </motion.li>

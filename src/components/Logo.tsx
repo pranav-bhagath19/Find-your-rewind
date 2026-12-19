@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
+import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
+import type { Category } from '../types';
 
 interface Props {
   url: string;
   name: string;
   logo?: string;
+  category?: Category;
   size?: number;
   className?: string;
 }
@@ -22,33 +25,16 @@ function getInitial(name: string): string {
   return (clean[0] || name[0] || 'R').toUpperCase();
 }
 
-const GRADIENTS = [
-  'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
-  'linear-gradient(135deg, #6366F1 0%, #4338CA 100%)',
-  'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)',
-  'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)',
-  'linear-gradient(135deg, #10B981 0%, #047857 100%)',
-  'linear-gradient(135deg, #F59E0B 0%, #B45309 100%)',
-];
-
-function hashGradient(str: string): string {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = str.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return GRADIENTS[Math.abs(hash) % GRADIENTS.length];
-}
-
-export function Logo({ url, name, logo, size = 56, className = '' }: Props) {
+export function Logo({ url, name, logo, category = 'other', size = 64, className = '' }: Props) {
   const domain = getDomain(url);
   const customSrc = logo && logo.trim() ? logo : null;
-  const faviconSrc = !customSrc && domain && url !== '#'
-    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
-    : null;
-  const candidateSrc = customSrc ?? faviconSrc;
+  const faviconSrc =
+    !customSrc && domain && url !== '#'
+      ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
+      : null;
 
   const [loadedSrc, setLoadedSrc] = useState<string | null>(customSrc);
-  const [failed, setFailed] = useState(!candidateSrc);
+  const [failed, setFailed] = useState(!customSrc && !faviconSrc);
 
   useEffect(() => {
     if (customSrc) {
@@ -84,13 +70,14 @@ export function Logo({ url, name, logo, size = 56, className = '' }: Props) {
   if (failed || !loadedSrc) {
     return (
       <div
-        className={`shrink-0 flex items-center justify-center rounded-[12px] text-fg font-bold select-none ${className}`}
+        className={`shrink-0 flex items-center justify-center border-4 border-border-bright pixel-shadow select-none ${className}`}
         style={{
           width: size,
           height: size,
-          background: hashGradient(name),
-          fontSize: Math.round(size * 0.4),
-          letterSpacing: '-0.02em',
+          backgroundColor: CATEGORY_COLOR_VAR[category],
+          color: 'var(--color-bg)',
+          fontFamily: 'var(--font-pixel)',
+          fontSize: Math.max(16, Math.round(size * 0.36)),
         }}
         aria-hidden="true"
       >
@@ -101,7 +88,7 @@ export function Logo({ url, name, logo, size = 56, className = '' }: Props) {
 
   return (
     <div
-      className={`shrink-0 flex items-center justify-center rounded-[12px] bg-logo-tile p-2 ${className}`}
+      className={`shrink-0 flex items-center justify-center bg-logo-tile border-4 border-border-bright p-2 pixel-shadow ${className}`}
       style={{ width: size, height: size }}
     >
       <img

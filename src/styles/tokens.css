@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #09090B;
-  --color-surface: #111114;
-  --color-surface-raised: #17171B;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.16);
+  --color-bg: #0B0B14;
+  --color-panel: #14142B;
+  --color-panel-raised: #1C1C3A;
+  --color-border: #3A3A66;
+  --color-border-bright: rgba(255, 255, 255, 0.9);
 
-  --color-fg: #FAFAFA;
-  --color-secondary: #A1A1AA;
-  --color-muted: #71717A;
+  --color-fg: #F4F4FF;
+  --color-secondary: #A5A5CC;
+  --color-muted: #6E6E99;
 
-  --color-accent: #8B5CF6;
-  --color-accent-hover: #7C3AED;
-  --color-accent-soft: rgba(139, 92, 246, 0.14);
-  --color-accent-glow: rgba(139, 92, 246, 0.28);
-  --color-accent-text: #FAFAFA;
+  --color-magenta: #FF4D8D;
+  --color-cyan: #22D3EE;
+  --color-yellow: #FACC15;
+  --color-green: #4ADE80;
+  --color-orange: #FB923C;
+  --color-violet: #A78BFA;
+
+  --color-cat-dev-tools: #22D3EE;
+  --color-cat-ai: #FF4D8D;
+  --color-cat-learning: #FACC15;
+  --color-cat-finance: #4ADE80;
+  --color-cat-media: #FB923C;
+  --color-cat-other: #A78BFA;
 
   --color-logo-tile: #FFFFFF;
+  --color-shadow: #000000;
 
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-label: 'Silkscreen', monospace;
+  --font-body: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 12px;
-  --radius-button: 8px;
-  --radius-input: 8px;
-  --radius-chip: 999px;
+  --radius-none: 0px;
 }
 
 @layer base {
@@ -33,13 +40,11 @@
   *::before,
   *::after {
     box-sizing: border-box;
+    border-radius: 0 !important;
   }
 
   html {
     color-scheme: dark;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
 
@@ -47,17 +52,10 @@
     margin: 0;
     background-color: var(--color-bg);
     color: var(--color-fg);
-    font-family: var(--font-sans);
-    font-size: 15px;
+    font-family: var(--font-body);
+    font-size: 14px;
     line-height: 1.6;
     overflow-x: hidden;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    letter-spacing: -0.025em;
   }
 
   button,
@@ -78,7 +76,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-yellow) !important;
     outline-offset: 2px;
   }
 
@@ -94,39 +92,93 @@
   }
 }
 
-/* Background dot grid + subtle noise */
-.bg-grid-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Pixel utilities */
+.pixel-shadow {
+  box-shadow: 4px 4px 0 var(--color-shadow);
 }
 
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+.pixel-shadow-lg {
+  box-shadow: 6px 6px 0 var(--color-shadow);
 }
 
-.hero-radial-glow {
-  background: radial-gradient(ellipse 65% 50% at 50% 0%, var(--color-accent-glow), transparent 70%);
+.pixel-btn {
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  transition: transform 100ms steps(2), box-shadow 100ms steps(2), background-color 100ms steps(2);
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-shadow);
+}
+
+/* Pixel grid background */
+.bg-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(58, 58, 102, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 58, 102, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Optional CRT scanlines at 3% opacity */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines {
+    display: none;
   }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
-.animate-marquee {
-  animation: marquee-scroll 38s linear infinite;
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-.animate-marquee:hover {
+.animate-pixel-blink {
+  animation: pixel-blink 1s steps(1) infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.pixel-star {
+  animation: star-twinkle 2.8s steps(3) infinite;
+}
+
+@keyframes pixel-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-pixel-marquee {
+  animation: pixel-marquee 36s linear infinite;
+}
+
+.animate-pixel-marquee:hover {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-pixel-marquee {
     animation: none;
   }
+}
+
+/* Konami rainbow easter egg */
+@keyframes konami-rainbow {
+  0% { filter: hue-rotate(0deg) saturate(1.25); }
+  100% { filter: hue-rotate(360deg) saturate(1.25); }
+}
+
+.konami-active {
+  animation: konami-rainbow 2s linear infinite;
 }

@@ -30,16 +30,10 @@ export function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg bg-grid-dots relative">
-      <div className="pointer-events-none fixed inset-0 bg-noise" aria-hidden="true" />
+    <>
       <Nav />
-      <main className="relative z-10 flex-1">
-        <Hero
-          query={query}
-          onQueryChange={setQuery}
-          activeCategory={activeCategory}
-          onCategorySelect={setCategory}
-        />
+      <main className="flex-1">
+        <Hero query={query} onQueryChange={setQuery} />
         <Finder
           query={query}
           onQueryChange={setQuery}
@@ -51,6 +45,6 @@ export function Home() {
       </main>
       <Footer />
       <ProgressBar />
-    </div>
+    </>
   );
 }
