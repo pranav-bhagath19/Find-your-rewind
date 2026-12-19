@@ -1,0 +1,62 @@
+[
+  {
+    "id": "example-devtools",
+    "name": "EXAMPLE — DevTool Rewind",
+    "url": "#",
+    "category": "dev-tools",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": false,
+    "logo": "/logos/example-devtools.svg",
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "example-ai",
+    "name": "EXAMPLE — AI Rewind",
+    "url": "#",
+    "category": "ai",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": true,
+    "logo": "/logos/example-ai.svg",
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "example-learning",
+    "name": "EXAMPLE — Learning Rewind",
+    "url": "#",
+    "category": "learning",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": false,
+    "logo": "/logos/example-learning.svg",
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "example-finance",
+    "name": "EXAMPLE — Finance Wrapped",
+    "url": "#",
+    "category": "finance",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": true,
+    "logo": "/logos/example-finance.svg",
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "example-media",
+    "name": "EXAMPLE — Media Rewind",
+    "url": "#",
+    "category": "media",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": false,
+    "logo": "/logos/example-media.svg",
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "example-other",
+    "name": "EXAMPLE — Other Rewind",
+    "url": "#",
+    "category": "other",
+    "tagline": "Placeholder entry. Replace with real data.",
+    "requiresLogin": false,
+    "logo": "/logos/example-other.svg",
+    "addedOn": "2026-12-01"
+  }
+]
