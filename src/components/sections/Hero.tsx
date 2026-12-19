@@ -41,26 +41,26 @@ export function Hero({ query, onQueryChange }: Props) {
   };
 
   return (
-    <section className="border-b border-border bg-bg pt-12 pb-10 sm:pt-16 sm:pb-12" aria-label="Introduction">
+    <section className="relative overflow-hidden border-b border-border space-nebula pt-14 pb-12 sm:pt-20 sm:pb-14" aria-label="Introduction">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl">
           <div
-            className="inline-flex items-center gap-2 rounded-badge border border-border bg-surface px-2.5 py-0.5 text-xs text-secondary mb-4"
+            className="inline-flex items-center gap-2 rounded-badge border border-border bg-surface/90 px-3 py-1 text-xs text-secondary mb-5"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
-            <span>2026 directory · {allRewinds.length} rewinds · {visitedCount} visited</span>
+            <span className="w-1.5 h-1.5 bg-accent-hover" aria-hidden="true" />
+            <span>2026 // {allRewinds.length} rewinds indexed · {visitedCount} opened</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-fg leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl font-bold leading-[1.1] bg-gradient-to-b from-[#F1F5F9] to-[#94A3B8] bg-clip-text text-transparent">
             Every Rewind 2026, in one place.
           </h1>
 
-          <p className="mt-3 text-base text-secondary leading-relaxed">
+          <p className="mt-4 text-base text-secondary leading-relaxed">
             Find your year in review from the tools you use. Tick them off as you go.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-3" role="search">
+          <form onSubmit={handleSubmit} className="mt-7 flex flex-col sm:flex-row gap-3" role="search">
             <SearchBox
               ref={searchRef}
               id="hero-search"
@@ -79,14 +79,14 @@ export function Hero({ query, onQueryChange }: Props) {
           </form>
 
           <div
-            className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
+            className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            <span>{Object.keys(CATEGORIES).length} categories</span>
+            <span>{Object.keys(CATEGORIES).length} sectors</span>
             <span>·</span>
-            <span>localStorage progress</span>
+            <span>localStorage state</span>
             <span>·</span>
-            <span>no tracking</span>
+            <span>zero tracking</span>
           </div>
         </div>
       </div>

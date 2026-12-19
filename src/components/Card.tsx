@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Check, ExternalLink } from 'lucide-react';
 import type { Rewind } from '../types';
 import { useVisited } from '../contexts/VisitedContext';
@@ -13,6 +14,14 @@ export function Card({ rewind }: Props) {
   const { toggleVisited, isVisited } = useVisited();
   const checked = isVisited(rewind.id);
   const isPlaceholder = rewind.url === '#';
+  const cardRef = useRef<HTMLElement>(null);
+  const [spot, setSpot] = useState({ x: 0, y: 0, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+  };
 
   const handleOpen = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isPlaceholder) {
@@ -25,10 +34,22 @@ export function Card({ rewind }: Props) {
 
   return (
     <article
+      ref={cardRef}
       tabIndex={0}
-      className="flex flex-col justify-between h-full rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-hover hover:bg-surface-raised"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      className="space-card relative flex flex-col justify-between h-full rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-hover hover:bg-surface-raised"
     >
-      <div className="flex flex-col gap-3.5">
+      <div
+        className="pointer-events-none absolute inset-0 rounded-card transition-opacity duration-200"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(129, 140, 248, 0.1), transparent 70%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 flex flex-col gap-3.5">
         <div className="flex items-start justify-between gap-3">
           <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={48} />
           <div className="flex flex-col items-end gap-1.5">
@@ -60,7 +81,7 @@ export function Card({ rewind }: Props) {
         )}
       </div>
 
-      <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between gap-3">
+      <div className="relative z-10 mt-5 pt-3.5 border-t border-border flex items-center justify-between gap-3">
         <button
           type="button"
           role="checkbox"

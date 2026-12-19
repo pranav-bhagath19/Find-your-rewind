@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Developer Dark Palette (GitHub Dark / Terminal) */
-  --color-bg: #0D1117;
-  --color-surface: #161B22;
-  --color-surface-raised: #1F242D;
-  --color-border: #30363D;
-  --color-border-hover: #484F58;
+  /* Dead Pixels + OpenRouter-Wrapped Space Dark Palette */
+  --color-bg: #06060A;
+  --color-surface: #0C0D14;
+  --color-surface-raised: #12141F;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(129, 140, 248, 0.38);
 
-  --color-fg: #E6EDF3;
-  --color-secondary: #8B949E;
-  --color-muted: #6E7681;
+  --color-fg: #F1F5F9;
+  --color-secondary: #94A3B8;
+  --color-muted: #64748B;
 
-  --color-accent: #2F81F7;
-  --color-accent-hover: #58A6FF;
+  --color-accent: #6366F1;
+  --color-accent-hover: #818CF8;
   --color-accent-text: #FFFFFF;
-  --color-success: #3FB950;
-  --color-warning: #D29922;
-  --color-danger: #F85149;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
 
-  /* Muted syntax-inspired category colors */
-  --color-cat-dev-tools: #58A6FF;
-  --color-cat-ai: #D2A8FF;
-  --color-cat-learning: #E3B341;
-  --color-cat-finance: #3FB950;
-  --color-cat-media: #F78166;
-  --color-cat-other: #8B949E;
+  /* Category starlight accents */
+  --color-cat-dev-tools: #38BDF8;
+  --color-cat-ai: #A78BFA;
+  --color-cat-learning: #FBBF24;
+  --color-cat-finance: #34D399;
+  --color-cat-media: #FB7185;
+  --color-cat-other: #94A3B8;
 
   --color-logo-tile: #FFFFFF;
 
@@ -66,7 +66,7 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   button,
@@ -101,4 +101,32 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Deep-space nebula & dead-pixel grid */
+.space-nebula {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(99, 102, 241, 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 80% 15%, rgba(56, 189, 248, 0.1), transparent 65%);
+}
+
+.dead-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.space-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@keyframes dead-pixel-flicker {
+  0%, 72%, 100% { opacity: 0.85; }
+  74%, 78% { opacity: 0.15; }
+  80%, 84% { opacity: 0.95; }
+}
+
+.dead-pixel-flicker {
+  animation: dead-pixel-flicker 5s steps(1) infinite;
 }
