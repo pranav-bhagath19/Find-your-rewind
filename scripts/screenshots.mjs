@@ -8,48 +8,43 @@ await mkdir(dir, { recursive: true });
 
 const pages = [
   { path: '/', name: 'home' },
+  { path: '/c/dev-tools', name: 'category' },
   { path: '/submit', name: 'submit' },
-  { path: '/about', name: 'about' },
 ];
-const widths = [390, 1440];
-const modes = ['light', 'dark'];
+const widths = [1440, 390];
 
 const browser = await chromium.launch();
 
 for (const page of pages) {
   for (const width of widths) {
-    for (const mode of modes) {
-      const context = await browser.newContext({
-        viewport: { width, height: 900 },
-        storageState: {
-          cookies: [],
-          origins: [
-            {
-              origin: 'http://localhost:5173',
-              localStorage: [
-                { name: 'all-rewinds-theme', value: mode },
-              ],
-            },
-          ],
-        },
-      });
-      const pageObj = await context.newPage();
-      await pageObj.goto(`http://localhost:5173${page.path}`, {
-        waitUntil: 'networkidle',
-      });
-      await pageObj.evaluate((m) => {
-        document.documentElement.classList.toggle('dark', m === 'dark');
-        document.documentElement.classList.toggle('light', m === 'light');
-      }, mode);
-      await pageObj.waitForTimeout(500);
-      const file = path.join(dir, `${page.name}-${width}w-${mode}.png`);
-      // Home page is very long; use viewport-only for it to avoid "clip too large" error
-      const fullPage = page.name !== 'home';
-      await pageObj.screenshot({ path: file, fullPage });
-      console.log(`wrote ${file}`);
-      await pageObj.close();
-      await context.close();
-    }
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+    });
+    const pageObj = await context.newPage();
+    const errors = [];
+    pageObj.on('pageerror', (err) => errors.push(err.message));
+    pageObj.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+
+    await pageObj.goto(`http://localhost:5173${page.path}`, {
+      waitUntil: 'networkidle',
+    });
+    await pageObj.waitForTimeout(500);
+
+    const overflow = await pageObj.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      hasOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    }));
+
+    const file = path.join(dir, `${page.name}-${width}w-dark.png`);
+    await pageObj.screenshot({ path: file, fullPage: true });
+    console.log(`wrote ${file} overflow=${overflow.hasOverflow} errors=${errors.length}`);
+    if (errors.length) console.log('Errors:', errors);
+
+    await pageObj.close();
+    await context.close();
   }
 }
 
