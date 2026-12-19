@@ -4,6 +4,7 @@ import type { Rewind } from '../types';
 import { useVisited } from '../contexts/VisitedContext';
 import { CategoryBadge } from './CategoryBadge';
 import { LoginTag } from './LoginTag';
+import { Logo } from './Logo';
 
 interface Props {
   rewind: Rewind;
@@ -31,11 +32,14 @@ export function Card({ rewind }: Props) {
     >
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold line-clamp-1" title={rewind.name}>
-              {rewind.name}
-            </h3>
-            <p className="text-sm text-muted line-clamp-2">{rewind.tagline}</p>
+          <div className="flex items-center gap-3 min-w-0">
+            <Logo url={rewind.url} name={rewind.name} size={32} />
+            <div>
+              <h3 className="font-semibold line-clamp-1" title={rewind.name}>
+                {rewind.name}
+              </h3>
+              <p className="text-sm text-muted line-clamp-2">{rewind.tagline}</p>
+            </div>
           </div>
           <div className="flex flex-col gap-1.5 items-end">
             <div className="flex items-center gap-1.5">
