@@ -13,13 +13,19 @@ import { Hero } from '../components/sections/Hero';
 import { HowItWorks } from '../components/sections/HowItWorks';
 import { CTA } from '../components/sections/CTA';
 import { Footer } from '../components/sections/Footer';
+import { useVisited } from '../contexts/VisitedContext';
 import './Home.css';
 
 const allRewinds = rewinds as Rewind[];
 
+type SortOption = 'newest' | 'az';
+
 export function Home() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [hideVisited, setHideVisited] = useState(false);
+  const { isVisited } = useVisited();
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
@@ -38,14 +44,29 @@ export function Home() {
   };
 
   const filtered = useMemo(() => {
-    return allRewinds.filter((r) => {
+    let result = allRewinds.filter((r) => {
       const matchesQuery =
         r.name.toLowerCase().includes(query.toLowerCase()) ||
         r.tagline.toLowerCase().includes(query.toLowerCase());
       const matchesCategory = activeCategory === null || r.category === activeCategory;
-      return matchesQuery && matchesCategory;
+      const matchesVisited = !hideVisited || !isVisited(r.id);
+      return matchesQuery && matchesCategory && matchesVisited;
     });
-  }, [query, activeCategory]);
+
+    // Sort
+    result.sort((a, b) => {
+      if (sortBy === 'az') {
+        return a.name.localeCompare(b.name);
+      }
+      // newest: by addedOn descending (fallback to name)
+      const dateA = new Date(a.addedOn).getTime();
+      const dateB = new Date(b.addedOn).getTime();
+      if (dateA !== dateB) return dateB - dateA;
+      return a.name.localeCompare(b.name);
+    });
+
+    return result;
+  }, [query, activeCategory, sortBy, hideVisited, isVisited]);
 
   const handleCategorySelect = (cat: Category | null) => {
     setActiveCategory(cat);
@@ -80,6 +101,29 @@ export function Home() {
             </button>
           </form>
           <FilterChips active={activeCategory} onSelect={handleCategorySelect} />
+          <div className="grid-controls">
+            <div className="sort-control">
+              <label htmlFor="sort-by" className="sr-only">Sort by</label>
+              <select
+                id="sort-by"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className="sort-select"
+              >
+                <option value="newest">Newest</option>
+                <option value="az">A–Z</option>
+              </select>
+            </div>
+            <label className="hide-visited-toggle">
+              <input
+                type="checkbox"
+                checked={hideVisited}
+                onChange={(e) => setHideVisited(e.target.checked)}
+              />
+              <span className="toggle-slider"></span>
+              <span>Hide visited</span>
+            </label>
+          </div>
           {filtered.length === 0 ? (
             <div className="empty-state">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

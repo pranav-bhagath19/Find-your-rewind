@@ -77,7 +77,86 @@
     transform: scale(1.02);
   }
   .filter-chips-wrapper {
+    margin-bottom: 24px;
+  }
+  .grid-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
     margin-bottom: 32px;
+    padding: 16px 20px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-button);
+  }
+  .sort-control select {
+    appearance: none;
+    padding: 10px 40px 10px 16px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button-sm);
+    color: var(--color-fg);
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+  .sort-control select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 190, 255, 0.2);
+  }
+  .hide-visited-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    user-select: none;
+  }
+  .hide-visited-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toggle-slider {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    background: var(--color-border);
+    border-radius: 11px;
+    transition: background var(--duration-fast) var(--ease-standard);
+  }
+  .toggle-slider::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: var(--color-fg);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+  .hide-visited-toggle input:checked + .toggle-slider {
+    background: var(--color-accent);
+  }
+  .hide-visited-toggle input:checked + .toggle-slider::after {
+    transform: translateX(18px);
+  }
+  .hide-visited-toggle:hover .toggle-slider {
+    background: var(--color-border-hover);
+  }
+  .hide-visited-toggle input:checked:hover + .toggle-slider {
+    background: var(--color-accent-hover);
   }
   .rewind-grid {
     display: grid;
