@@ -1,172 +1,42 @@
 @import "tailwindcss";
 
-/* Axiom Design System - All Rewinds */
-
 @theme {
-  /* Colors - Axiom dark-first palette */
-  --color-bg: #090909;
-  --color-bg-elevated: #111111;
-  --color-surface-hover: #1a1a1a;
-  --color-fg: #fafafa;
-  --color-muted: #a1a1a1;
-  --color-subtle: #787878;
-  --color-border: #242424;
-  --color-border-subtle: #181818;
-  --color-border-hover: #363636;
+  --color-bg: #09090B;
+  --color-surface: #111114;
+  --color-surface-raised: #17171B;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.16);
 
-  --color-accent: #da5c2b;
-  --color-accent-hover: #e86b3a;
-  --color-accent-text: #ffffff;
-  --color-accent-soft: rgba(218, 92, 43, 0.16);
+  --color-fg: #FAFAFA;
+  --color-secondary: #A1A1AA;
+  --color-muted: #71717A;
 
-  --color-badge-bg: rgba(218, 92, 43, 0.14);
-  --color-badge-text: #f08c65;
+  --color-accent: #8B5CF6;
+  --color-accent-hover: #7C3AED;
+  --color-accent-soft: rgba(139, 92, 246, 0.14);
+  --color-accent-glow: rgba(139, 92, 246, 0.28);
+  --color-accent-text: #FAFAFA;
 
-  --color-card: #0f0f0f;
-  --color-card-bg: #0f0f0f;
-  --color-card-hover: #161616;
-  --color-overlay: rgba(9, 9, 9, 0.78);
-  --color-focus: #da5c2b;
+  --color-logo-tile: #FFFFFF;
 
-  /* Radii */
-  --radius-button: 6px;
-  --radius-button-sm: 4px;
-  --radius-card: 8px;
-  --radius-panel: 8px;
-  --radius-badge: 4px;
-  --radius-progress: 9999px;
-
-  /* Shadows */
-  --shadow-card: 0 0 0 1px rgba(250, 250, 250, 0.08);
-  --shadow-card-hover: 0 0 0 1px rgba(250, 250, 250, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-dropdown: 0 0 0 1px rgba(250, 250, 250, 0.1), 0 10px 40px 10px rgba(9, 9, 9, 0.7);
-
-  /* Fonts */
-  --font-sans: 'Geist', Arial, sans-serif;
-  --font-display: 'Geist', Arial, sans-serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Font sizes */
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 14px;
-  --text-lg: 16px;
-  --text-xl: 20px;
-  --text-2xl: 24px;
-  --text-3xl: 32px;
-  --text-4xl: 44px;
-  --text-5xl: 56px;
-
-  /* Line heights */
-  --leading-tight: 1.1;
-  --leading-snug: 1.25;
-  --leading-normal: 1.4;
-  --leading-relaxed: 1.55;
-
-  /* Transitions */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 200ms;
-  --duration-slow: 350ms;
-}
-
-/* Light theme derived from Axiom palette */
-.light {
-  --color-bg: #fafafa;
-  --color-bg-elevated: #ffffff;
-  --color-surface-hover: #f0f0f0;
-  --color-fg: #090909;
-  --color-muted: #555555;
-  --color-subtle: #737373;
-  --color-border: #e2e2e2;
-  --color-border-subtle: #ededed;
-  --color-border-hover: #cccccc;
-  --color-accent: #da5c2b;
-  --color-accent-hover: #c24d20;
-  --color-accent-text: #ffffff;
-  --color-accent-soft: rgba(218, 92, 43, 0.12);
-  --color-badge-bg: rgba(218, 92, 43, 0.1);
-  --color-badge-text: #b84216;
-  --color-card: #ffffff;
-  --color-card-bg: #ffffff;
-  --color-card-hover: #f5f5f5;
-  --color-overlay: rgba(250, 250, 250, 0.85);
-  --color-focus: #da5c2b;
-  --shadow-card: 0 0 0 1px rgba(9, 9, 9, 0.08);
-  --shadow-card-hover: 0 0 0 1px rgba(9, 9, 9, 0.16), 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-/* Light theme overrides for scoped Axiom sections */
-.light .navigation-root .site-header,
-.light .navigation-root .dropdown,
-.light .navigation-root .mobile-dialog {
-  background: var(--color-bg);
-  color: var(--color-fg);
-  border-color: var(--color-border);
-}
-.light .navigation-root .desktop-nav a,
-.light .navigation-root .desktop-nav button,
-.light .navigation-root .item-desc {
-  color: var(--color-muted);
-}
-.light .navigation-root .desktop-nav a:hover,
-.light .navigation-root .desktop-nav button:hover,
-.light .navigation-root .desktop-nav button.active,
-.light .navigation-root .menu-item:hover,
-.light .navigation-root .signin:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-fg);
-}
-.light .machine-data-platform-hero-root,
-.light .customer-proof-root,
-.light .challenges-at-petabyte-scale-root,
-.light .no-data-left-behind-root,
-.light .public-query-playground-root,
-.light .compare-axiom-root,
-.light .final-signup-invitation-root,
-.light .footer-root {
-  background: var(--color-bg);
-  color: var(--color-fg);
-}
-
-/* Responsive & theme polish for Hero */
-.machine-data-platform-hero-root .actions a {
-  width: auto !important;
-  padding: 0 18px !important;
-  white-space: nowrap;
-}
-.machine-data-platform-hero-root .demo,
-.machine-data-platform-hero-root .frame,
-.machine-data-platform-hero-root .product {
-  max-width: 100%;
-}
-.light .machine-data-platform-hero-root .hero,
-.light .machine-data-platform-hero-root .frame,
-.light .machine-data-platform-hero-root .product,
-.light .machine-data-platform-hero-root .tabs {
-  background: var(--color-bg-elevated);
-  color: var(--color-fg);
-  border-color: var(--color-border);
-}
-.light .machine-data-platform-hero-root .actions a:not(.primary) {
-  background: var(--color-bg-elevated);
-  color: var(--color-fg);
-  border: 1px solid var(--color-border);
-}
-.light .machine-data-platform-hero-root .actions a.primary {
-  color: #ffffff;
-}
-.light .machine-data-platform-hero-root .visual::after {
-  background: linear-gradient(90deg, transparent, var(--color-bg));
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-input: 8px;
+  --radius-chip: 999px;
 }
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
   html {
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -175,11 +45,19 @@
 
   body {
     margin: 0;
-    background: var(--color-bg);
+    background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
   }
 
   button,
@@ -187,14 +65,11 @@
   select,
   textarea {
     font: inherit;
+    color: inherit;
   }
 
   button {
     cursor: pointer;
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
   }
 
   a {
@@ -203,7 +78,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -216,5 +91,42 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Background dot grid + subtle noise */
+.bg-grid-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.hero-radial-glow {
+  background: radial-gradient(ellipse 65% 50% at 50% 0%, var(--color-accent-glow), transparent 70%);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }

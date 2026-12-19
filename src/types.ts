@@ -7,7 +7,7 @@ export interface Rewind {
   category: Category;
   tagline: string;
   requiresLogin: boolean;
-  logo: string;
+  logo?: string;
   addedOn: string;
 }
 

@@ -11,18 +11,15 @@ export const VisitedContext = createContext<{
 } | undefined>(undefined);
 
 export function VisitedProvider({ children, totalCount }: { children: React.ReactNode; totalCount: number }) {
-  const [visited, setVisited] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    const raw = localStorage.getItem(VISITED_KEY);
-    if (raw) {
-      try {
-        setVisited(new Set(JSON.parse(raw)));
-      } catch {
-        // ignore corrupt storage
-      }
+  const [visited, setVisited] = useState<Set<string>>(() => {
+    try {
+      const raw = localStorage.getItem(VISITED_KEY);
+      if (raw) return new Set(JSON.parse(raw));
+    } catch {
+      // ignore corrupt storage
     }
-  }, []);
+    return new Set();
+  });
 
   useEffect(() => {
     localStorage.setItem(VISITED_KEY, JSON.stringify([...visited]));
