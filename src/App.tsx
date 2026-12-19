@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { VisitedProvider } from './contexts/VisitedContext';
 import rewinds from './data/rewinds.json';
 import { Home } from './pages/Home';
@@ -8,15 +9,17 @@ import { About } from './pages/About';
 
 export function App() {
   return (
-    <VisitedProvider totalCount={rewinds.length}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/c/:category" element={<Category />} />
-          <Route path="/submit" element={<Submit />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </BrowserRouter>
-    </VisitedProvider>
+    <MotionConfig reducedMotion="user">
+      <VisitedProvider totalCount={rewinds.length}>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/c/:category" element={<Category />} />
+            <Route path="/submit" element={<Submit />} />
+            <Route path="/about" element={<About />} />
+          </Routes>
+        </BrowserRouter>
+      </VisitedProvider>
+    </MotionConfig>
   );
 }

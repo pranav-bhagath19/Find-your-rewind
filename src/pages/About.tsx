@@ -6,65 +6,48 @@ import { config } from '../config';
 
 export function About() {
   return (
-    <div className="min-h-screen flex flex-col bg-bg text-fg">
+    <div className="min-h-screen flex flex-col bg-bg bg-grid-dots relative">
+      <div className="pointer-events-none fixed inset-0 bg-noise" aria-hidden="true" />
       <Nav />
-      <main className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
+      <main className="relative z-10 flex-1 py-12 sm:py-16 px-4 sm:px-6 max-w-3xl mx-auto w-full">
         <header className="mb-10">
           <span
-            className="text-xs uppercase tracking-widest"
-            style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-badge-text)' }}
+            className="text-xs uppercase tracking-wider text-accent"
+            style={{ fontFamily: 'var(--font-mono)' }}
           >
-            ABOUT
+            About
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-medium tracking-tight text-fg">About All Rewinds</h1>
-          <p className="mt-3 text-base text-muted">
-            A community directory of year-end Rewind / Wrapped / Year-in-Review pages.
+          <h1 className="mt-2 text-3xl sm:text-4xl font-semibold text-fg">About All Rewinds</h1>
+          <p className="mt-3 text-sm sm:text-base text-secondary">
+            A fast, zero-tracking directory of 2026 Rewind, Wrapped, and Year-in-Review pages.
           </p>
         </header>
 
-        <div className="space-y-6">
-          <article className="rounded-panel border border-border bg-bg-elevated p-6 space-y-3">
-            <h2 className="text-lg font-medium text-fg">What is this?</h2>
-            <p className="text-sm text-muted leading-relaxed">
-              All Rewinds is a small directory of year-end Rewind / Wrapped / Year-in-Review pages from different
-              companies. Pick one and open it in a new tab — no backend, no tracking, just links.
-            </p>
-            <p className="text-sm text-muted leading-relaxed">
-              Every December, companies release their &ldquo;year in review&rdquo; pages. This site collects them in one
-              place so you can find yours quickly.
+        <div className="space-y-4">
+          <article className="rounded-card border border-border bg-surface p-6 space-y-2">
+            <h2 className="text-lg font-semibold text-fg">What is this?</h2>
+            <p className="text-sm text-secondary leading-relaxed">
+              Every December, developer tools, AI apps, and media platforms ship their year-in-review pages. All
+              Rewinds collects them in one place so you can find yours quickly and check them off as you go.
             </p>
           </article>
 
-          <article className="rounded-panel border border-border bg-bg-elevated p-6 space-y-3">
-            <h2 className="text-lg font-medium text-fg">How it works</h2>
-            <ul className="space-y-2 text-sm text-muted list-disc pl-5">
-              <li>
-                <strong className="text-fg">Browse</strong> — Use categories or search to find rewinds
-              </li>
-              <li>
-                <strong className="text-fg">Open</strong> — Click &ldquo;Open Rewind&rdquo; to launch the official page
-              </li>
-              <li>
-                <strong className="text-fg">Track</strong> — Mark rewinds as visited; your progress saves locally
-              </li>
-            </ul>
+          <article className="rounded-card border border-border bg-surface p-6 space-y-2">
+            <h2 className="text-lg font-semibold text-fg">Privacy &amp; storage</h2>
+            <p className="text-sm text-secondary leading-relaxed">
+              Static site, no backend, no analytics, and no cookies. Your visited checklist is stored locally in your
+              browser via <code className="text-fg" style={{ fontFamily: 'var(--font-mono)' }}>localStorage</code>.
+            </p>
           </article>
 
-          <article className="rounded-panel border border-border bg-bg-elevated p-6 space-y-3">
-            <h2 className="text-lg font-medium text-fg">Submit a Rewind</h2>
-            <p className="text-sm text-muted leading-relaxed">
-              Know a year-end page we&apos;re missing?{' '}
+          <article className="rounded-card border border-border bg-surface p-6 space-y-2">
+            <h2 className="text-lg font-semibold text-fg">Open source</h2>
+            <p className="text-sm text-secondary leading-relaxed">
+              Missing a page?{' '}
               <Link to="/submit" className="text-accent hover:underline">
-                Submit it via GitHub
-              </Link>
-              . We&apos;ll review and add it to the directory.
-            </p>
-          </article>
-
-          <article className="rounded-panel border border-border bg-bg-elevated p-6 space-y-3">
-            <h2 className="text-lg font-medium text-fg">Tech stack &amp; disclaimer</h2>
-            <p className="text-sm text-muted leading-relaxed">
-              Built with Vite + React + TypeScript, Tailwind CSS v4, framer-motion, and react-router. Source code on{' '}
+                Submit a Rewind
+              </Link>{' '}
+              or view the source on{' '}
               <a
                 href={config.githubUrl}
                 target="_blank"
@@ -73,11 +56,7 @@ export function About() {
               >
                 GitHub (opens in new tab)
               </a>
-              .
-            </p>
-            <p className="text-sm text-muted leading-relaxed">
-              Not affiliated with the companies listed. All trademarks belong to their respective owners. No data is
-              collected, no tracking, no cookies.
+              . Not affiliated with the companies listed.
             </p>
           </article>
         </div>

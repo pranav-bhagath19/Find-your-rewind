@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 interface Props {
   url: string;
   name: string;
+  logo?: string;
   size?: number;
   className?: string;
 }
@@ -16,76 +17,102 @@ function getDomain(url: string): string | null {
   }
 }
 
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .map(w => w[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2);
+function getInitial(name: string): string {
+  const clean = name.replace(/^EXAMPLE\s*[—-]\s*/i, '').trim();
+  return (clean[0] || name[0] || 'R').toUpperCase();
 }
 
-function hashColor(str: string): string {
+const GRADIENTS = [
+  'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
+  'linear-gradient(135deg, #6366F1 0%, #4338CA 100%)',
+  'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)',
+  'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)',
+  'linear-gradient(135deg, #10B981 0%, #047857 100%)',
+  'linear-gradient(135deg, #F59E0B 0%, #B45309 100%)',
+];
+
+function hashGradient(str: string): string {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = str.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const hues = [200, 220, 240, 260, 280, 300, 320, 340, 20, 40, 60];
-  return `hsl(${hues[Math.abs(hash) % hues.length]}, 65%, 45%)`;
+  return GRADIENTS[Math.abs(hash) % GRADIENTS.length];
 }
 
-export function Logo({ url, name, size = 32, className }: Props) {
+export function Logo({ url, name, logo, size = 56, className = '' }: Props) {
   const domain = getDomain(url);
-  const [imgSrc, setImgSrc] = useState<string | null>(null);
-  const [error, setError] = useState(!domain || url === '#');
+  const customSrc = logo && logo.trim() ? logo : null;
+  const faviconSrc = !customSrc && domain && url !== '#'
+    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
+    : null;
+  const candidateSrc = customSrc ?? faviconSrc;
+
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(customSrc);
+  const [failed, setFailed] = useState(!candidateSrc);
 
   useEffect(() => {
-    if (!domain || url === '#') return;
-    const faviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=${size * 2}`;
+    if (customSrc) {
+      setLoadedSrc(customSrc);
+      setFailed(false);
+      return;
+    }
+    if (!faviconSrc) {
+      setLoadedSrc(null);
+      setFailed(true);
+      return;
+    }
+    let cancelled = false;
     const img = new Image();
     img.onload = () => {
-      setImgSrc(faviconUrl);
+      if (cancelled) return;
+      if (img.naturalWidth < 48 || img.naturalHeight < 48) {
+        setFailed(true);
+      } else {
+        setLoadedSrc(faviconSrc);
+        setFailed(false);
+      }
     };
-    img.onerror = () => setError(true);
-    img.src = faviconUrl;
-  }, [domain, url, size]);
+    img.onerror = () => {
+      if (!cancelled) setFailed(true);
+    };
+    img.src = faviconSrc;
+    return () => {
+      cancelled = true;
+    };
+  }, [customSrc, faviconSrc]);
 
-  if (error || !imgSrc || !domain || url === '#') {
-    const bgColor = hashColor(name);
+  if (failed || !loadedSrc) {
     return (
       <div
-        className={`logo-fallback ${className || ''}`}
+        className={`shrink-0 flex items-center justify-center rounded-[12px] text-fg font-bold select-none ${className}`}
         style={{
           width: size,
           height: size,
-          borderRadius: size < 20 ? 4 : 8,
-          background: bgColor,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'white',
-          fontWeight: 600,
-          fontSize: size * 0.35,
-          fontFamily: 'var(--font-display), sans-serif',
-          flexShrink: 0,
+          background: hashGradient(name),
+          fontSize: Math.round(size * 0.4),
+          letterSpacing: '-0.02em',
         }}
-        aria-label={name}
+        aria-hidden="true"
       >
-        {getInitials(name)}
+        {getInitial(name)}
       </div>
     );
   }
 
   return (
-    <img
-      src={imgSrc!}
-      alt=""
-      width={size}
-      height={size}
-      className={className}
-      style={{ borderRadius: size < 20 ? 4 : 8, flexShrink: 0 }}
-      loading="lazy"
-      aria-label={name}
-    />
+    <div
+      className={`shrink-0 flex items-center justify-center rounded-[12px] bg-logo-tile p-2 ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <img
+        src={loadedSrc}
+        alt=""
+        width={size - 16}
+        height={size - 16}
+        loading="lazy"
+        className="w-full h-full object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
   );
 }

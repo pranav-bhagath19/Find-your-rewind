@@ -1,187 +1,139 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import rewinds from '../../data/rewinds.json';
-import { CATEGORIES, type Rewind } from '../../types';
+import { CATEGORIES, type Category, type Rewind } from '../../types';
+import { SearchBox } from '../SearchBox';
 import { Logo } from '../Logo';
-import '../../sections/machine-data-platform-hero/style.css';
 
 const allRewinds = rewinds as Rewind[];
 
-function Flares() {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const c = ref.current;
-    if (!c) return;
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    const start = performance.now();
-
-    function draw(now: number) {
-      if (!c || !ctx) return;
-      const w = c.clientWidth;
-      c.width = w;
-      c.height = 670;
-      ctx.clearRect(0, 0, w, 670);
-      const offset = (w - 853) / 2;
-      const t = reduced ? 10 : (now - start) / 1000;
-      const intro = 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - 0.25) / 3.2)), 3);
-      const lines: [number, number, number, number][] = [
-        [383.71, 373.71, 387.5, 1],
-        [470.53, 197.53, 278.6, 0.7],
-        [468.03, 364.03, 270.8, 0.62],
-        [249.53, 330.53, 352.1, 0.47],
-        [468.21, 456.21, 270.8, 0.06],
-        [315.71, 177.71, 247.5, 0.05],
-      ];
-      ctx.save();
-      ctx.translate(offset, 0);
-      for (const [x, y, len, a] of lines) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(-Math.PI / 4);
-        const l = len * (0.18 + 0.82 * intro);
-        const g = ctx.createLinearGradient(-l, 0, l, 0);
-        g.addColorStop(0, '#090909');
-        g.addColorStop(0.2, '#432000');
-        g.addColorStop(0.48, '#d57813');
-        g.addColorStop(0.54, a === 1 ? '#fff7e7' : '#af6100');
-        g.addColorStop(0.8, '#542300');
-        g.addColorStop(1, '#090909');
-        ctx.globalAlpha = a * intro * (0.93 + 0.07 * Math.sin(t * 0.55));
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(-l, 0);
-        ctx.lineTo(l, 0);
-        ctx.stroke();
-        const pos = Math.sin(t * 0.25) * l * 0.8;
-        const glow = ctx.createRadialGradient(pos, 0, 0, pos, 0, 60);
-        glow.addColorStop(0, '#f8b65408');
-        glow.addColorStop(1, '#d5781300');
-        ctx.fillStyle = glow;
-        ctx.fillRect(pos - 60, -60, 120, 120);
-        ctx.restore();
-      }
-      ctx.restore();
-      ctx.globalCompositeOperation = 'destination-in';
-      const mask = ctx.createRadialGradient(offset + 400, 358, 119, offset + 400, 358, 340);
-      mask.addColorStop(0, '#000');
-      mask.addColorStop(1, 'transparent');
-      ctx.fillStyle = mask;
-      ctx.fillRect(0, 0, w, 670);
-      ctx.globalCompositeOperation = 'source-over';
-      if (!reduced) raf = requestAnimationFrame(draw);
-    }
-
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return <canvas ref={ref} className="flares" aria-hidden="true" />;
+interface Props {
+  query: string;
+  onQueryChange: (q: string) => void;
+  activeCategory: Category | null;
+  onCategorySelect: (cat: Category | null) => void;
 }
 
-export function Hero() {
-  const scrollToFinder = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById('finder')?.scrollIntoView({ behavior: 'smooth' });
+export function Hero({ query, onQueryChange, activeCategory, onCategorySelect }: Props) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.key === '/' && !isTyping) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleQuickCategory = (cat: Category | null) => {
+    onCategorySelect(cat);
+    document.getElementById('rewinds')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    document.getElementById('rewinds')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const marqueeItems = [...allRewinds, ...allRewinds];
+
   return (
-    <div className="machine-data-platform-hero-root">
-      <section className="hero" aria-label="All Rewinds 2026">
-        <div className="section">
-          <div className="intro">
-            <h1>Every Rewind 2026, in one place.</h1>
-            <p>Find your year in review from the tools you use. Tick them off as you go.</p>
-            <div className="actions">
-              <a className="primary" href="#finder" onClick={scrollToFinder}>
-                Explore Rewinds <span aria-hidden="true">→</span>
-              </a>
-              <Link to="/submit">Submit a Rewind</Link>
-            </div>
-          </div>
+    <section className="relative overflow-hidden pt-16 sm:pt-24 pb-12" aria-label="Introduction">
+      <div className="pointer-events-none absolute inset-0 hero-radial-glow" aria-hidden="true" />
 
-          <div className="visual">
-            <Flares />
-            <div className="demo">
-              <div className="frame" style={{ width: '100%' }}>
-                <div className="product" style={{ padding: '20px' }}>
-                  <div
-                    className="tabs"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      paddingBottom: '14px',
-                      marginBottom: '16px',
-                      borderBottom: '1px solid var(--color-border-subtle)',
-                    }}
-                  >
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-muted)' }}>
-                      ALL_REWINDS // 2026_DIRECTORY
-                    </span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-badge-text)' }}>
-                      {allRewinds.length} LISTED
-                    </span>
-                  </div>
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
+        <div
+          className="inline-flex items-center gap-2 rounded-chip border border-border bg-surface px-3.5 py-1 text-xs text-secondary mb-6"
+          style={{ fontFamily: 'var(--font-mono)' }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span>Rewind 2026 · {allRewinds.length} pages and counting</span>
+        </div>
 
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                      gap: '12px',
-                    }}
-                  >
-                    {allRewinds.map((item) => (
-                      <div
-                        key={item.id}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '12px',
-                          padding: '12px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid var(--color-border)',
-                          background: 'var(--color-card-bg)',
-                        }}
-                      >
-                        <Logo url={item.url} name={item.name} size={32} />
-                        <div style={{ minWidth: 0, flex: 1 }}>
-                          <div
-                            style={{
-                              fontSize: '13px',
-                              fontWeight: 500,
-                              color: 'var(--color-fg)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {item.name}
-                          </div>
-                          <div
-                            style={{
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '11px',
-                              color: 'var(--color-muted)',
-                            }}
-                          >
-                            {CATEGORIES[item.category]}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+        <h1 className="mx-auto max-w-3xl text-4xl sm:text-5xl md:text-[56px] font-semibold leading-[1.08] tracking-[-0.035em] bg-gradient-to-b from-[#FAFAFA] to-[#A1A1AA] bg-clip-text text-transparent">
+          Every Rewind 2026, in one place.
+        </h1>
+
+        <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg text-secondary leading-relaxed">
+          Find your year in review from the tools you use. Tick them off as you go.
+        </p>
+
+        <form onSubmit={handleSearchSubmit} className="mx-auto mt-8 max-w-xl" role="search">
+          <SearchBox
+            ref={searchInputRef}
+            id="hero-search"
+            value={query}
+            onChange={onQueryChange}
+            placeholder="Search tools, wrapped, or year-in-review pages…"
+            showShortcut
+          />
+        </form>
+
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleQuickCategory(null)}
+            className={`px-3 py-1 rounded-chip text-xs font-medium border transition duration-150 ${
+              activeCategory === null
+                ? 'bg-accent text-accent-text border-accent'
+                : 'bg-surface text-secondary border-border hover:border-border-hover hover:text-fg'
+            }`}
+          >
+            All
+          </button>
+          {(Object.entries(CATEGORIES) as [Category, string][]).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleQuickCategory(key)}
+              className={`px-3 py-1 rounded-chip text-xs font-medium border transition duration-150 ${
+                activeCategory === key
+                  ? 'bg-accent text-accent-text border-accent'
+                  : 'bg-surface text-secondary border-border hover:border-border-hover hover:text-fg'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Marquee of 64px logo tiles with edge fade masks */}
+      <div
+        className="relative mt-14 max-w-[1200px] mx-auto overflow-hidden"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+        }}
+        aria-label="Featured tools"
+      >
+        <div className="flex w-max gap-4 animate-marquee py-1">
+          {marqueeItems.map((item, idx) => (
+            <div
+              key={`${item.id}-${idx}`}
+              className="flex items-center gap-3 rounded-card border border-border bg-surface px-3 py-2.5 shrink-0"
+            >
+              <Logo url={item.url} name={item.name} logo={item.logo} size={64} />
+              <div className="pr-2 text-left">
+                <div className="text-sm font-medium text-fg whitespace-nowrap">{item.name}</div>
+                <div className="text-[11px] text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
+                  {CATEGORIES[item.category]}
                 </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
