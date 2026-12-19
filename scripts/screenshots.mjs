@@ -39,10 +39,13 @@ for (const page of pages) {
       });
       await pageObj.evaluate((m) => {
         document.documentElement.classList.toggle('dark', m === 'dark');
+        document.documentElement.classList.toggle('light', m === 'light');
       }, mode);
       await pageObj.waitForTimeout(500);
       const file = path.join(dir, `${page.name}-${width}w-${mode}.png`);
-      await pageObj.screenshot({ path: file, fullPage: true });
+      // Home page is very long; use viewport-only for it to avoid "clip too large" error
+      const fullPage = page.name !== 'home';
+      await pageObj.screenshot({ path: file, fullPage });
       console.log(`wrote ${file}`);
       await pageObj.close();
       await context.close();

@@ -130,6 +130,37 @@
   color: var(--color-fg);
 }
 
+/* Responsive & theme polish for Hero */
+.machine-data-platform-hero-root .actions a {
+  width: auto !important;
+  padding: 0 18px !important;
+  white-space: nowrap;
+}
+.machine-data-platform-hero-root .demo,
+.machine-data-platform-hero-root .frame,
+.machine-data-platform-hero-root .product {
+  max-width: 100%;
+}
+.light .machine-data-platform-hero-root .hero,
+.light .machine-data-platform-hero-root .frame,
+.light .machine-data-platform-hero-root .product,
+.light .machine-data-platform-hero-root .tabs {
+  background: var(--color-bg-elevated);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+.light .machine-data-platform-hero-root .actions a:not(.primary) {
+  background: var(--color-bg-elevated);
+  color: var(--color-fg);
+  border: 1px solid var(--color-border);
+}
+.light .machine-data-platform-hero-root .actions a.primary {
+  color: #ffffff;
+}
+.light .machine-data-platform-hero-root .visual::after {
+  background: linear-gradient(90deg, transparent, var(--color-bg));
+}
+
 @layer base {
   * {
     box-sizing: border-box;
