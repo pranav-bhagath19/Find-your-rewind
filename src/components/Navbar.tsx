@@ -16,7 +16,7 @@ export function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              className="p-2 rounded-md hover:bg-accent/10 transition"
+              className="p-2 rounded-button hover:bg-accent/10 transition"
             >
               {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
             </button>
@@ -25,7 +25,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View on GitHub (opens in a new tab)"
-              className="p-2 rounded-md hover:bg-accent/10 transition"
+              className="p-2 rounded-button hover:bg-accent/10 transition"
             >
               <LinkIcon className="w-5 h-5" />
             </a>

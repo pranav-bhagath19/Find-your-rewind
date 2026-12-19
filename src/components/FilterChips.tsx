@@ -20,7 +20,7 @@ export function FilterChips({ active, onSelect, className }: Props) {
     <div className={`flex flex-wrap gap-2 ${className ?? ''}`}>
       <button
         onClick={() => handleSelect(null)}
-        className={`px-3 py-1.5 rounded-md text-sm font-medium transition ${active === null ? 'bg-accent text-white' : 'text-muted hover:bg-accent/10'}`}
+        className={`px-3 py-1.5 rounded-button text-sm font-medium transition ${active === null ? 'bg-accent text-accent-text' : 'text-muted hover:bg-accent/10'}`}
         aria-pressed={active === null}
       >
         All
@@ -29,7 +29,7 @@ export function FilterChips({ active, onSelect, className }: Props) {
         <button
           key={key}
           onClick={() => handleSelect(key as Category)}
-          className={`px-3 py-1.5 rounded-md text-sm font-medium transition ${active === key ? 'bg-accent text-white' : 'text-muted hover:bg-accent/10'}`}
+          className={`px-3 py-1.5 rounded-button text-sm font-medium transition ${active === key ? 'bg-accent text-accent-text' : 'text-muted hover:bg-accent/10'}`}
           aria-pressed={active === key}
         >
           {label}

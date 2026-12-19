@@ -15,7 +15,7 @@ export function SearchBox({ value, onChange, className }: Props) {
         placeholder="Search rewinds…"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full pl-9 pr-3 py-2 rounded-md border border-border bg-bg focus:outline-none focus:ring-2 focus:ring-accent/50 transition ${className ?? ''}`}
+        className={`w-full pl-9 pr-3 py-2 rounded-button border border-border bg-bg focus:outline-none focus:ring-2 focus:ring-accent/50 transition ${className ?? ''}`}
         aria-label="Search rewinds"
         spellCheck={false}
       />

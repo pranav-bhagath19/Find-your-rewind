@@ -11,7 +11,7 @@ export function ProgressBar() {
           <span>Visited</span>
           <span>{visitedCount} of {totalCount}</span>
         </div>
-        <div className="h-2 w-full rounded-full bg-border overflow-hidden">
+        <div className="h-2 w-full rounded-progress bg-border overflow-hidden">
           <div
             className="h-full bg-accent transition-all duration-300"
             style={{ width: `${percent}%` }}

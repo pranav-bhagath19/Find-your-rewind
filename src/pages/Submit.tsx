@@ -40,7 +40,7 @@ export function Submit() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </p>
-          <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-bg p-6">
+          <form onSubmit={handleSubmit} className="space-y-4 rounded-card border border-border bg-bg p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium mb-1">
@@ -51,7 +51,7 @@ export function Submit() {
                   name="name"
                   type="text"
                   required
-                  className="w-full rounded-md border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                  className="w-full rounded-button border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
               <div>
@@ -64,7 +64,7 @@ export function Submit() {
                   type="url"
                   required
                   placeholder="https://example.com/rewind"
-                  className="w-full rounded-md border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                  className="w-full rounded-button border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
             </div>
@@ -75,7 +75,7 @@ export function Submit() {
               <select
                 id="category"
                 name="category"
-                className="w-full rounded-md border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                className="w-full rounded-button border border-border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
               >
                 <option value="dev-tools">Dev tools</option>
                 <option value="ai">AI</option>
@@ -87,13 +87,13 @@ export function Submit() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 disabled:pointer-events-none transition"
+              className="w-full rounded-button bg-accent px-4 py-2 text-sm font-semibold text-accent-text hover:opacity-90 disabled:opacity-50 disabled:pointer-events-none transition"
             >
               Open GitHub issue
             </button>
           </form>
           {opened && (
-            <p className="mt-4 text-sm text-green-700 dark:text-green-400">
+            <p className="mt-4 text-sm text-success">
               Issue URL opened in a new tab.
             </p>
           )}

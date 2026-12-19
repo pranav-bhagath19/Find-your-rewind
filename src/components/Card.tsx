@@ -27,7 +27,7 @@ export function Card({ rewind }: Props) {
 
   return (
     <article
-      className="group rounded-xl border border-border bg-bg p-4 shadow-sm hover:shadow-md transition-colors"
+      className="group rounded-card border border-border bg-card p-4 shadow-card hover:shadow-card-hover transition-colors"
     >
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
@@ -47,7 +47,7 @@ export function Card({ rewind }: Props) {
         <div className="mt-3 flex items-center gap-3">
           <button
             onClick={handleToggle}
-            className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm hover:bg-accent/5 transition"
+            className="flex items-center gap-2 rounded-button border border-border px-3 py-2 text-sm hover:bg-accent/5 transition"
             aria-checked={checkedLocal}
             aria-label={`Mark "${rewind.name}" as visited`}
           >
@@ -74,7 +74,7 @@ export function Card({ rewind }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleOpen}
-            className="ml-auto flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-xs font-semibold text-white hover:opacity-90 transition disabled:opacity-50 disabled:pointer-events-none"
+            className="ml-auto flex items-center gap-1.5 rounded-button bg-accent px-3 py-2 text-xs font-semibold text-accent-text hover:opacity-90 transition disabled:opacity-50 disabled:pointer-events-none"
             aria-label={`Open "${rewind.name}" in a new tab`}
           >
             Open Rewind <ExternalLink className="w-4 h-4" />
