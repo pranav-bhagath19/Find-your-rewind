@@ -37,13 +37,10 @@ function hashColor(str: string): string {
 export function Logo({ url, name, size = 32, className }: Props) {
   const domain = getDomain(url);
   const [imgSrc, setImgSrc] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState(!domain || url === '#');
 
   useEffect(() => {
-    if (!domain || url === '#') {
-      setError(true);
-      return;
-    }
+    if (!domain || url === '#') return;
     const faviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=${size * 2}`;
     const img = new Image();
     img.onload = () => {
@@ -53,7 +50,7 @@ export function Logo({ url, name, size = 32, className }: Props) {
     img.src = faviconUrl;
   }, [domain, url, size]);
 
-  if (error || !domain || url === '#') {
+  if (error || !imgSrc || !domain || url === '#') {
     const bgColor = hashColor(name);
     return (
       <div

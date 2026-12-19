@@ -1,208 +1,187 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useSearchParams } from 'react-router-dom';
 import rewinds from '../../data/rewinds.json';
-import type { Rewind } from '../../types';
+import { CATEGORIES, type Rewind } from '../../types';
+import { Logo } from '../Logo';
+import '../../sections/machine-data-platform-hero/style.css';
 
 const allRewinds = rewinds as Rewind[];
 
-function Starfield({ host }: { host: React.RefObject<HTMLElement | null> }) {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const layers = [...root.current!.children] as HTMLCanvasElement[];
-    let frame: number;
-    let interacted = false;
-    let started = performance.now();
-    const positions = layers.map(() => ({ x: 0, y: 0, fromX: 0, fromY: 0, tx: 0, ty: 0, t: 0 }));
-    const stars = layers.map((_, i) =>
-      Array.from({ length: [120, 90, 60][i] }, () => ({
-        u: Math.random(),
-        v: Math.random(),
-        r: [0.6, 0.8, 1][i] + Math.random() * [0.8, 1, 1.2][i],
-        blue: Math.random() >= 0.8,
-      }))
-    );
-    function draw() {
-      const w = host.current?.clientWidth ?? 0;
-      const h = host.current?.clientHeight ?? 0;
-      layers.forEach((canvas, i) => {
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d')!;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(190, 230, 255, 0.35)';
-        for (const s of stars[i]) {
-          ctx.beginPath();
-          ctx.arc(s.u * w, s.v * h, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.blue ? '#bfe8ff' : 'rgba(250, 245, 245, 0.45)';
-          ctx.fill();
-        }
-        ctx.shadowBlur = 0;
-        for (let j = 0; j < Math.max(4, Math.floor(stars[i].length * 0.05)); j++) {
-          const x = Math.random() * w;
-          const y = Math.random() * h;
-          const r = (0.6 + Math.random() * 1.8) * 2.2;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, 'rgba(255, 255, 255, 0.6)');
-          g.addColorStop(0.5, 'rgba(160, 220, 255, 0.35)');
-          g.addColorStop(1, 'transparent');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-    }
-    function move(e: PointerEvent) {
-      if (window.innerWidth < 992) return;
-      interacted = true;
-      const r = host.current!.getBoundingClientRect();
-      positions.forEach((p, i) => {
-        p.fromX = p.x;
-        p.fromY = p.y;
-        p.tx = ((e.clientX - r.left) / r.width - 0.5) * (i + 1) * 6;
-        p.ty = ((e.clientY - r.top) / r.height - 0.5) * (i + 1) * 6;
-        p.t = performance.now();
-      });
-    }
-    function tick(now: number) {
-      positions.forEach((p, i) => {
-        if (window.innerWidth < 992) {
-          p.x = p.y = 0;
-        } else if (!interacted) {
-          const phase = ((now - started) / 20000) % 2;
-          const f = phase <= 1 ? phase : 2 - phase;
-          p.x = (i + 1) * 2 * f;
-          p.y = (i + 1) * f;
-        } else {
-          const q = Math.min(1, (now - p.t) / 600);
-          const ease = 1 - (1 - q) ** 2;
-          p.x = p.fromX + (p.tx - p.fromX) * ease;
-          p.y = p.fromY + (p.ty - p.fromY) * ease;
-        }
-        layers[i].style.transform = `translate(${p.x}px, ${p.y}px)`;
-      });
-      frame = requestAnimationFrame(tick);
-    }
-    draw();
-    frame = requestAnimationFrame(tick);
-    host.current?.addEventListener('pointermove', move);
-    const observer = new ResizeObserver(draw);
-    observer.observe(host.current!);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      host.current?.removeEventListener('pointermove', move);
-    };
-  }, [host]);
-  return <div className="stars" ref={root} aria-hidden="true"><canvas /><canvas /><canvas /></div>;
-}
+function Flares() {
+  const ref = useRef<HTMLCanvasElement>(null);
 
-function LogoRow() {
-  const validRewinds = allRewinds.filter(r => r.url !== '#' && r.logo);
-  return (
-    <div className="logo-row" aria-label="Featured rewinds">
-      {validRewinds.slice(0, 8).map((r) => (
-        <a
-          key={r.id}
-          href={r.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="logo-item"
-          aria-label={r.name}
-        >
-          <img src={r.logo} alt="" loading="lazy" />
-        </a>
-      ))}
-    </div>
-  );
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const start = performance.now();
+
+    function draw(now: number) {
+      if (!c || !ctx) return;
+      const w = c.clientWidth;
+      c.width = w;
+      c.height = 670;
+      ctx.clearRect(0, 0, w, 670);
+      const offset = (w - 853) / 2;
+      const t = reduced ? 10 : (now - start) / 1000;
+      const intro = 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - 0.25) / 3.2)), 3);
+      const lines: [number, number, number, number][] = [
+        [383.71, 373.71, 387.5, 1],
+        [470.53, 197.53, 278.6, 0.7],
+        [468.03, 364.03, 270.8, 0.62],
+        [249.53, 330.53, 352.1, 0.47],
+        [468.21, 456.21, 270.8, 0.06],
+        [315.71, 177.71, 247.5, 0.05],
+      ];
+      ctx.save();
+      ctx.translate(offset, 0);
+      for (const [x, y, len, a] of lines) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-Math.PI / 4);
+        const l = len * (0.18 + 0.82 * intro);
+        const g = ctx.createLinearGradient(-l, 0, l, 0);
+        g.addColorStop(0, '#090909');
+        g.addColorStop(0.2, '#432000');
+        g.addColorStop(0.48, '#d57813');
+        g.addColorStop(0.54, a === 1 ? '#fff7e7' : '#af6100');
+        g.addColorStop(0.8, '#542300');
+        g.addColorStop(1, '#090909');
+        ctx.globalAlpha = a * intro * (0.93 + 0.07 * Math.sin(t * 0.55));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(-l, 0);
+        ctx.lineTo(l, 0);
+        ctx.stroke();
+        const pos = Math.sin(t * 0.25) * l * 0.8;
+        const glow = ctx.createRadialGradient(pos, 0, 0, pos, 0, 60);
+        glow.addColorStop(0, '#f8b65408');
+        glow.addColorStop(1, '#d5781300');
+        ctx.fillStyle = glow;
+        ctx.fillRect(pos - 60, -60, 120, 120);
+        ctx.restore();
+      }
+      ctx.restore();
+      ctx.globalCompositeOperation = 'destination-in';
+      const mask = ctx.createRadialGradient(offset + 400, 358, 119, offset + 400, 358, 340);
+      mask.addColorStop(0, '#000');
+      mask.addColorStop(1, 'transparent');
+      ctx.fillStyle = mask;
+      ctx.fillRect(0, 0, w, 670);
+      ctx.globalCompositeOperation = 'source-over';
+      if (!reduced) raf = requestAnimationFrame(draw);
+    }
+
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return <canvas ref={ref} className="flares" aria-hidden="true" />;
 }
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get('q') || '');
-
-  const handleSearch = (e: React.FormEvent) => {
+  const scrollToFinder = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (query.trim()) {
-      setSearchParams({ q: query.trim() });
-    } else {
-      setSearchParams({});
-    }
+    document.getElementById('finder')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const words = 'Every Rewind 2026, in one place.'.split(' ');
-  let letterIndex = 0;
-
   return (
-    <main>
-      <section className="hero" ref={heroRef} aria-label="All Rewinds hero">
-        <Starfield host={heroRef} />
-        <div className="container">
-          <div className="hero-grid">
-            <div className="content">
-              <h1 aria-label="Every Rewind 2026, in one place">
-                {words.map((word, i) => (
-                  <span key={i} className="word" aria-hidden="true">
-                    {[...word].map((letter, j) => (
-                      <span className="letter" key={j} style={{ animationDelay: `${0.7 + letterIndex++ * 0.04}s` }}>
-                        {letter}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </h1>
-              <p className="description">
-                Find your year in review from the tools you use. Tick them off as you go.
-              </p>
-              <form onSubmit={handleSearch} className="hero-search">
-                <label htmlFor="hero-search" className="sr-only">Search rewinds</label>
-                <input
-                  id="hero-search"
-                  type="search"
-                  placeholder="Search rewinds…"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  autoComplete="off"
-                />
-                <button type="submit" className="search-submit" aria-label="Search">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="M21 21l-4.35-4.35" />
-                  </svg>
-                </button>
-              </form>
-              <div className="compliance">
-                <svg viewBox="0 0 10 11" fill="none" aria-hidden="true">
-                  <path d="M2.4 5V3a2.5 2.5 0 0 1 5 0v2M1.4 5h7a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="0.85" />
-                </svg>
-                <span>Not affiliated with the companies listed.</span>
-              </div>
-              <div className="hero-ctas">
-                <Link to="/c/dev-tools" className="cta primary">
-                  <span>Explore Rewinds</span>
-                  <i aria-hidden="true" />
-                </Link>
-                <Link to="/submit" className="cta secondary">
-                  Submit a Rewind
-                </Link>
-              </div>
-            </div>
-            <div className="art">
-              <LogoRow />
+    <div className="machine-data-platform-hero-root">
+      <section className="hero" aria-label="All Rewinds 2026">
+        <div className="section">
+          <div className="intro">
+            <h1>Every Rewind 2026, in one place.</h1>
+            <p>Find your year in review from the tools you use. Tick them off as you go.</p>
+            <div className="actions">
+              <a className="primary" href="#finder" onClick={scrollToFinder}>
+                Explore Rewinds <span aria-hidden="true">→</span>
+              </a>
+              <Link to="/submit">Submit a Rewind</Link>
             </div>
           </div>
-          <div className="proof">
-            <div className="rating">
-              <span aria-label="Community driven">✦ Community driven · Open source · No tracking</span>
-            </div>
-            <div className="companies">
-              <p>{allRewinds.length}+<br/>Rewinds listed</p>
+
+          <div className="visual">
+            <Flares />
+            <div className="demo">
+              <div className="frame" style={{ width: '100%' }}>
+                <div className="product" style={{ padding: '20px' }}>
+                  <div
+                    className="tabs"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      paddingBottom: '14px',
+                      marginBottom: '16px',
+                      borderBottom: '1px solid var(--color-border-subtle)',
+                    }}
+                  >
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-muted)' }}>
+                      ALL_REWINDS // 2026_DIRECTORY
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-badge-text)' }}>
+                      {allRewinds.length} LISTED
+                    </span>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                      gap: '12px',
+                    }}
+                  >
+                    {allRewinds.map((item) => (
+                      <div
+                        key={item.id}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '12px',
+                          padding: '12px 14px',
+                          borderRadius: '8px',
+                          border: '1px solid var(--color-border)',
+                          background: 'var(--color-card-bg)',
+                        }}
+                      >
+                        <Logo url={item.url} name={item.name} size={32} />
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div
+                            style={{
+                              fontSize: '13px',
+                              fontWeight: 500,
+                              color: 'var(--color-fg)',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                            }}
+                          >
+                            {item.name}
+                          </div>
+                          <div
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '11px',
+                              color: 'var(--color-muted)',
+                            }}
+                          >
+                            {CATEGORIES[item.category]}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

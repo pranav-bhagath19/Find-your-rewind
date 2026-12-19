@@ -1,216 +1,321 @@
-import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
 import { config } from '../../config';
+import { CATEGORIES, type Category } from '../../types';
+import { useTheme } from '../../contexts/ThemeContext';
+import '../../sections/navigation/style.css';
 
-const CATEGORIES = ['dev-tools', 'ai', 'learning', 'finance', 'media', 'other'] as const;
+const CATEGORY_LIST = Object.entries(CATEGORIES) as [Category, string][];
 
-function Chevron() {
+const CATEGORY_DESCS: Record<Category, string> = {
+  'dev-tools': 'IDEs, repos, cloud & developer platforms',
+  ai: 'AI assistants, models & creative tools',
+  learning: 'Courses, languages & reading apps',
+  finance: 'Banking, investing & budgeting apps',
+  media: 'Music, podcasts, video & gaming',
+  other: 'Productivity, fitness & everything else',
+};
+
+function BrandLogo({ onClick }: { onClick?: () => void }) {
   return (
-    <svg className="chevron" viewBox="0 0 9 5" aria-hidden="true">
-      <path d="M.75.75 4.195 4.195 7.64.75" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function IconPair({ images, small = false }: { images: string[]; small?: boolean }) {
-  return (
-    <span className={`icon-pair ${small ? 'small' : ''}`} aria-hidden="true">
-      {images.map((src, i) => (
-        <img key={i} src={src} alt="" className={i ? 'hover-icon' : ''} />
-      ))}
-    </span>
+    <Link to="/" className="logo" aria-label="All Rewinds home" onClick={onClick} style={{ width: 'auto', gap: '8px' }}>
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" style={{ width: 24, height: 24 }}>
+        <rect width="32" height="32" rx="7" fill="var(--color-accent)" />
+        <path
+          d="M16 8a8 8 0 1 0 7.45 10.9M16 8l-3 3m3-3 3 3"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span style={{ fontWeight: 600, fontSize: '15px', letterSpacing: '-0.02em' }}>All Rewinds</span>
+    </Link>
   );
 }
 
 export function Nav() {
-  const [banner, setBanner] = useState(true);
-  const [open, setOpen] = useState<number | null>(null);
-  const [mobileMenu, setMobileMenu] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [demo, setDemo] = useState(false);
-  const delay = useRef<number | undefined>(undefined);
-  const closeDelay = useRef<number | undefined>(undefined);
-  const navRef = useRef<HTMLElement>(null);
-  const triggersRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const [sub, setSub] = useState<string | null>(null);
+  const [center, setCenter] = useState(420);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const openTimer = useRef<number | undefined>(undefined);
+  const headerRef = useRef<HTMLElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+
+  const cancel = () => {
+    window.clearTimeout(timer.current);
+    window.clearTimeout(openTimer.current);
+  };
+
+  const openDropdown = () => {
+    cancel();
+    if (triggerRef.current) {
+      const r = triggerRef.current.getBoundingClientRect();
+      setCenter(r.x + r.width / 2);
+    }
+    setOpen(true);
+  };
+
+  const closeDropdown = () => {
+    window.clearTimeout(openTimer.current);
+    timer.current = window.setTimeout(() => setOpen(false), 160);
+  };
 
   useEffect(() => {
-    function resize() {
-      setMobile(window.innerWidth <= 991);
-      hide();
-      setMobileMenu(false);
-    }
-    function key(e: KeyboardEvent) {
+    setOpen(false);
+    setMobile(false);
+    setSub(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (demo) setDemo(false);
-        else if (open !== null) {
-          setOpen(null);
-          triggersRef.current[open]?.focus();
-        } else setMobileMenu(false);
+        setOpen(false);
+        setMobile(false);
+        setSub(null);
       }
-    }
-    function outside(e: MouseEvent) {
-      if (!navRef.current?.contains(e.target as Node)) hide();
-    }
-    window.addEventListener('resize', resize);
-    document.addEventListener('keydown', key);
-    document.addEventListener('click', outside);
-    return () => {
-      window.removeEventListener('resize', resize);
-      document.removeEventListener('keydown', key);
-      document.removeEventListener('click', outside);
     };
-  }, [open, demo]);
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node) && !popupRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenu || demo ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileMenu, demo]);
+    if (!mobile) return;
+    const prior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const nodes = [...document.querySelectorAll<HTMLElement>('.mobile-dialog a, .mobile-dialog button')];
+      const i = nodes.indexOf(document.activeElement as HTMLElement);
+      if ((e.shiftKey && i <= 0) || (!e.shiftKey && i === nodes.length - 1)) {
+        e.preventDefault();
+        nodes[e.shiftKey ? nodes.length - 1 : 0]?.focus();
+      }
+    };
+    window.addEventListener('keydown', trap);
+    return () => {
+      document.body.style.overflow = prior;
+      window.removeEventListener('keydown', trap);
+    };
+  }, [mobile]);
 
-  function hide() {
-    const d = delay.current;
-    const cd = closeDelay.current;
-    if (d) window.clearTimeout(d);
-    if (cd) window.clearTimeout(cd);
-    setOpen(null);
-  }
-
-  function show(i: number) {
-    const d = delay.current;
-    const cd = closeDelay.current;
-    if (d) window.clearTimeout(d);
-    if (cd) window.clearTimeout(cd);
-    delay.current = setTimeout(() => setOpen(i), open === null ? 0 : 80);
-  }
-
-  const ctas = (
-    <>
-      <Link to="/submit">
-        <IconPair small images={['', '']} />
-        Submit a Rewind
-      </Link>
-      <Link to="/about">
-        <IconPair small images={['', '']} />
-        About
-      </Link>
-      <a
-        href={config.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <IconPair small images={['', '']} />
-        GitHub
-      </a>
-    </>
-  );
+  const dropdownWidth = 524;
+  const dropdownLeft =
+    typeof window !== 'undefined'
+      ? Math.max(8, Math.min(center - dropdownWidth / 2, window.innerWidth - dropdownWidth - 8))
+      : 200;
 
   return (
-    <>
-      <header id="reconstruction" className={banner ? '' : 'dismissed'} role="banner">
-        <div className={`announcement ${!banner ? 'hidden' : ''}`}>
-          <div className="announcement-inner">
-            <svg className="announcement-logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-              <circle cx="16" cy="16" r="15" fill="var(--color-accent)" />
-              <text x="16" y="22" text-anchor="middle" fill="var(--color-accent-text)" font-size="16" font-weight="bold">↻</text>
-            </svg>
-            <p>Rewind 2026 season is live. Know one we missed? <a href="/submit"><span>Submit it</span><span>→</span></a></p>
-          </div>
-          <button aria-label="Dismiss announcement" className="dismiss" onClick={() => { setBanner(false); hide(); }}>
-            <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
-              <path d="M1 1L13 15M13 1L1 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-
-        <nav ref={navRef} aria-label="Main navigation"
-          onMouseEnter={() => clearTimeout(closeDelay.current)}
-          onMouseLeave={() => { if (!mobile) { clearTimeout(delay.current); closeDelay.current = setTimeout(hide, 200); } }}>
-          <div className="nav-bar">
-            <Link to="/" className="brand" aria-label="All Rewinds home">
-              <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-                <circle cx="16" cy="16" r="15" fill="var(--color-accent)" />
-                <text x="16" y="22" text-anchor="middle" fill="var(--color-accent-text)" font-size="16" font-weight="bold">↻</text>
-              </svg>
-              <span>All Rewinds</span>
-            </Link>
-
-            <div className={`nav-menu ${mobileMenu ? 'menu-open' : ''}`} style={{ '--menu-top': banner ? '222px' : '94px' } as React.CSSProperties}>
-              <div className="nav-list">
+    <div className="navigation-root">
+      <header ref={headerRef} className="site-header">
+        <div className="header-inner">
+          <BrandLogo />
+          <nav aria-label="Main navigation" className="desktop-nav" onMouseLeave={closeDropdown}>
+            <ul>
+              <li>
+                <Link to="/" onMouseEnter={() => { cancel(); setOpen(false); }}>
+                  Home
+                </Link>
+              </li>
+              <li>
                 <button
-                  ref={e => { triggersRef.current[0] = e; }}
-                  key="categories"
-                  className={`trigger ${open === 0 ? 'active' : ''}`}
-                  aria-expanded={open === 0}
-                  aria-controls="panel-categories"
-                  onMouseEnter={() => { if (!mobile) show(0); }}
-                  onClick={() => { clearTimeout(delay.current!); setOpen(open === 0 ? null : 0); }}
+                  ref={triggerRef}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls="nav-dropdown"
+                  className={open ? 'active' : ''}
+                  onMouseEnter={() => {
+                    cancel();
+                    openTimer.current = window.setTimeout(openDropdown, 80);
+                  }}
+                  onClick={() => (open ? setOpen(false) : openDropdown())}
                 >
-                  Categories <Chevron />
-                  <span className="mobile-arrow">›</span>
+                  Categories
                 </button>
-                <Link to="/about" onMouseEnter={() => !mobile && hide()} className="nav-link">About</Link>
-              </div>
-
-              <div className="actions">
-                <Link to="/submit" onMouseEnter={() => !mobile && hide()} className="signup">Submit</Link>
+              </li>
+              <li>
+                <Link to="/submit" onMouseEnter={() => { cancel(); setOpen(false); }}>
+                  Submit
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" onMouseEnter={() => { cancel(); setOpen(false); }}>
+                  About
+                </Link>
+              </li>
+              <li>
                 <a
                   href={config.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={() => !mobile && hide()}
-                  className="github-link"
-                  aria-label="View on GitHub (opens in new tab)"
+                  onMouseEnter={() => { cancel(); setOpen(false); }}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                  </svg>
+                  GitHub
                 </a>
-              </div>
+              </li>
+            </ul>
+          </nav>
 
-              <div className="mobile-actions">
-                <Link to="/submit" className="signup">Submit</Link>
-                <button
-                  className={`hamburger ${mobileMenu ? 'is-open' : ''}`}
-                  aria-label={mobileMenu ? 'Close menu' : 'Open menu'}
-                  aria-expanded={mobileMenu}
-                  onClick={() => { setMobileMenu(!mobileMenu); hide(); }}
-                >
-                  <span /><span />
-                </button>
-              </div>
+          <div className="header-actions">
+            <div className="actions">
+              <button
+                type="button"
+                className="signin"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                style={{ padding: '4px 8px', height: 28, borderRadius: 6, display: 'inline-flex', alignItems: 'center' }}
+              >
+                {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+              </button>
+              <Link to="/submit" className="start">
+                Submit Rewind
+                <span className="arrow" aria-hidden="true">
+                  <span>→</span>
+                  <span>→</span>
+                </span>
+              </Link>
             </div>
 
-            <div className={`mega ${open !== null ? 'is-open' : ''}`}>
-              <section id="panel-categories" className={`menu-panel ${open === 0 ? 'active' : ''}`} aria-label="Categories" inert={open !== 0}>
-                <div className="panel-mobile-header">
-                  <button onClick={() => { setOpen(null); triggersRef.current[0]?.focus(); }}>‹ <span>Categories</span></button>
-                  <button aria-label="Close menu" onClick={() => { setOpen(null); setMobileMenu(false); }}>×</button>
-                </div>
-                <div className="panel-inner">
-                  <div className="columns">
-                    <div className="column">
-                      <div className="group">
-                        <div className="group-links">
-                          {CATEGORIES.map((cat) => (
-                            <Link key={cat} to={`/c/${cat}`} className="panel-link">
-                              <div className="link-copy">
-                                <div className="link-title">{cat.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</div>
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
+            <button
+              type="button"
+              className="mobile-toggle"
+              aria-label="Open menu"
+              aria-expanded={mobile}
+              onClick={() => {
+                setMobile(true);
+                setSub(null);
+              }}
+            >
+              <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                {[6, 12, 18, 24].map((y) => (
+                  <g key={y}>
+                    <path d={`M4 ${y}H22V${y + 2}H4z`} />
+                    <path d={`M26 ${y}H28V${y + 2}H26z`} />
+                  </g>
+                ))}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
 
-              <div className="mega-footer">
-                {ctas}
-              </div>
+      <div
+        ref={popupRef}
+        id="nav-dropdown"
+        className={`dropdown ${open ? 'is-open' : ''}`}
+        style={{ left: dropdownLeft, width: dropdownWidth, height: 244 }}
+        onMouseEnter={cancel}
+        onMouseLeave={closeDropdown}
+        aria-hidden={!open}
+        inert={!open ? true : undefined}
+      >
+        <div className="dropdown-content" style={{ width: dropdownWidth - 8 }}>
+          <div className="item-grid">
+            {CATEGORY_LIST.map(([cat, label]) => (
+              <Link
+                key={cat}
+                to={`/c/${cat}`}
+                className="menu-item"
+                onClick={() => setOpen(false)}
+              >
+                <span className="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <path d="M4 7h16M4 12h10M4 17h7" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <span className="item-copy">
+                  <span className="item-title">{label}</span>
+                  <span className="item-desc">{CATEGORY_DESCS[cat]}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {mobile && (
+        <div className="mobile-dialog" role="dialog" aria-modal="true" aria-label="Site menu">
+          <div className="mobile-head">
+            <BrandLogo onClick={() => setMobile(false)} />
+            <button type="button" autoFocus aria-label="Close menu" onClick={() => setMobile(false)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="mobile-body">
+            {sub ? (
+              <>
+                <button type="button" aria-label="Back" className="back" onClick={() => setSub(null)}>
+                  ‹ <span>Back</span>
+                </button>
+                <h2>Categories</h2>
+                <div className="mobile-items">
+                  {CATEGORY_LIST.map(([cat, label]) => (
+                    <Link key={cat} to={`/c/${cat}`} className="menu-item" onClick={() => setMobile(false)}>
+                      <span className="item-copy">
+                        <span className="item-title">{label}</span>
+                        <span className="item-desc">{CATEGORY_DESCS[cat]}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <nav aria-label="Mobile navigation">
+                <Link to="/" onClick={() => setMobile(false)}>Home</Link>
+                <button type="button" onClick={() => setSub('categories')}>
+                  Categories
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <Link to="/submit" onClick={() => setMobile(false)}>Submit</Link>
+                <Link to="/about" onClick={() => setMobile(false)}>About</Link>
+                <a href={config.githubUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMobile(false)}>
+                  GitHub (opens in new tab)
+                </a>
+              </nav>
+            )}
+          </div>
+          <div className="mobile-footer">
+            <div className="actions">
+              <button
+                type="button"
+                className="signin"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              >
+                {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
+              <Link to="/submit" className="start" onClick={() => setMobile(false)}>
+                Submit Rewind
+                <span className="arrow" aria-hidden="true">
+                  <span>→</span>
+                  <span>→</span>
+                </span>
+              </Link>
             </div>
           </div>
-        </nav>
-      </header>
-    </>
+        </div>
+      )}
+    </div>
   );
 }

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import type { Rewind } from '../types';
 import { useVisited } from '../contexts/VisitedContext';
@@ -13,16 +12,18 @@ interface Props {
 export function Card({ rewind }: Props) {
   const { toggleVisited, isVisited } = useVisited();
   const checked = isVisited(rewind.id);
-  const [checkedLocal, setCheckedLocal] = useState(checked);
+  const isPlaceholder = rewind.url === '#';
 
   const handleToggle = () => {
-    setCheckedLocal((prev) => !prev);
     toggleVisited(rewind.id);
   };
 
   const handleOpen = (e: React.MouseEvent) => {
+    if (isPlaceholder) {
+      e.preventDefault();
+      return;
+    }
     e.preventDefault();
-    if (rewind.url === '#') return;
     window.open(rewind.url, '_blank', 'noopener,noreferrer');
   };
 
@@ -50,9 +51,11 @@ export function Card({ rewind }: Props) {
         </div>
         <div className="mt-3 flex items-center gap-3">
           <button
+            type="button"
+            role="checkbox"
             onClick={handleToggle}
             className="flex items-center gap-2 rounded-button border border-border px-3 py-2 text-sm hover:bg-accent/5 transition"
-            aria-checked={checkedLocal}
+            aria-checked={checked}
             aria-label={`Mark "${rewind.name}" as visited`}
           >
             <svg
@@ -64,10 +67,10 @@ export function Card({ rewind }: Props) {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className={`shrink-0 ${checkedLocal ? 'text-accent' : 'text-muted'}`}
+              className={`shrink-0 ${checked ? 'text-accent' : 'text-muted'}`}
             >
               <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-              {checkedLocal && (
+              {checked && (
                 <path d="M20 6L9 17l-5-5" />
               )}
             </svg>
@@ -75,11 +78,12 @@ export function Card({ rewind }: Props) {
           </button>
           <a
             href={rewind.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isPlaceholder ? undefined : '_blank'}
+            rel={isPlaceholder ? undefined : 'noopener noreferrer'}
             onClick={handleOpen}
-            className="ml-auto flex items-center gap-1.5 rounded-button bg-accent px-3 py-2 text-xs font-semibold text-accent-text hover:opacity-90 transition disabled:opacity-50 disabled:pointer-events-none"
-            aria-label={`Open "${rewind.name}" in a new tab`}
+            aria-disabled={isPlaceholder}
+            className={`ml-auto flex items-center gap-1.5 rounded-button bg-accent px-3 py-2 text-xs font-semibold text-accent-text hover:opacity-90 transition ${isPlaceholder ? 'opacity-50 pointer-events-none' : ''}`}
+            aria-label={isPlaceholder ? `"${rewind.name}" link coming soon` : `Open "${rewind.name}" in a new tab`}
           >
             Open Rewind <ExternalLink className="w-4 h-4" />
           </a>
