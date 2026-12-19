@@ -6,18 +6,16 @@ const CATEGORY_LIST = Object.entries(CATEGORIES) as [Category, string][];
 
 export function Footer() {
   return (
-    <footer className="border-t-4 border-border-bright bg-panel pb-24" role="contentinfo">
-      <div className="max-w-[1200px] mx-auto px-4 py-10">
+    <footer className="border-t border-border bg-surface pb-20" role="contentinfo">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          <div className="space-y-2">
-            <span className="text-sm text-fg block" style={{ fontFamily: 'var(--font-pixel)' }}>
-              ALL REWINDS
-            </span>
+          <div className="space-y-1.5">
+            <span className="text-sm font-semibold text-fg block">All Rewinds</span>
             <p className="text-xs text-secondary">Every Rewind 2026, in one place.</p>
           </div>
 
           <nav aria-label="Browse">
-            <h3 className="text-xs text-cyan uppercase mb-3" style={{ fontFamily: 'var(--font-label)' }}>
+            <h3 className="text-xs font-medium uppercase tracking-wider text-muted mb-3" style={{ fontFamily: 'var(--font-mono)' }}>
               Browse
             </h3>
             <ul className="space-y-1.5 text-sm">
@@ -32,7 +30,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Project">
-            <h3 className="text-xs text-magenta uppercase mb-3" style={{ fontFamily: 'var(--font-label)' }}>
+            <h3 className="text-xs font-medium uppercase tracking-wider text-muted mb-3" style={{ fontFamily: 'var(--font-mono)' }}>
               Project
             </h3>
             <ul className="space-y-1.5 text-sm">
@@ -60,9 +58,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-8 pt-6 border-t-2 border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
+        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
           <p>Not affiliated with the companies listed.</p>
-          <p style={{ fontFamily: 'var(--font-label)' }}>↑↑↓↓←→←→BA</p>
+          <p style={{ fontFamily: 'var(--font-mono)' }}>All Rewinds 2026</p>
         </div>
       </div>
     </footer>

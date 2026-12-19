@@ -24,21 +24,18 @@ export function Category() {
     <>
       <Nav />
       <main className="flex-1">
-        <div className="max-w-[1200px] mx-auto px-4 pt-12">
-          <div className="flex items-center gap-2 text-xs text-cyan uppercase mb-3" style={{ fontFamily: 'var(--font-label)' }}>
-            <Link to="/" className="hover:text-fg">
-              HOME
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10">
+          <div className="flex items-center gap-2 text-xs text-muted mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
+            <Link to="/" className="hover:text-fg transition-colors">
+              home
             </Link>
             <span>/</span>
-            <span className="text-fg">{label}</span>
+            <span className="text-fg">{validCategory ?? 'all'}</span>
           </div>
-          <h1
-            className="text-xl sm:text-2xl text-fg leading-relaxed"
-            style={{ fontFamily: 'var(--font-pixel)', textShadow: '3px 3px 0 var(--color-magenta)' }}
-          >
-            {label.toUpperCase()} REWINDS
+          <h1 className="text-2xl sm:text-3xl font-bold text-fg">
+            {label} Rewinds
           </h1>
-          <p className="mt-2 text-sm text-secondary">
+          <p className="mt-1 text-sm text-secondary">
             Year-in-review pages in {label.toLowerCase()}.
           </p>
         </div>

@@ -1,38 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0B0B14;
-  --color-panel: #14142B;
-  --color-panel-raised: #1C1C3A;
-  --color-border: #3A3A66;
-  --color-border-bright: rgba(255, 255, 255, 0.9);
+  /* Developer Dark Palette (GitHub Dark / Terminal) */
+  --color-bg: #0D1117;
+  --color-surface: #161B22;
+  --color-surface-raised: #1F242D;
+  --color-border: #30363D;
+  --color-border-hover: #484F58;
 
-  --color-fg: #F4F4FF;
-  --color-secondary: #A5A5CC;
-  --color-muted: #6E6E99;
+  --color-fg: #E6EDF3;
+  --color-secondary: #8B949E;
+  --color-muted: #6E7681;
 
-  --color-magenta: #FF4D8D;
-  --color-cyan: #22D3EE;
-  --color-yellow: #FACC15;
-  --color-green: #4ADE80;
-  --color-orange: #FB923C;
-  --color-violet: #A78BFA;
+  --color-accent: #2F81F7;
+  --color-accent-hover: #58A6FF;
+  --color-accent-text: #FFFFFF;
+  --color-success: #3FB950;
+  --color-warning: #D29922;
+  --color-danger: #F85149;
 
-  --color-cat-dev-tools: #22D3EE;
-  --color-cat-ai: #FF4D8D;
-  --color-cat-learning: #FACC15;
-  --color-cat-finance: #4ADE80;
-  --color-cat-media: #FB923C;
-  --color-cat-other: #A78BFA;
+  /* Muted syntax-inspired category colors */
+  --color-cat-dev-tools: #58A6FF;
+  --color-cat-ai: #D2A8FF;
+  --color-cat-learning: #E3B341;
+  --color-cat-finance: #3FB950;
+  --color-cat-media: #F78166;
+  --color-cat-other: #8B949E;
 
   --color-logo-tile: #FFFFFF;
-  --color-shadow: #000000;
 
-  --font-pixel: 'Press Start 2P', monospace;
-  --font-label: 'Silkscreen', monospace;
-  --font-body: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-none: 0px;
+  --radius-card: 8px;
+  --radius-button: 6px;
+  --radius-input: 6px;
+  --radius-badge: 9999px;
 }
 
 @layer base {
@@ -40,11 +43,12 @@
   *::before,
   *::after {
     box-sizing: border-box;
-    border-radius: 0 !important;
   }
 
   html {
     color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
   }
 
@@ -52,10 +56,17 @@
     margin: 0;
     background-color: var(--color-bg);
     color: var(--color-fg);
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.6;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
   }
 
   button,
@@ -76,7 +87,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-yellow) !important;
+    outline: 2px solid var(--color-accent-hover);
     outline-offset: 2px;
   }
 
@@ -90,95 +101,4 @@
       scroll-behavior: auto !important;
     }
   }
-}
-
-/* Pixel utilities */
-.pixel-shadow {
-  box-shadow: 4px 4px 0 var(--color-shadow);
-}
-
-.pixel-shadow-lg {
-  box-shadow: 6px 6px 0 var(--color-shadow);
-}
-
-.pixel-btn {
-  box-shadow: 4px 4px 0 var(--color-shadow);
-  transition: transform 100ms steps(2), box-shadow 100ms steps(2), background-color 100ms steps(2);
-}
-
-.pixel-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-shadow);
-}
-
-/* Pixel grid background */
-.bg-pixel-grid {
-  background-image:
-    linear-gradient(to right, rgba(58, 58, 102, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(58, 58, 102, 0.22) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* Optional CRT scanlines at 3% opacity */
-.crt-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crt-scanlines {
-    display: none;
-  }
-}
-
-@keyframes pixel-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.animate-pixel-blink {
-  animation: pixel-blink 1s steps(1) infinite;
-}
-
-@keyframes star-twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
-}
-
-.pixel-star {
-  animation: star-twinkle 2.8s steps(3) infinite;
-}
-
-@keyframes pixel-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-pixel-marquee {
-  animation: pixel-marquee 36s linear infinite;
-}
-
-.animate-pixel-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-pixel-marquee {
-    animation: none;
-  }
-}
-
-/* Konami rainbow easter egg */
-@keyframes konami-rainbow {
-  0% { filter: hue-rotate(0deg) saturate(1.25); }
-  100% { filter: hue-rotate(360deg) saturate(1.25); }
-}
-
-.konami-active {
-  animation: konami-rainbow 2s linear infinite;
 }

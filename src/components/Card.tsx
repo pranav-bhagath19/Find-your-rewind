@@ -1,9 +1,6 @@
-import { useState } from 'react';
+import { Check, ExternalLink } from 'lucide-react';
 import type { Rewind } from '../types';
-import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 import { useVisited } from '../contexts/VisitedContext';
-import { useArcade } from '../contexts/ArcadeContext';
-import { playCheckBlip, playOpenBlip } from '../lib/sound';
 import { CategoryBadge } from './CategoryBadge';
 import { LoginTag } from './LoginTag';
 import { Logo } from './Logo';
@@ -14,20 +11,8 @@ interface Props {
 
 export function Card({ rewind }: Props) {
   const { toggleVisited, isVisited } = useVisited();
-  const { soundOn } = useArcade();
   const checked = isVisited(rewind.id);
   const isPlaceholder = rewind.url === '#';
-  const accentColor = CATEGORY_COLOR_VAR[rewind.category];
-  const [burst, setBurst] = useState(false);
-
-  const handleToggle = () => {
-    if (!checked) {
-      setBurst(true);
-      window.setTimeout(() => setBurst(false), 320);
-    }
-    if (soundOn) playCheckBlip();
-    toggleVisited(rewind.id);
-  };
 
   const handleOpen = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isPlaceholder) {
@@ -35,76 +20,65 @@ export function Card({ rewind }: Props) {
       return;
     }
     e.preventDefault();
-    if (soundOn) playOpenBlip();
     window.open(rewind.url, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <article
       tabIndex={0}
-      className="group relative flex flex-col justify-between h-full bg-panel-raised border-4 p-5 transition-transform duration-100 hover:-translate-y-1 pixel-shadow hover:pixel-shadow-lg"
-      style={{ borderColor: accentColor }}
+      className="flex flex-col justify-between h-full rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-hover hover:bg-surface-raised"
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3.5">
         <div className="flex items-start justify-between gap-3">
-          <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={64} />
+          <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={48} />
           <div className="flex flex-col items-end gap-1.5">
             <CategoryBadge category={rewind.category} />
             {checked && (
               <span
-                className="px-2 py-0.5 text-[10px] font-bold uppercase bg-green text-bg border-2 border-border-bright"
-                style={{ fontFamily: 'var(--font-label)' }}
+                className="text-[11px] font-medium text-success"
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
-                CLEARED
+                visited
               </span>
             )}
           </div>
         </div>
 
-        <div className={checked ? 'opacity-65' : 'opacity-100'}>
-          <h3 className="text-[18px] font-bold text-fg leading-snug line-clamp-1" title={rewind.name}>
+        <div className={checked ? 'opacity-70' : 'opacity-100'}>
+          <h3 className="text-[16px] font-semibold text-fg leading-snug line-clamp-1" title={rewind.name}>
             {rewind.name}
           </h3>
-          <p className="mt-1.5 text-sm text-secondary line-clamp-2 leading-relaxed">
+          <p className="mt-1 text-sm text-secondary line-clamp-2 leading-relaxed">
             {rewind.tagline}
           </p>
         </div>
 
         {rewind.requiresLogin && (
-          <div className={checked ? 'opacity-65' : 'opacity-100'}>
+          <div className={checked ? 'opacity-70' : 'opacity-100'}>
             <LoginTag />
           </div>
         )}
       </div>
 
-      <div className="mt-5 pt-4 border-t-2 border-border flex items-center justify-between gap-3">
+      <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between gap-3">
         <button
           type="button"
           role="checkbox"
           aria-checked={checked}
           aria-label={`Mark "${rewind.name}" as visited`}
-          onClick={handleToggle}
-          className="relative inline-flex items-center gap-2.5 text-xs font-medium text-secondary hover:text-fg transition-colors duration-100"
+          onClick={() => toggleVisited(rewind.id)}
+          className="inline-flex items-center gap-2 text-xs font-medium text-secondary hover:text-fg transition-colors duration-150"
         >
           <span
-            className="relative flex items-center justify-center w-5 h-5 border-2 border-border-bright"
-            style={{ backgroundColor: checked ? accentColor : 'var(--color-bg)' }}
+            className={`flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors duration-150 ${
+              checked
+                ? 'bg-success border-success text-bg'
+                : 'border-border-hover bg-bg'
+            }`}
           >
-            {checked && (
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M2 6h2v2h2V6h2V4h2V2H8v2H6v2H4V4H2v2z" fill="var(--color-bg)" />
-              </svg>
-            )}
-            {burst && (
-              <span
-                className="pointer-events-none absolute -inset-2 border-2 border-yellow animate-ping"
-                aria-hidden="true"
-              />
-            )}
+            {checked && <Check className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />}
           </span>
-          <span style={{ fontFamily: 'var(--font-label)' }} className="text-[11px] uppercase">
-            {checked ? 'Cleared' : 'Tick off'}
-          </span>
+          <span>{checked ? 'Visited' : 'Mark visited'}</span>
         </button>
 
         <a
@@ -114,17 +88,14 @@ export function Card({ rewind }: Props) {
           onClick={handleOpen}
           aria-disabled={isPlaceholder}
           aria-label={isPlaceholder ? `"${rewind.name}" placeholder link` : `Open "${rewind.name}" in a new tab`}
-          className={`pixel-btn inline-flex items-center gap-1.5 px-3 py-2 text-[11px] border-2 ${
+          className={`inline-flex items-center gap-1.5 rounded-button px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
             isPlaceholder
-              ? 'border-border bg-panel text-muted cursor-not-allowed'
-              : 'border-border-bright text-bg font-bold'
+              ? 'border border-border bg-bg text-muted cursor-not-allowed opacity-60'
+              : 'bg-accent text-accent-text hover:bg-accent-hover'
           }`}
-          style={{
-            fontFamily: 'var(--font-pixel)',
-            backgroundColor: isPlaceholder ? undefined : accentColor,
-          }}
         >
-          OPEN ▶
+          Open Rewind
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>
     </article>

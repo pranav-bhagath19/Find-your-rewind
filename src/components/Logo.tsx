@@ -25,7 +25,7 @@ function getInitial(name: string): string {
   return (clean[0] || name[0] || 'R').toUpperCase();
 }
 
-export function Logo({ url, name, logo, category = 'other', size = 64, className = '' }: Props) {
+export function Logo({ url, name, logo, category = 'other', size = 48, className = '' }: Props) {
   const domain = getDomain(url);
   const customSrc = logo && logo.trim() ? logo : null;
   const faviconSrc =
@@ -70,14 +70,13 @@ export function Logo({ url, name, logo, category = 'other', size = 64, className
   if (failed || !loadedSrc) {
     return (
       <div
-        className={`shrink-0 flex items-center justify-center border-4 border-border-bright pixel-shadow select-none ${className}`}
+        className={`shrink-0 flex items-center justify-center rounded-[8px] border border-border bg-surface-raised font-semibold select-none ${className}`}
         style={{
           width: size,
           height: size,
-          backgroundColor: CATEGORY_COLOR_VAR[category],
-          color: 'var(--color-bg)',
-          fontFamily: 'var(--font-pixel)',
-          fontSize: Math.max(16, Math.round(size * 0.36)),
+          color: CATEGORY_COLOR_VAR[category],
+          fontFamily: 'var(--font-mono)',
+          fontSize: Math.max(15, Math.round(size * 0.38)),
         }}
         aria-hidden="true"
       >
@@ -88,7 +87,7 @@ export function Logo({ url, name, logo, category = 'other', size = 64, className
 
   return (
     <div
-      className={`shrink-0 flex items-center justify-center bg-logo-tile border-4 border-border-bright p-2 pixel-shadow ${className}`}
+      className={`shrink-0 flex items-center justify-center rounded-[8px] border border-border bg-logo-tile p-2 ${className}`}
       style={{ width: size, height: size }}
     >
       <img
