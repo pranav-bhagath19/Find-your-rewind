@@ -3,11 +3,14 @@ export type Category = 'dev-tools' | 'coding' | 'platforms' | 'community' | 'oth
 export interface Rewind {
   id: string;
   name: string;
+  brand: string;
+  title: string;
   url: string;
   category: Category;
   tagline: string;
   requiresLogin: boolean;
   logo?: string;
+  logoDomain?: string;
   featured?: boolean;
   tile?: string;
   addedOn: string;

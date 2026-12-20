@@ -16,7 +16,7 @@ const rewinds = rewindsData as Rewind[];
 export function CategoryPage() {
   const { category } = useParams<{ category: string }>();
   const [query, setQuery] = useState('');
-  const [sortMode, setSortMode] = useState<SortMode>('newest');
+  const [sortMode, setSortMode] = useState<SortMode>('default');
   const [hideVisited, setHideVisited] = useState(false);
 
   if (!category || !(category in CATEGORIES)) {
@@ -26,7 +26,6 @@ export function CategoryPage() {
   const catKey = category as Category;
   const label = CATEGORIES[catKey];
   const color = CATEGORY_COLOR_VAR[catKey];
-  const count = rewinds.filter((r) => r.category === catKey).length;
 
   return (
     <>
@@ -53,7 +52,7 @@ export function CategoryPage() {
                 {label}.
               </h1>
               <p className="mt-3 text-sm sm:text-base text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-                SECTOR COUNT: {String(count).padStart(2, '0')} INDEXED PAGES
+                CATEGORY DIRECTORY /// 2026
               </p>
             </div>
 
@@ -75,9 +74,8 @@ export function CategoryPage() {
           onHideVisitedChange={setHideVisited}
           showCategoryFilter={false}
           showSearchInToolbar
-          featuredLayout={false}
           sectionTitle={`${label}.`}
-          sectionIndex="SECTOR"
+          sectionIndex="CATEGORY"
         />
 
         <CTA />

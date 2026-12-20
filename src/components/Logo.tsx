@@ -13,21 +13,34 @@ interface LogoProps {
   url: string;
   name: string;
   logo?: string;
+  logoDomain?: string;
   category?: Category;
   size?: number;
   padding?: number;
   className?: string;
 }
 
+function isGenericHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return (
+    h.endsWith('.vercel.app') ||
+    h.endsWith('.netlify.app') ||
+    h.endsWith('.github.io') ||
+    h.endsWith('.pages.dev')
+  );
+}
+
 export function Logo({
   url,
   name,
   logo,
+  logoDomain,
   size = 72,
   padding = 10,
   className = '',
 }: LogoProps) {
-  const domain = extractDomain(url);
+  const rawHost = extractDomain(url);
+  const domain = logoDomain || (rawHost && !isGenericHost(rawHost) ? rawHost : '');
   const src = logo || (domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '');
   const [failed, setFailed] = useState(!src);
 
@@ -52,7 +65,7 @@ export function Logo({
           decoding="async"
           onLoad={(e) => {
             const img = e.currentTarget;
-            if (!logo && img.naturalWidth > 0 && img.naturalWidth < 32) {
+            if (!logo && img.naturalWidth > 0 && img.naturalWidth < 48) {
               setFailed(true);
             }
           }}

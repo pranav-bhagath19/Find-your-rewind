@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, RotateCcw } from 'lucide-react';
+
+function GithubMark({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
+}
 import { config } from '../../config';
 import { CATEGORIES, type Category } from '../../types';
 import { CATEGORY_COLOR_VAR } from '../../lib/categoryColors';
-import { ACCENT_PRESETS, useThemePreset } from '../../contexts/ThemePresetContext';
 
 const CATEGORY_ENTRIES = Object.entries(CATEGORIES) as [Category, string][];
 
@@ -13,7 +20,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [browseOpen, setBrowseOpen] = useState(false);
-  const { accent, setAccent, fxEnabled, toggleFx } = useThemePreset();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -39,19 +45,17 @@ export function Nav() {
         }`}
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          {/* Left: Square outlined logo mark with RGB dead-pixel trio + ALL REWINDS */}
+          {/* Left: Square outlined logo mark + ALL REWINDS */}
           <Link
             to="/"
             className="flex items-center gap-2.5 shrink-0 focus-visible:outline-accent"
             aria-label="All Rewinds Home"
           >
             <span
-              className="w-7 h-7 border border-line-strong bg-ink flex items-center justify-center gap-[2px]"
+              className="w-7 h-7 border border-line-strong bg-ink flex items-center justify-center text-accent"
               aria-hidden="true"
             >
-              <span className="w-1 h-1 bg-px-red" />
-              <span className="w-1 h-1 bg-px-green" />
-              <span className="w-1 h-1 bg-px-blue" />
+              <RotateCcw className="w-3.5 h-3.5" />
             </span>
             <span
               className="text-base sm:text-lg font-bold tracking-tight text-fg uppercase"
@@ -76,7 +80,7 @@ export function Nav() {
                 type="button"
                 onClick={() => setBrowseOpen((v) => !v)}
                 aria-expanded={browseOpen}
-                className={`inline-flex items-center gap-1 py-1.5 border-b-2 transition-colors ${
+                className={`inline-flex items-center gap-1 py-1.5 border-b-2 transition-colors cursor-pointer ${
                   isBrowseActive
                     ? 'border-accent text-fg'
                     : 'border-transparent text-muted hover:text-fg'
@@ -91,27 +95,23 @@ export function Nav() {
                   <div className="panel bg-surface p-2 flex flex-col gap-0.5">
                     <Link
                       to="/#rewinds"
-                      className="px-2.5 py-2 text-xs text-fg hover:bg-raised hover:text-accent transition-colors flex items-center justify-between"
+                      className="px-2.5 py-2 text-xs text-fg hover:bg-raised hover:text-accent transition-colors"
                     >
-                      <span>ALL SYSTEMS</span>
-                      <span className="text-muted">00</span>
+                      ALL CATEGORIES
                     </Link>
                     <div className="border-t border-line my-1" />
-                    {CATEGORY_ENTRIES.map(([key, label], idx) => (
+                    {CATEGORY_ENTRIES.map(([key, label]) => (
                       <Link
                         key={key}
                         to={`/c/${key}`}
-                        className="px-2.5 py-1.5 text-xs text-fg hover:bg-raised hover:text-accent transition-colors flex items-center justify-between"
+                        className="px-2.5 py-1.5 text-xs text-fg hover:bg-raised hover:text-accent transition-colors flex items-center gap-2"
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <span
-                            className="w-2 h-2 inline-block"
-                            style={{ backgroundColor: CATEGORY_COLOR_VAR[key] }}
-                            aria-hidden="true"
-                          />
-                          {label.toUpperCase()}
-                        </span>
-                        <span className="text-muted">0{idx + 1}</span>
+                        <span
+                          className="w-2 h-2 inline-block"
+                          style={{ backgroundColor: CATEGORY_COLOR_VAR[key] }}
+                          aria-hidden="true"
+                        />
+                        {label.toUpperCase()}
                       </Link>
                     ))}
                   </div>
@@ -142,58 +142,18 @@ export function Nav() {
             </Link>
           </nav>
 
-          {/* Right: 4 Accent swatches + FX toggle + GitHub */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Palette dots */}
-            <div
-              className="flex items-center gap-1.5 px-2 py-1 border border-line bg-surface"
-              role="group"
-              aria-label="Accent color preset"
-            >
-              {ACCENT_PRESETS.map((preset) => {
-                const active = accent === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => setAccent(preset.id)}
-                    aria-label={`Set accent color to ${preset.label}`}
-                    aria-pressed={active}
-                    className={`w-3.5 h-3.5 transition-transform ${
-                      active ? 'ring-1 ring-fg ring-offset-2 ring-offset-ink scale-110' : 'opacity-70 hover:opacity-100'
-                    }`}
-                    style={{ backgroundColor: preset.hex }}
-                  />
-                );
-              })}
-            </div>
-
-            {/* FX toggle */}
-            <button
-              type="button"
-              onClick={toggleFx}
-              aria-pressed={fxEnabled}
-              aria-label={`Toggle visual effects (currently ${fxEnabled ? 'on' : 'off'})`}
-              className={`px-2 py-1 border text-[11px] uppercase tracking-wider transition-colors ${
-                fxEnabled
-                  ? 'border-accent text-accent bg-accent-soft'
-                  : 'border-line text-muted bg-surface hover:text-fg'
-              }`}
-              style={{ fontFamily: 'var(--font-mono)' }}
-            >
-              FX:{fxEnabled ? 'ON' : 'OFF'}
-            </button>
-
+          {/* Right: Plain GitHub nav link */}
+          <div className="hidden md:flex items-center">
             <a
               href={config.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub repository (opens in new tab)"
-              className="btn-poster inline-flex items-center gap-1.5 px-3 py-1.5 border border-line-strong bg-surface text-xs text-fg hover:border-accent hover:text-accent uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 py-1.5 border-b-2 border-transparent text-xs text-muted hover:text-fg uppercase tracking-widest transition-colors"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              GITHUB
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <GithubMark className="w-3.5 h-3.5" />
+              <span>GitHub</span>
             </a>
           </div>
 
@@ -271,37 +231,16 @@ export function Nav() {
             </div>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-line flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              {ACCENT_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => setAccent(preset.id)}
-                  aria-label={`Set accent ${preset.label}`}
-                  className={`w-5 h-5 ${accent === preset.id ? 'ring-2 ring-fg ring-offset-2 ring-offset-ink' : ''}`}
-                  style={{ backgroundColor: preset.hex }}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={toggleFx}
-              className="px-3 py-1.5 border border-line text-xs text-fg"
-              style={{ fontFamily: 'var(--font-mono)' }}
-            >
-              FX:{fxEnabled ? 'ON' : 'OFF'}
-            </button>
-
+          <div className="mt-8 pt-4 border-t border-line flex items-center justify-end">
             <a
               href={config.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 border border-line-strong text-xs text-accent"
+              className="inline-flex items-center gap-2 px-3 py-1.5 border border-line-strong text-xs text-fg"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              GITHUB ↗
+              <GithubMark className="w-3.5 h-3.5" />
+              GitHub
             </a>
           </div>
         </div>

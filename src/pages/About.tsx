@@ -46,7 +46,7 @@ export function About() {
           <div className="panel bg-surface p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-line pb-3 mb-4" style={{ fontFamily: 'var(--font-mono)' }}>
               <span className="text-xs font-bold text-fg uppercase tracking-widest">
-                SYSTEM SPECIFICATION
+                PROJECT SPECIFICATION
               </span>
               <Barcode seed="about-spec-2026" height={18} className="w-20 text-fg/70" />
             </div>

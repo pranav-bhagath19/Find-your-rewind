@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, type Rewind } from '../../types';
+import { type Rewind } from '../../types';
 import { SearchBox } from '../SearchBox';
 import { Logo } from '../Logo';
 import { DitherCanvas } from '../DitherCanvas';
@@ -57,19 +57,6 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
   const { visitedCount } = useVisited();
   const scrambledLine3 = useScrambleOnce('IN ONE PLACE.');
 
-  const [deadPixelsFound] = useState<number>(() => {
-    try {
-      const raw = localStorage.getItem('all-rewinds-dead-pixels-poster');
-      return raw ? (JSON.parse(raw) as unknown[]).length : 0;
-    } catch {
-      return 0;
-    }
-  });
-
-  const activeCategoryCount = Object.keys(CATEGORIES).filter((cat) =>
-    rewinds.some((r) => r.category === cat),
-  ).length;
-
   const scrollToGrid = () => {
     const el = document.getElementById('rewinds');
     el?.scrollIntoView({ behavior: 'smooth' });
@@ -96,7 +83,7 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
 
   return (
     <section className="relative overflow-hidden border-b border-line" aria-label="Hero">
-      {/* 64px Hero Grid + Crosshairs */}
+      {/* 64px Hero Grid */}
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
       {/* Soft colored glow blob behind planet (12% opacity) */}
@@ -139,7 +126,7 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
         style={{ fontFamily: 'var(--font-mono)' }}
         aria-hidden="true"
       >
-        REWIND 2026 · {rewinds.length} PAGES · EXPERIMENTAL
+        REWIND 2026 · YEAR IN REVIEW
       </div>
 
       {/* Ruler tick marks along right edge */}
@@ -163,13 +150,10 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             <span className="inline-block w-2 h-2 bg-accent" aria-hidden="true" />
-            <span>SYSTEM ONLINE /// REWIND 2026 &gt;&gt;&gt;</span>
+            <span>REWIND 2026 /// DIRECTORY &gt;&gt;&gt;</span>
           </div>
 
           <div className="flex items-center gap-3 text-muted">
-            <span className="text-[10px] uppercase tracking-widest" style={{ fontFamily: 'var(--font-mono)' }}>
-              INDEX: {rewinds.length}
-            </span>
             <Barcode seed="all-rewinds-2026-hero" height={18} className="w-24 text-fg/80" />
           </div>
         </div>
@@ -179,7 +163,6 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
           {/* Left 8 cols: Headline stack + subtext + terminal search + buttons */}
           <div className="lg:col-span-8 flex flex-col gap-5">
             <div className="relative">
-              {/* Crosshair marker */}
               <span
                 className="hidden sm:inline-block absolute -top-4 right-4 text-accent text-sm select-none"
                 style={{ fontFamily: 'var(--font-mono)' }}
@@ -254,7 +237,6 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
 
           {/* Right 4 cols: Framed art panel (DitherCanvas) + DATA CARD */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            {/* Framed Art Panel (14px radius allowed on art panel) */}
             <div className="relative border border-line-strong bg-surface rounded-[14px] p-4 pb-8 overflow-visible">
               <div className="flex items-center justify-between text-[10px] text-muted uppercase tracking-widest mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
                 <span>ORBITAL BODY // 01</span>
@@ -265,16 +247,15 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
                 <DitherCanvas className="w-44 h-44 sm:w-48 sm:h-48" />
               </div>
 
-              {/* Overlapping accent-filled caption box */}
               <div
                 className="absolute -bottom-3 -left-2 sm:-left-3 bg-accent text-ink px-3 py-1.5 border border-ink text-[11px] font-bold uppercase tracking-wider shadow-[3px_3px_0_#07080A]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
-                SECTOR: YEAR_IN_REVIEW_26
+                YEAR_IN_REVIEW_26
               </div>
             </div>
 
-            {/* DATA CARD panel */}
+            {/* DATA CARD panel (no totals) */}
             <div className="panel p-4 mt-2">
               <div className="flex items-center justify-between border-b border-line pb-2 mb-3">
                 <span
@@ -284,26 +265,22 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
                   DATA CARD
                 </span>
                 <span className="text-[10px] text-accent" style={{ fontFamily: 'var(--font-mono)' }}>
-                  LIVE +
+                  +
                 </span>
               </div>
 
-              <dl className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
+              <dl className="space-y-2 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
                 <div className="flex justify-between border-b border-line pb-1">
-                  <dt className="text-muted">REWINDS</dt>
-                  <dd className="text-fg font-semibold">{rewinds.length}</dd>
+                  <dt className="text-muted">SEASON</dt>
+                  <dd className="text-fg font-semibold">2026</dd>
                 </div>
                 <div className="flex justify-between border-b border-line pb-1">
-                  <dt className="text-muted">CATEGORIES</dt>
-                  <dd className="text-fg font-semibold">{activeCategoryCount}</dd>
+                  <dt className="text-muted">STATUS</dt>
+                  <dd className="text-accent font-semibold">LIVE</dd>
                 </div>
                 <div className="flex justify-between border-b border-line pb-1">
-                  <dt className="text-muted">REPAIRED</dt>
-                  <dd className="text-accent font-semibold">{visitedCount}</dd>
-                </div>
-                <div className="flex justify-between border-b border-line pb-1">
-                  <dt className="text-muted">DEAD PIXELS</dt>
-                  <dd className="text-px-green font-semibold">{deadPixelsFound}/8</dd>
+                  <dt className="text-muted">YOUR VISITS</dt>
+                  <dd className="text-fg font-semibold">{visitedCount}</dd>
                 </div>
               </dl>
             </div>
@@ -327,7 +304,14 @@ export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
                   className="inline-flex items-center gap-2 px-1.5 py-0.5 hover:bg-ink hover:text-accent transition-colors cursor-pointer"
                   aria-label={`Jump to ${item.name}`}
                 >
-                  <Logo url={item.url} name={item.name} logo={item.logo} size={24} padding={3} />
+                  <Logo
+                    url={item.url}
+                    name={item.name}
+                    logo={item.logo}
+                    logoDomain={item.logoDomain}
+                    size={24}
+                    padding={3}
+                  />
                   <span
                     className="text-xs font-bold uppercase tracking-wider whitespace-nowrap"
                     style={{ fontFamily: 'var(--font-mono)' }}

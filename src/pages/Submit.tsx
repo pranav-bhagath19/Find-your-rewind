@@ -30,9 +30,13 @@ export function Submit() {
   const urlValid = isValidUrl(url.trim());
   const canSubmit = name.trim().length > 0 && urlValid;
 
+  const rawName = name.trim() || 'GitHub — Unwrapped 2026';
+  const parts = rawName.split(' — ');
   const previewRewind: Rewind = {
     id: 'preview-card',
-    name: name.trim() || 'GitHub — Unwrapped 2026',
+    name: rawName,
+    brand: parts.length > 1 ? parts[0] : 'GITHUB',
+    title: parts.length > 1 ? parts.slice(1).join(' — ') : rawName,
     url: urlValid ? url.trim() : 'https://github.com',
     category,
     tagline: tagline.trim() || 'Your commits, pull requests, and coding streaks from 2026.',
@@ -141,7 +145,7 @@ export function Submit() {
                     {url.trim().length > 0 && (
                       <span
                         className={`inline-flex items-center gap-1 text-[11px] ${
-                          urlValid ? 'text-px-green' : 'text-px-red'
+                          urlValid ? 'text-visited' : 'text-accent'
                         }`}
                       >
                         {urlValid ? (

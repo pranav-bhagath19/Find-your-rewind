@@ -8,7 +8,7 @@ export function HowItWorks() {
               className="text-xs text-accent uppercase tracking-widest mb-1"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              02 / 03 /// PROTOCOL
+              02 / 03 /// GUIDE
             </div>
             <h2
               id="how-heading"
@@ -105,7 +105,7 @@ export function HowItWorks() {
             </dl>
           </article>
 
-          {/* Step 03: REPAIR */}
+          {/* Step 03: TICK OFF */}
           <article className="panel bg-surface p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between border-b border-line pb-2 mb-4" style={{ fontFamily: 'var(--font-mono)' }}>
@@ -117,8 +117,8 @@ export function HowItWorks() {
               <div className="hero-grid border border-line bg-ink h-36 flex items-center justify-center mb-5" aria-hidden="true">
                 <svg viewBox="0 0 180 100" className="w-40 h-24" fill="none" stroke="currentColor" strokeWidth="1">
                   <rect x="58" y="18" width="64" height="64" className="text-fg/45" />
-                  <circle cx="90" cy="50" r="22" className="text-px-green" />
-                  <path d="M80 50 L87 57 L101 42" className="text-px-green" strokeWidth="2" />
+                  <circle cx="90" cy="50" r="22" className="text-visited" />
+                  <path d="M80 50 L87 57 L101 42" className="text-visited" strokeWidth="2" />
                 </svg>
               </div>
 
@@ -126,10 +126,10 @@ export function HowItWorks() {
                 className="text-2xl font-bold text-fg uppercase mb-2"
                 style={{ fontFamily: 'var(--font-pixel)' }}
               >
-                REPAIR
+                TICK OFF
               </h3>
               <p className="text-sm text-muted leading-relaxed">
-                Mark cards visited to repair their dead pixels and track your local progress.
+                Mark cards visited to keep track of the year-end pages you have opened.
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export function HowItWorks() {
               </div>
               <div>
                 <dt className="text-muted">STATE</dt>
-                <dd className="text-px-green">REPAIRED</dd>
+                <dd className="text-visited">VISITED</dd>
               </div>
             </dl>
           </article>

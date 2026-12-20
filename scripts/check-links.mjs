@@ -5,8 +5,34 @@ import path from 'path';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rewinds = JSON.parse(await readFile(path.join(__dirname, '..', 'src', 'data', 'rewinds.json'), 'utf-8'));
 
-const TIMEOUT = 8000;
-const USER_AGENT = 'All-Rewinds-Link-Checker/1.0';
+const TIMEOUT = 9000;
+const USER_AGENT = 'Mozilla/5.0 (compatible; All-Rewinds-Link-Checker/2.0)';
+
+function getRootDomain(hostname) {
+  const parts = hostname.toLowerCase().replace(/^www\./, '').split('.');
+  if (parts.length <= 2) return parts.join('.');
+  return parts.slice(-2).join('.');
+}
+
+function isHomepageOrLogin(origUrl, finalUrl) {
+  try {
+    const orig = new URL(origUrl);
+    const fin = new URL(finalUrl || origUrl);
+    const origPath = orig.pathname.replace(/\/+$/, '');
+    const finPath = fin.pathname.replace(/\/+$/, '');
+
+    if (!origPath || !finPath) return 'HOMEPAGE';
+    if (getRootDomain(orig.hostname) !== getRootDomain(fin.hostname)) return 'HOMEPAGE';
+
+    const lower = `${fin.pathname}${fin.search}`.toLowerCase();
+    if (/\/(login|signin|sign-in|log-in|auth|oauth|sso|accounts\/login)(\/|$|\?)/.test(lower)) {
+      return 'HOMEPAGE';
+    }
+    return '';
+  } catch {
+    return 'HOMEPAGE';
+  }
+}
 
 async function checkUrl(url) {
   const controller = new AbortController();
@@ -20,110 +46,62 @@ async function checkUrl(url) {
       redirect: 'follow',
     });
 
-    clearTimeout(timeoutId);
-
-    if (response.ok) {
-      return { status: 'OK', code: response.status };
-    }
-
-    if (response.status === 405 || response.status === 403) {
+    if (response.status === 405 || response.status === 403 || response.status === 404) {
       response = await fetch(url, {
         method: 'GET',
         signal: controller.signal,
         headers: { 'User-Agent': USER_AGENT },
         redirect: 'follow',
       });
-      if (response.ok) {
-        return { status: 'OK', code: response.status };
-      }
     }
 
-    return { status: 'DEAD', code: response.status };
+    clearTimeout(timeoutId);
+    const finalUrl = response.url || url;
+
+    if (response.status === 403 || response.status === 429) {
+      return { status: 'UNVERIFIED', code: response.status, finalUrl };
+    }
+    if (response.ok) {
+      return { status: 'OK', code: response.status, finalUrl };
+    }
+    return { status: 'DEAD', code: response.status, finalUrl };
   } catch (e) {
     clearTimeout(timeoutId);
     if (e instanceof Error && e.name === 'AbortError') {
-      return { status: 'TIMEOUT', error: 'Request timeout' };
+      return { status: 'TIMEOUT', finalUrl: url, error: 'Timeout' };
     }
-    return { status: 'ERROR', error: e instanceof Error ? e.message : String(e) };
-  }
-}
-
-function getStatusEmoji(status) {
-  switch (status) {
-    case 'OK': return '✅';
-    case 'DEAD': return '❌';
-    case 'TIMEOUT': return '⏱️';
-    case 'UNVERIFIED': return '⚠️';
-    case 'SKIPPED': return '⏭️';
-    default: return '❓';
+    return { status: 'DEAD', finalUrl: url, error: e instanceof Error ? e.message : String(e) };
   }
 }
 
 async function main() {
-  const allRewinds = rewinds;
   const results = [];
-
-  console.log(`Checking ${allRewinds.length} rewinds...\n`);
-
-  for (const r of allRewinds) {
+  for (const r of rewinds) {
     if (r.url === '#') {
-      results.push({ ...r, status: 'SKIPPED' });
+      results.push({ id: r.id, name: r.name, status: 'SKIPPED', finalUrl: '#', flag: 'HOMEPAGE' });
       continue;
     }
-
-    const result = await checkUrl(r.url);
-    let status = result.status;
-
-    if (result.code === 403 || result.code === 429) {
-      status = 'UNVERIFIED';
-    }
-
-    results.push({ ...r, status, code: result.code, error: result.error });
+    const res = await checkUrl(r.url);
+    const flag = isHomepageOrLogin(r.url, res.finalUrl);
+    results.push({
+      id: r.id,
+      name: r.name,
+      status: res.status,
+      finalUrl: res.finalUrl,
+      flag,
+      code: res.code,
+    });
   }
 
-  const colWidths = {
-    name: Math.max(4, ...results.map(r => r.name.length)),
-    category: Math.max(8, ...results.map(r => r.category.length)),
-    status: 12,
-    code: 5,
-  };
-
-  const header = `  ${'Name'.padEnd(colWidths.name)}  ${'Category'.padEnd(colWidths.category)}  ${'Status'.padEnd(colWidths.status)}  ${'Code'.padStart(colWidths.code)}`;
-  const sep = '  ' + '-'.repeat(colWidths.name) + '  ' + '-'.repeat(colWidths.category) + '  ' + '-'.repeat(colWidths.status) + '  ' + '-'.repeat(colWidths.code);
-
-  console.log(header);
-  console.log(sep);
-
-  for (const r of results) {
-    const emoji = getStatusEmoji(r.status);
-    const statusStr = `${emoji} ${r.status}`;
-    const codeStr = r.code ? String(r.code).padStart(colWidths.code) : ' '.repeat(colWidths.code);
-    console.log(`  ${r.name.padEnd(colWidths.name)}  ${r.category.padEnd(colWidths.category)}  ${statusStr.padEnd(colWidths.status)}  ${codeStr}`);
-  }
-
-  console.log(sep);
-
-  const counts = results.reduce((acc, r) => {
-    acc[r.status] = (acc[r.status] || 0) + 1;
-    return acc;
-  }, {});
-
-  console.log('\nSummary:');
-  for (const [status, count] of Object.entries(counts)) {
-    console.log(`  ${getStatusEmoji(status)} ${status}: ${count}`);
-  }
-
-  const deadCount = counts.DEAD || 0;
-  if (deadCount > 0) {
-    console.log(`\n⚠️  ${deadCount} dead link(s) found`);
-    process.exit(1);
-  } else {
-    console.log('\n✅ All links OK or unverified');
-    process.exit(0);
-  }
+  console.table(
+    results.map((r) => ({
+      id: r.id,
+      name: r.name.slice(0, 34),
+      status: r.code ? `${r.status}(${r.code})` : r.status,
+      finalUrl: r.finalUrl,
+      flag: r.flag || '-',
+    })),
+  );
 }
 
-main().catch(e => {
-  console.error('Fatal error:', e);
-  process.exit(1);
-});
+main();

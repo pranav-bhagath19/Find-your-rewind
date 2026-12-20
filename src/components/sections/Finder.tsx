@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Eye, EyeOff, Radio } from 'lucide-react';
+import { Eye, EyeOff, SearchX } from 'lucide-react';
 import { type Category, type Rewind } from '../../types';
 import { Card } from '../Card';
 import { FilterChips } from '../FilterChips';
@@ -7,7 +7,7 @@ import { SearchBox } from '../SearchBox';
 import { useVisited } from '../../contexts/VisitedContext';
 import { Barcode } from '../Barcode';
 
-export type SortMode = 'newest' | 'az';
+export type SortMode = 'default' | 'az';
 
 interface FinderProps {
   rewinds: Rewind[];
@@ -21,7 +21,6 @@ interface FinderProps {
   onHideVisitedChange: (v: boolean) => void;
   showCategoryFilter?: boolean;
   showSearchInToolbar?: boolean;
-  featuredLayout?: boolean;
   sectionTitle?: string;
   sectionIndex?: string;
 }
@@ -38,8 +37,7 @@ export function Finder({
   onHideVisitedChange,
   showCategoryFilter = true,
   showSearchInToolbar = false,
-  featuredLayout = true,
-  sectionTitle = 'Featured.',
+  sectionTitle = 'Directory.',
   sectionIndex = '01 / 03',
 }: FinderProps) {
   const { isVisited } = useVisited();
@@ -50,7 +48,7 @@ export function Finder({
       if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
       if (hideVisited && isVisited(item.id)) return false;
       if (q) {
-        const hay = `${item.name} ${item.tagline} ${item.category}`.toLowerCase();
+        const hay = `${item.name} ${item.brand} ${item.title} ${item.tagline} ${item.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -59,15 +57,8 @@ export function Finder({
     if (sortMode === 'az') {
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
-    return [...list].sort((a, b) => b.addedOn.localeCompare(a.addedOn));
+    return list;
   }, [rewinds, selectedCategory, hideVisited, query, sortMode, isVisited]);
-
-  const featuredIds = useMemo(() => {
-    if (!featuredLayout || query.trim() || selectedCategory !== 'all' || hideVisited) {
-      return new Set<string>();
-    }
-    return new Set(filtered.filter((r) => r.featured).slice(0, 4).map((r) => r.id));
-  }, [featuredLayout, query, selectedCategory, hideVisited, filtered]);
 
   const clearFilters = () => {
     onQueryChange('');
@@ -85,7 +76,7 @@ export function Finder({
               className="text-xs text-accent uppercase tracking-widest mb-1"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              {sectionIndex} /// DIRECTORY
+              {sectionIndex} /// REWINDS
             </div>
             <h2
               id="finder-heading"
@@ -97,7 +88,6 @@ export function Finder({
           </div>
 
           <div className="hidden sm:flex items-center gap-3 text-xs text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-            <span>SIGNAL: ACTIVE</span>
             <Barcode seed="finder-header" height={18} className="w-20 text-fg/60" />
           </div>
         </div>
@@ -137,8 +127,8 @@ export function Finder({
                 onChange={(e) => onSortChange(e.target.value as SortMode)}
                 className="bg-surface border border-line px-2.5 py-1.5 text-fg uppercase tracking-wider focus:border-accent focus:outline-none cursor-pointer"
               >
-                <option value="newest">SORT: NEWEST</option>
-                <option value="az">SORT: A–Z</option>
+                <option value="default">SORT: DEFAULT</option>
+                <option value="az">SORT: A TO Z</option>
               </select>
 
               <button
@@ -159,19 +149,15 @@ export function Finder({
                 )}
                 <span>HIDE VISITED</span>
               </button>
-
-              <span className="px-2.5 py-1.5 border border-line bg-ink text-muted">
-                {String(filtered.length).padStart(2, '0')}/{String(rewinds.length).padStart(2, '0')}
-              </span>
             </div>
           </div>
         </div>
 
-        {/* Grid or Empty State */}
+        {/* Normal CSS Grid with 16px gap */}
         {filtered.length === 0 ? (
           <div className="panel bg-surface p-8 sm:p-12 text-center max-w-xl mx-auto">
             <div className="hazard-stripes h-3 w-full mb-6" aria-hidden="true" />
-            <Radio className="w-8 h-8 text-accent mx-auto mb-3" aria-hidden="true" />
+            <SearchX className="w-8 h-8 text-accent mx-auto mb-3" aria-hidden="true" />
             <div
               className="text-3xl sm:text-4xl text-fg uppercase mb-2"
               style={{ fontFamily: 'var(--font-anton)' }}
@@ -191,14 +177,9 @@ export function Finder({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense gap-[1px] bg-line border border-line">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((item, idx) => (
-              <Card
-                key={item.id}
-                rewind={item}
-                index={idx}
-                featuredSpan={featuredIds.has(item.id)}
-              />
+              <Card key={item.id} rewind={item} index={idx} />
             ))}
           </div>
         )}

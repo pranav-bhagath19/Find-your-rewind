@@ -35,7 +35,6 @@ export function FilterChips({ rewinds, selected, onSelect }: FilterChipsProps) {
       >
         <span>01</span>
         <span>ALL</span>
-        <span className="text-[10px] opacity-80">{rewinds.length}</span>
       </button>
 
       {categories.map((cat, idx) => {
@@ -63,7 +62,6 @@ export function FilterChips({ rewinds, selected, onSelect }: FilterChipsProps) {
               aria-hidden="true"
             />
             <span>{label.toUpperCase()}</span>
-            <span className="text-[10px] opacity-80">{counts[cat]}</span>
           </button>
         );
       })}

@@ -1,60 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { useThemePreset } from '../contexts/ThemePresetContext';
+import { useEffect, useRef } from 'react';
 
-const DEAD_PIXELS_KEY = 'all-rewinds-dead-pixels-poster';
-
-interface DeadPixelSpec {
-  id: number;
-  x: string;
-  y: string;
-  size: number;
-  color: string;
-  flicker: boolean;
-}
-
-const DEAD_PIXELS: DeadPixelSpec[] = [
-  { id: 1, x: '6%', y: '18%', size: 3, color: 'var(--px-red)', flicker: true },
-  { id: 2, x: '91%', y: '14%', size: 2, color: 'var(--px-green)', flicker: false },
-  { id: 3, x: '16%', y: '44%', size: 2, color: 'var(--px-blue)', flicker: false },
-  { id: 4, x: '84%', y: '39%', size: 3, color: 'var(--px-white)', flicker: true },
-  { id: 5, x: '10%', y: '71%', size: 2, color: 'var(--px-red)', flicker: false },
-  { id: 6, x: '93%', y: '66%', size: 3, color: 'var(--px-blue)', flicker: true },
-  { id: 7, x: '27%', y: '86%', size: 2, color: 'var(--px-green)', flicker: false },
-  { id: 8, x: '76%', y: '89%', size: 2, color: 'var(--px-white)', flicker: false },
+const SPECKS = [
+  { x: '6%', y: '18%', size: 2, color: '#FF2A2A' },
+  { x: '91%', y: '14%', size: 2, color: '#2AFF5A' },
+  { x: '16%', y: '44%', size: 2, color: '#2A5AFF' },
+  { x: '84%', y: '39%', size: 2, color: '#FFFFFF' },
+  { x: '10%', y: '71%', size: 2, color: '#FF2A2A' },
+  { x: '93%', y: '66%', size: 2, color: '#2A5AFF' },
 ];
 
 export function SpaceBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { fxEnabled } = useThemePreset();
-
-  const [foundIds, setFoundIds] = useState<number[]>(() => {
-    try {
-      const raw = localStorage.getItem(DEAD_PIXELS_KEY);
-      return raw ? (JSON.parse(raw) as number[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [toast, setToast] = useState<string | null>(null);
-
-  const handlePixelClick = (id: number) => {
-    setFoundIds((prev) => {
-      const next = prev.includes(id) ? prev : [...prev, id];
-      try {
-        localStorage.setItem(DEAD_PIXELS_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      setToast(`DEAD PIXEL FOUND ${next.length}/${DEAD_PIXELS.length}`);
-      return next;
-    });
-  };
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -62,7 +18,7 @@ export function SpaceBackdrop() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !fxEnabled;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -129,62 +85,32 @@ export function SpaceBackdrop() {
       window.removeEventListener('resize', onResize);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [fxEnabled]);
+  }, []);
 
   return (
     <>
-      {/* Fixed twinkling starfield */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-0"
         aria-hidden="true"
       />
-
-      {/* Film grain + scanlines (hidden when FX off) */}
       <div className="grain-overlay" aria-hidden="true" />
       <div className="scanlines-overlay" aria-hidden="true" />
-
-      {/* 8 deterministic page-level dead pixels */}
-      {fxEnabled && (
-        <div className="fixed inset-0 pointer-events-none z-30">
-          {DEAD_PIXELS.map((dp) => {
-            const isFound = foundIds.includes(dp.id);
-            return (
-              <button
-                key={dp.id}
-                type="button"
-                onClick={() => handlePixelClick(dp.id)}
-                aria-label={`Inspect dead pixel ${dp.id} of ${DEAD_PIXELS.length}`}
-                className={`pointer-events-auto absolute p-2 -m-2 cursor-crosshair focus-visible:outline-accent ${
-                  dp.flicker && !isFound ? 'dead-px-flicker' : ''
-                }`}
-                style={{ left: dp.x, top: dp.y }}
-              >
-                <span
-                  className="block"
-                  style={{
-                    width: dp.size,
-                    height: dp.size,
-                    backgroundColor: isFound ? 'var(--px-green)' : dp.color,
-                  }}
-                />
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Dead pixel toast */}
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-20 right-4 z-50 panel px-3 py-2 text-xs text-accent bg-ink"
-          style={{ fontFamily: 'var(--font-mono)' }}
-        >
-          {toast}
-        </div>
-      )}
+      <div className="fixed inset-0 pointer-events-none z-0 opacity-25" aria-hidden="true">
+        {SPECKS.map((sp, i) => (
+          <span
+            key={i}
+            className="absolute block"
+            style={{
+              left: sp.x,
+              top: sp.y,
+              width: sp.size,
+              height: sp.size,
+              backgroundColor: sp.color,
+            }}
+          />
+        ))}
+      </div>
     </>
   );
 }

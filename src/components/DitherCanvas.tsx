@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { useThemePreset } from '../contexts/ThemePresetContext';
 
 const BAYER_4X4 = [
   [0 / 16, 8 / 16, 2 / 16, 10 / 16],
@@ -18,7 +17,6 @@ function hexToRgb(hex: string): [number, number, number] {
 
 export function DitherCanvas({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { accent } = useThemePreset();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -161,7 +159,7 @@ export function DitherCanvas({ className = '' }: { className?: string }) {
       io.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [accent]);
+  }, []);
 
   return (
     <canvas

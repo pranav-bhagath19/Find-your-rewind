@@ -15,7 +15,7 @@ const rewinds = rewindsData as Rewind[];
 
 export function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [sortMode, setSortMode] = useState<SortMode>('newest');
+  const [sortMode, setSortMode] = useState<SortMode>('default');
   const [hideVisited, setHideVisited] = useState(false);
 
   const query = searchParams.get('q') ?? '';
@@ -52,8 +52,7 @@ export function Home() {
           onSortChange={setSortMode}
           hideVisited={hideVisited}
           onHideVisitedChange={setHideVisited}
-          featuredLayout
-          sectionTitle="Featured."
+          sectionTitle="Directory."
           sectionIndex="01 / 03"
         />
         <TornPaperDivider />

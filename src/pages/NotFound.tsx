@@ -18,7 +18,7 @@ export function NotFound() {
               className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/30 text-xs font-bold uppercase tracking-widest"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              <span>■ SYSTEM FAILURE /// ROUTE NOT FOUND</span>
+              <span>■ ROUTE NOT FOUND /// 404</span>
               <span>REF: 404_AR_2026 +</span>
             </div>
 
@@ -66,7 +66,7 @@ export function NotFound() {
                   </div>
                   <CategoryArt category="dev-tools" className="my-3 h-40 border-cat-coding/30" />
                   <div className="text-[11px] uppercase" style={{ fontFamily: 'var(--font-mono)' }}>
-                    NOT_FOUND // SIGNAL LOST
+                    NOT_FOUND // 404
                   </div>
                 </div>
 
