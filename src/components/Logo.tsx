@@ -8,6 +8,7 @@ interface Props {
   logo?: string;
   category?: Category;
   size?: number;
+  padding?: number;
   className?: string;
 }
 
@@ -25,7 +26,7 @@ function getInitial(name: string): string {
   return (clean[0] || name[0] || 'R').toUpperCase();
 }
 
-export function Logo({ url, name, logo, category = 'other', size = 48, className = '' }: Props) {
+export function Logo({ url, name, logo, category = 'other', size = 64, padding = 8, className = '' }: Props) {
   const domain = getDomain(url);
   const customSrc = logo && logo.trim() ? logo : null;
   const faviconSrc =
@@ -67,16 +68,19 @@ export function Logo({ url, name, logo, category = 'other', size = 48, className
     };
   }, [customSrc, faviconSrc]);
 
+  const ringColor = CATEGORY_COLOR_VAR[category];
+
   if (failed || !loadedSrc) {
     return (
       <div
-        className={`shrink-0 flex items-center justify-center rounded-[8px] border border-border bg-surface-raised font-semibold select-none ${className}`}
+        className={`shrink-0 flex items-center justify-center rounded-full bg-surface-raised font-semibold select-none ${className}`}
         style={{
           width: size,
           height: size,
-          color: CATEGORY_COLOR_VAR[category],
+          color: ringColor,
+          boxShadow: `0 0 0 2px color-mix(in srgb, ${ringColor} 45%, transparent), 0 0 18px color-mix(in srgb, ${ringColor} 25%, transparent)`,
           fontFamily: 'var(--font-mono)',
-          fontSize: Math.max(15, Math.round(size * 0.38)),
+          fontSize: Math.max(12, Math.round(size * 0.36)),
         }}
         aria-hidden="true"
       >
@@ -87,14 +91,19 @@ export function Logo({ url, name, logo, category = 'other', size = 48, className
 
   return (
     <div
-      className={`shrink-0 flex items-center justify-center rounded-[10px] ring-1 ring-white/20 bg-logo-tile p-2 ${className}`}
-      style={{ width: size, height: size }}
+      className={`shrink-0 flex items-center justify-center rounded-full bg-logo-tile ${className}`}
+      style={{
+        width: size,
+        height: size,
+        padding,
+        boxShadow: `0 0 0 2px color-mix(in srgb, ${ringColor} 35%, transparent), 0 0 20px color-mix(in srgb, ${ringColor} 22%, transparent)`,
+      }}
     >
       <img
         src={loadedSrc}
         alt=""
-        width={size - 16}
-        height={size - 16}
+        width={Math.max(12, size - padding * 2)}
+        height={Math.max(12, size - padding * 2)}
         loading="lazy"
         className="w-full h-full object-contain"
         onError={() => setFailed(true)}
