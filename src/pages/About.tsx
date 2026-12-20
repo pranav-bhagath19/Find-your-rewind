@@ -6,7 +6,7 @@ import { Barcode } from '../components/Barcode';
 import { config } from '../config';
 
 const SPECS = [
-  { key: 'PROJECT', val: 'All Rewinds — 2026 Year-in-Review Index' },
+  { key: 'PROJECT', val: 'Find Your Rewind — 2026 Year-in-Review Index' },
   { key: 'ARCHITECTURE', val: 'Static React + TypeScript + Vite + Tailwind CSS v4' },
   { key: 'PERSISTENCE', val: 'Browser localStorage only (zero backend, zero tracking)' },
   { key: 'SOURCE OF TRUTH', val: 'src/data/rewinds.json' },
@@ -25,7 +25,7 @@ export function About() {
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             <Link to="/" className="text-muted hover:text-accent transition-colors">
-              ← ALL REWINDS
+              ← FIND YOUR REWIND
             </Link>
             <span className="mx-2 text-muted">/</span>
             <span>SPECIFICATION /// AR_2026</span>
@@ -39,7 +39,7 @@ export function About() {
           </h1>
           <p className="text-sm sm:text-base text-muted leading-relaxed mb-10 max-w-2xl">
             Every December, developer tools, AI platforms, and coding communities publish their year-in-review pages.
-            All Rewinds collects them in one technical index so you can find and tick off yours without hunting across bookmarks.
+            Find Your Rewind collects them in one technical index so you can find and tick off yours without hunting across bookmarks.
           </p>
 
           {/* Spec Poster Hairline Table */}

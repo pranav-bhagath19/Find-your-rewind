@@ -67,7 +67,7 @@ export function Submit() {
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             <Link to="/" className="text-muted hover:text-accent transition-colors">
-              ← ALL REWINDS
+              ← FIND YOUR REWIND
             </Link>
             <span className="mx-2 text-muted">/</span>
             <span>DATA CARD /// SUBMIT</span>

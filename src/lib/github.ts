@@ -1,5 +1,5 @@
-const REPO_OWNER = 'prana';
-const REPO_NAME = 'all-rewinds';
+const REPO_OWNER = 'pranav-bhagath19';
+const REPO_NAME = 'Find-your-rewind';
 
 export function buildSubmitIssueUrl(title: string, body: string): string {
   const params = new URLSearchParams({

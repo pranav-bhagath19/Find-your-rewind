@@ -1,6 +1,6 @@
 export const config = {
-  owner: 'prana',
-  repo: 'all-rewinds',
+  owner: 'pranav-bhagath19',
+  repo: 'Find-your-rewind',
   get githubUrl() {
     return `https://github.com/${this.owner}/${this.repo}`;
   },

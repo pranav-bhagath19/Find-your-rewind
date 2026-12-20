@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, RotateCcw } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 function GithubMark({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   return (
@@ -49,19 +49,22 @@ export function Nav() {
           <Link
             to="/"
             className="flex items-center gap-2.5 shrink-0 focus-visible:outline-accent"
-            aria-label="All Rewinds Home"
+            aria-label="Find Your Rewind Home"
           >
             <span
               className="w-7 h-7 border border-line-strong bg-ink flex items-center justify-center text-accent"
               aria-hidden="true"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
+                <path d="M11 6L4 12L11 18V6Z" />
+                <path d="M20 6L13 12L20 18V6Z" fill="#EDE6D3" />
+              </svg>
             </span>
             <span
               className="text-base sm:text-lg font-bold tracking-tight text-fg uppercase"
               style={{ fontFamily: 'var(--font-pixel)' }}
             >
-              ALL REWINDS
+              FIND YOUR REWIND
             </span>
           </Link>
 

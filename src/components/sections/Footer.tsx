@@ -17,7 +17,7 @@ export function Footer() {
                 className="text-lg font-bold text-fg uppercase"
                 style={{ fontFamily: 'var(--font-pixel)' }}
               >
-                ALL REWINDS
+                FIND YOUR REWIND
               </div>
               <p className="mt-2 text-xs text-muted max-w-sm leading-relaxed">
                 A developer index of 2026 Rewind, Wrapped, and Year-in-Review experiences.
@@ -85,7 +85,7 @@ export function Footer() {
           className="pt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] text-muted uppercase tracking-widest"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
-          <span>ALL REWINDS +</span>
+          <span>FIND YOUR REWIND +</span>
           <span>REF: AR_2026</span>
           <span>REWIND 2026</span>
         </div>
