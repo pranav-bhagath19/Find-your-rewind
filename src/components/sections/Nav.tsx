@@ -1,40 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, RotateCcw, Star, X } from 'lucide-react';
+import { Menu, RotateCcw, Star, X } from 'lucide-react';
 import { config } from '../../config';
 import { CATEGORIES, type Category } from '../../types';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu';
 
 const CATEGORY_LIST = Object.entries(CATEGORIES) as [Category, string][];
 
+const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
+  'dev-tools': 'GitHub, Chrome, Cloudflare, and developer tooling recaps.',
+  coding: 'IDE stats, LeetCode, competitive programming, and coding metrics.',
+  platforms: 'Spotify, Steam, YouTube, console, and consumer platforms.',
+  community: 'DEV.to and community-built year-in-review pages.',
+  other: 'Miscellaneous 2026 recaps and annual trackers.',
+};
+
 export function Nav() {
   const { pathname } = useLocation();
-  const [browseOpen, setBrowseOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setBrowseOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setBrowseOpen(false);
-        setMobileOpen(false);
-      }
-    };
-    const onOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setBrowseOpen(false);
-      }
+      if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onOutside);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onOutside);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
@@ -48,74 +50,72 @@ export function Nav() {
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-fg font-semibold tracking-tight">
+          <Link to="/" className="inline-flex items-center gap-2.5 text-fg font-semibold tracking-tight shrink-0">
             <span className="flex items-center justify-center w-7 h-7 rounded-[6px] border border-border bg-bg text-accent-hover">
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
             </span>
             <span className="text-[15px]">All Rewinds</span>
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
-            <div ref={dropdownRef} className="relative">
-              <button
-                type="button"
-                aria-expanded={browseOpen}
-                aria-haspopup="menu"
-                onClick={() => setBrowseOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-button px-3 py-1.5 text-sm text-secondary hover:text-fg hover:bg-surface-raised transition-colors duration-150"
-              >
-                Browse
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${browseOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
+          <div className="hidden md:flex items-center">
+            <NavigationMenu viewport={false}>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent text-secondary hover:bg-surface-raised hover:text-fg focus:bg-surface-raised focus:text-fg data-[state=open]:bg-surface-raised data-[state=open]:text-fg">
+                    Browse
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="border-border bg-surface text-fg shadow-xl">
+                    <ul className="grid w-[420px] gap-1.5 p-2 md:grid-cols-2">
+                      <li className="md:col-span-2">
+                        <NavigationMenuLink asChild className="hover:bg-surface-raised focus:bg-surface-raised">
+                          <Link to="/" className="flex flex-col gap-1 rounded-md border border-border bg-bg p-3">
+                            <div className="text-sm font-medium text-fg">All Rewinds 2026</div>
+                            <p className="text-xs text-secondary leading-snug">
+                              Browse the full directory, search, and track your visited pages.
+                            </p>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                      {CATEGORY_LIST.map(([cat, label]) => (
+                        <li key={cat}>
+                          <NavigationMenuLink asChild className="hover:bg-surface-raised focus:bg-surface-raised">
+                            <Link to={`/c/${cat}`}>
+                              <div className="text-sm leading-none font-medium text-fg">{label}</div>
+                              <p className="text-secondary line-clamp-2 text-xs leading-snug">
+                                {CATEGORY_DESCRIPTIONS[cat]}
+                              </p>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
 
-              {browseOpen && (
-                <div
-                  role="menu"
-                  className="absolute left-0 mt-1.5 w-48 rounded-card border border-border bg-surface p-1.5 shadow-lg"
-                >
-                  <Link
-                    role="menuitem"
-                    to="/"
-                    onClick={() => setBrowseOpen(false)}
-                    className="block rounded-button px-3 py-1.5 text-sm text-fg hover:bg-surface-raised transition-colors"
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    asChild
+                    active={pathname === '/submit'}
+                    className={`${navigationMenuTriggerStyle()} bg-transparent text-secondary hover:bg-surface-raised hover:text-fg focus:bg-surface-raised focus:text-fg data-[active=true]:bg-surface-raised data-[active=true]:text-fg`}
                   >
-                    All categories
-                  </Link>
-                  <div className="my-1 border-t border-border" />
-                  {CATEGORY_LIST.map(([cat, label]) => (
-                    <Link
-                      key={cat}
-                      role="menuitem"
-                      to={`/c/${cat}`}
-                      onClick={() => setBrowseOpen(false)}
-                      className="block rounded-button px-3 py-1.5 text-sm text-secondary hover:text-fg hover:bg-surface-raised transition-colors"
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+                    <Link to="/submit">Submit</Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
 
-            <Link
-              to="/submit"
-              className={`rounded-button px-3 py-1.5 text-sm transition-colors duration-150 ${
-                pathname === '/submit' ? 'text-fg bg-surface-raised' : 'text-secondary hover:text-fg hover:bg-surface-raised'
-              }`}
-            >
-              Submit
-            </Link>
-            <Link
-              to="/about"
-              className={`rounded-button px-3 py-1.5 text-sm transition-colors duration-150 ${
-                pathname === '/about' ? 'text-fg bg-surface-raised' : 'text-secondary hover:text-fg hover:bg-surface-raised'
-              }`}
-            >
-              About
-            </Link>
-          </nav>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    asChild
+                    active={pathname === '/about'}
+                    className={`${navigationMenuTriggerStyle()} bg-transparent text-secondary hover:bg-surface-raised hover:text-fg focus:bg-surface-raised focus:text-fg data-[active=true]:bg-surface-raised data-[active=true]:text-fg`}
+                  >
+                    <Link to="/about">About</Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={config.githubUrl}
               target="_blank"

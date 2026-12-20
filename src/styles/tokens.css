@@ -33,12 +33,16 @@
 
   --color-logo-tile: #FFFFFF;
 
-  /* shadcn token aliases for TiltedGridHero */
+  /* shadcn token aliases for TiltedGridHero & NavigationMenu */
   --color-background: var(--color-bg);
   --color-foreground: var(--color-fg);
   --color-muted: var(--color-secondary);
   --color-muted-foreground: var(--color-muted);
   --color-border: var(--color-border);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-fg);
+  --color-accent-foreground: var(--color-fg);
+  --color-ring: var(--color-accent-hover);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
