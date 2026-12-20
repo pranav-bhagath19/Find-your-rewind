@@ -6,7 +6,7 @@
     "category": "coding",
     "tagline": "View your 2026 problem-solving stats, streaks, and contest rankings on the LeetCode Rewind 2026 page (available until February 28, 2027).",
     "requiresLogin": true,
-    "logo": "/logos/leetcode-rewind-26.svg",
+    "logo": "/logos/leetcode-rewind-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -16,7 +16,7 @@
     "category": "dev-tools",
     "tagline": "Top LLM models, token usage, and API habits from your account dashboard, plus the OpenRouter State of AI 2026 report.",
     "requiresLogin": true,
-    "logo": "/logos/openrouter-wrapped-26.svg",
+    "logo": "/logos/openrouter-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -26,7 +26,7 @@
     "category": "coding",
     "tagline": "Total hours coded, top languages, and favorite IDEs for 2026.",
     "requiresLogin": true,
-    "logo": "/logos/waketime-wrapped-26.svg",
+    "logo": "/logos/waketime-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -36,7 +36,7 @@
     "category": "dev-tools",
     "tagline": "Launcher productivity stats, dictation counts, and custom wallpaper — search 'Raycast Wrapped 2026' inside the Raycast app.",
     "requiresLogin": false,
-    "logo": "/logos/raycast-wrapped-26.svg",
+    "logo": "/logos/raycast-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -46,7 +46,7 @@
     "category": "dev-tools",
     "tagline": "Personalized Remotion video of your 2026 commits and languages — open source, public stats without signing in.",
     "requiresLogin": false,
-    "logo": "/logos/github-unwrapped.svg",
+    "logo": "/logos/github-unwrapped.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -56,7 +56,7 @@
     "category": "dev-tools",
     "tagline": "Quick 2026 Git stats and shareable cards without signing in.",
     "requiresLogin": false,
-    "logo": "/logos/git-wrapped.svg",
+    "logo": "/logos/git-wrapped.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -66,7 +66,7 @@
     "category": "platforms",
     "tagline": "2026 deployments, build times, and frameworks — with AI-generated roasts of your commit messages. Look for the Wrapped banner in your Vercel dashboard (community tool).",
     "requiresLogin": true,
-    "logo": "/logos/vercel-wrapped-26.svg",
+    "logo": "/logos/vercel-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -76,7 +76,7 @@
     "category": "community",
     "tagline": "11-slide recap of your 2026 articles, reactions, and tags from your public DEV username.",
     "requiresLogin": false,
-    "logo": "/logos/dev-wrapped-26.svg",
+    "logo": "/logos/dev-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -86,7 +86,7 @@
     "category": "platforms",
     "tagline": "Global internet trends, AI bot vs. human traffic shifts, and top model rankings for 2026.",
     "requiresLogin": false,
-    "logo": "/logos/cloudflare-radar-26.svg",
+    "logo": "/logos/cloudflare-radar-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -96,7 +96,7 @@
     "category": "dev-tools",
     "tagline": "New CSS, HTML, and web UI features shipped in 2026 on Chrome for Developers.",
     "requiresLogin": false,
-    "logo": "/logos/chrome-css-wrapped-26.svg",
+    "logo": "/logos/chrome-css-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
   {
@@ -106,7 +106,7 @@
     "category": "community",
     "tagline": "Server activity, top games, and messaging stats in your Discord profile tab (available through January 15, 2027).",
     "requiresLogin": true,
-    "logo": "/logos/discord-checkpoint-26.svg",
+    "logo": "/logos/discord-checkpoint-26.png",
     "addedOn": "2026-12-20"
   }
 ]
