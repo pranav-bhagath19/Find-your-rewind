@@ -7,7 +7,7 @@ import { SearchBox } from '../SearchBox';
 import { useVisited } from '../../contexts/VisitedContext';
 import { Barcode } from '../Barcode';
 
-export type SortMode = 'default' | 'az';
+export type SortMode = 'newest' | 'az';
 
 interface FinderProps {
   rewinds: Rewind[];
@@ -57,7 +57,7 @@ export function Finder({
     if (sortMode === 'az') {
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
-    return list;
+    return [...list].sort((a, b) => b.addedOn.localeCompare(a.addedOn));
   }, [rewinds, selectedCategory, hideVisited, query, sortMode, isVisited]);
 
   const clearFilters = () => {
@@ -127,7 +127,7 @@ export function Finder({
                 onChange={(e) => onSortChange(e.target.value as SortMode)}
                 className="bg-surface border border-line px-2.5 py-1.5 text-fg uppercase tracking-wider focus:border-accent focus:outline-none cursor-pointer"
               >
-                <option value="default">SORT: DEFAULT</option>
+                <option value="newest">SORT: NEWEST</option>
                 <option value="az">SORT: A TO Z</option>
               </select>
 

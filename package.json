@@ -10,7 +10,8 @@
     "generate-tiles": "node scripts/generate-tiles.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "add-rewinds": "node scripts/add-rewinds.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

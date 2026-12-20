@@ -15,7 +15,7 @@ const rewinds = rewindsData as Rewind[];
 
 export function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [sortMode, setSortMode] = useState<SortMode>('newest');
   const [hideVisited, setHideVisited] = useState(false);
 
   const query = searchParams.get('q') ?? '';

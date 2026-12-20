@@ -1,0 +1,3 @@
+# Paste one entry per line as:
+# Name | URL | optional category
+# Categories: Dev tools, Coding, Platforms, Community

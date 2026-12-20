@@ -16,7 +16,7 @@ const rewinds = rewindsData as Rewind[];
 export function CategoryPage() {
   const { category } = useParams<{ category: string }>();
   const [query, setQuery] = useState('');
-  const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [sortMode, setSortMode] = useState<SortMode>('newest');
   const [hideVisited, setHideVisited] = useState(false);
 
   if (!category || !(category in CATEGORIES)) {
