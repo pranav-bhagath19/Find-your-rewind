@@ -23,8 +23,8 @@ export function Category() {
   return (
     <>
       <Nav />
-      <main className="flex-1">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10">
+      <main className="flex-1 pt-[120px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-2 text-xs text-muted mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
             <Link to="/" className="hover:text-fg transition-colors">
               home
@@ -32,10 +32,10 @@ export function Category() {
             <span>/</span>
             <span className="text-fg">{validCategory ?? 'all'}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-fg">
+          <h1 className="text-3xl sm:text-4xl font-bold text-fg">
             {label} Rewinds
           </h1>
-          <p className="mt-1 text-sm text-secondary">
+          <p className="mt-2 text-sm sm:text-base text-secondary">
             Year-in-review pages in {label.toLowerCase()}.
           </p>
         </div>

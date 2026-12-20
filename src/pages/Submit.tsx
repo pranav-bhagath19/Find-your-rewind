@@ -34,7 +34,7 @@ export function Submit() {
   const previewRewind: Rewind = useMemo(
     () => ({
       id: 'preview-card',
-      name: formData.name.trim() || 'GitHub Unwrapped 2026',
+      name: formData.name.trim() || 'GitHub — GitHub Unwrapped 2026',
       url: urlValid ? urlTrimmed : 'https://github.com',
       category: formData.category,
       tagline: formData.tagline.trim() || 'Your commits, pull requests, and coding streaks from 2026.',
@@ -66,11 +66,11 @@ export function Submit() {
   return (
     <>
       <Nav />
-      <main className="flex-1 py-12 px-4 sm:px-6 max-w-[1200px] mx-auto w-full">
-        <header className="mb-8 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold text-fg">Submit a Rewind</h1>
-          <p className="mt-2 text-sm text-secondary">
-            Pre-fill a GitHub issue with the details below and preview how the entry will look in the directory.
+      <main className="flex-1 pt-[120px] pb-16 px-4 sm:px-6 max-w-[1200px] mx-auto w-full">
+        <header className="mb-10 max-w-2xl">
+          <h1 className="text-3xl sm:text-4xl font-bold text-fg">Submit a Rewind</h1>
+          <p className="mt-2 text-sm sm:text-base text-secondary">
+            Pre-fill a GitHub issue with the details below and preview how the planet card will render.
           </p>
         </header>
 
@@ -78,7 +78,8 @@ export function Submit() {
           <div className="lg:col-span-7 space-y-4">
             <form
               onSubmit={handleSubmit}
-              className="rounded-card border border-border bg-surface p-6 space-y-5"
+              className="glass-card rounded-[32px] p-7 space-y-5"
+              style={{ borderRadius: '32px' }}
               noValidate
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -93,7 +94,7 @@ export function Submit() {
                     value={formData.name}
                     onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
                     placeholder="e.g., Spotify Wrapped 2026"
-                    className="rounded-input border border-border bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted hover:border-border-hover focus:outline-none focus:border-accent-hover"
+                    className="rounded-full bg-bg/70 px-4 py-2.5 text-sm text-fg placeholder:text-muted focus:outline-none focus:shadow-[0_0_0_2px_rgba(124,92,255,0.6)]"
                   />
                 </div>
 
@@ -105,10 +106,10 @@ export function Submit() {
                     id="rewind-category"
                     value={formData.category}
                     onChange={(e) => setFormData((p) => ({ ...p, category: e.target.value as Category }))}
-                    className="rounded-input border border-border bg-bg px-3 py-2 text-sm text-fg hover:border-border-hover focus:outline-none focus:border-accent-hover"
+                    className="rounded-full bg-bg/70 px-4 py-2.5 text-sm text-fg focus:outline-none"
                   >
                     {(Object.entries(CATEGORIES) as [Category, string][]).map(([key, label]) => (
-                      <option key={key} value={key}>
+                      <option key={key} value={key} className="bg-[#0B0D1C]">
                         {label}
                       </option>
                     ))}
@@ -122,13 +123,13 @@ export function Submit() {
                     URL
                   </label>
                   {urlValid && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-success" style={{ fontFamily: 'var(--font-mono)' }}>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-px-green" style={{ fontFamily: 'var(--font-mono)' }}>
                       <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                       valid
                     </span>
                   )}
                   {showUrlError && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-danger" style={{ fontFamily: 'var(--font-mono)' }}>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-px-red" style={{ fontFamily: 'var(--font-mono)' }}>
                       <AlertCircle className="w-3 h-3" aria-hidden="true" />
                       must start with https://
                     </span>
@@ -142,9 +143,7 @@ export function Submit() {
                   onChange={(e) => setFormData((p) => ({ ...p, url: e.target.value }))}
                   placeholder="https://example.com/rewind"
                   style={{ fontFamily: 'var(--font-mono)' }}
-                  className={`rounded-input border bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:outline-none ${
-                    showUrlError ? 'border-danger' : 'border-border hover:border-border-hover focus:border-accent-hover'
-                  }`}
+                  className="rounded-full bg-bg/70 px-4 py-2.5 text-sm text-fg placeholder:text-muted focus:outline-none focus:shadow-[0_0_0_2px_rgba(124,92,255,0.6)]"
                 />
               </div>
 
@@ -158,11 +157,11 @@ export function Submit() {
                   value={formData.tagline}
                   onChange={(e) => setFormData((p) => ({ ...p, tagline: e.target.value }))}
                   placeholder="Short one-line summary of the year-in-review"
-                  className="rounded-input border border-border bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted hover:border-border-hover focus:outline-none focus:border-accent-hover"
+                  className="rounded-full bg-bg/70 px-4 py-2.5 text-sm text-fg placeholder:text-muted focus:outline-none focus:shadow-[0_0_0_2px_rgba(124,92,255,0.6)]"
                 />
               </div>
 
-              <label className="inline-flex items-center gap-2 text-sm text-secondary cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2.5 text-sm text-secondary cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={formData.requiresLogin}
@@ -176,7 +175,8 @@ export function Submit() {
                 <button
                   type="submit"
                   disabled={!formData.name.trim() || !urlValid}
-                  className="inline-flex items-center gap-1.5 rounded-button bg-accent px-4 py-2 text-sm font-medium text-accent-text hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium text-accent-text disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+                  style={{ background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))' }}
                 >
                   Open GitHub Issue →
                 </button>
@@ -184,7 +184,7 @@ export function Submit() {
                   href={`${config.githubUrl}/issues/new?labels=rewind-submission`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-button border border-border bg-bg px-4 py-2 text-sm text-secondary hover:text-fg hover:border-border-hover transition-colors"
+                  className="inline-flex items-center rounded-full glass-pill px-4 py-2.5 text-sm text-secondary hover:text-fg transition-colors"
                 >
                   Blank issue (opens in new tab)
                 </a>
@@ -192,15 +192,15 @@ export function Submit() {
             </form>
 
             {opened && (
-              <p className="rounded-card border border-success/50 bg-surface p-4 text-sm text-success">
+              <p className="glass-card rounded-[24px] p-4 text-sm text-px-green">
                 GitHub issue opened in a new tab. Review the details and submit.
               </p>
             )}
           </div>
 
-          <aside className="lg:col-span-5 space-y-2.5" aria-label="Live card preview">
-            <div className="text-xs text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-              preview
+          <aside className="lg:col-span-5 space-y-3" aria-label="Live card preview">
+            <div className="text-xs text-muted px-2" style={{ fontFamily: 'var(--font-mono)' }}>
+              live preview
             </div>
             <Card rewind={previewRewind} />
           </aside>
