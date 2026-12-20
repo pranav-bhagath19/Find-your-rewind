@@ -103,6 +103,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    [class*="tgh-t-"] {
+      animation-play-state: paused !important;
+    }
     *:not([class*="tgh-t-"]),
     *::before,
     *::after {

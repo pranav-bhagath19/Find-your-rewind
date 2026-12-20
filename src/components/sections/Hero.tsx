@@ -102,7 +102,7 @@ export function Hero({ query, onQueryChange }: Props) {
           axis={52}
           curve={75}
           fade={14}
-          className="min-h-[640px] h-[calc(100svh-56px)] w-full border-b border-border bg-background"
+          className="h-[640px] lg:h-[760px] w-full border-b border-border bg-background"
         >
           <div className="relative z-10 flex h-full flex-col justify-between text-center">
             {/* Top scrim + headline */}
