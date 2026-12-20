@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run generate-tiles",
     "build": "tsc -b && vite build",
+    "generate-tiles": "node scripts/generate-tiles.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "check-links": "node scripts/check-links.mjs"
