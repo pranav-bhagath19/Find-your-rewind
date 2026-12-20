@@ -15,8 +15,8 @@ const steps = [
   },
   {
     num: '03',
-    title: 'Track',
-    description: 'Mark Rewinds as visited. Progress persists locally in your browser.',
+    title: 'Repair',
+    description: 'Every visited card repairs its dead pixels into steady green and saves locally.',
     icon: CheckSquare,
   },
 ];
@@ -35,10 +35,10 @@ export function HowItWorks() {
             return (
               <article
                 key={s.num}
-                className="rounded-card border border-border bg-surface p-5 flex flex-col gap-3"
+                className="space-panel rounded-card border border-border bg-panel/75 backdrop-blur-md p-5 flex flex-col gap-3 hover:border-border-hover transition-colors duration-150"
               >
                 <div className="flex items-center justify-between text-muted">
-                  <span className="text-xs font-medium" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <span className="text-xs font-medium text-cyan" style={{ fontFamily: 'var(--font-mono)' }}>
                     {s.num}
                   </span>
                   <Icon className="w-4 h-4 text-accent-hover" aria-hidden="true" />

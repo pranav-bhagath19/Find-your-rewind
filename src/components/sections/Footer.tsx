@@ -6,7 +6,7 @@ const CATEGORY_LIST = Object.entries(CATEGORIES) as [Category, string][];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface pb-20" role="contentinfo">
+    <footer className="border-t border-border bg-panel/80 backdrop-blur-sm pb-24" role="contentinfo">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           <div className="space-y-1.5">
