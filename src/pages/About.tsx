@@ -28,7 +28,7 @@ export function About() {
               ← FIND YOUR REWIND
             </Link>
             <span className="mx-2 text-muted">/</span>
-            <span>SPECIFICATION /// AR_2026</span>
+            <span>SPECIFICATION /// FYR_2026</span>
           </div>
 
           <h1

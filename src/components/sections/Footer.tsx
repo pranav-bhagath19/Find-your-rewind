@@ -86,7 +86,7 @@ export function Footer() {
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           <span>FIND YOUR REWIND +</span>
-          <span>REF: AR_2026</span>
+          <span>REF: FYR_2026</span>
           <span>REWIND 2026</span>
         </div>
       </div>

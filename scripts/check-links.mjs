@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rewinds = JSON.parse(await readFile(path.join(__dirname, '..', 'src', 'data', 'rewinds.json'), 'utf-8'));
 
 const TIMEOUT = 9000;
-const USER_AGENT = 'Mozilla/5.0 (compatible; All-Rewinds-Link-Checker/2.0)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; Find-Your-Rewind-Link-Checker/2.0)';
 
 function getRootDomain(hostname) {
   const parts = hostname.toLowerCase().replace(/^www\./, '').split('.');

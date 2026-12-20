@@ -19,7 +19,7 @@ export function NotFound() {
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               <span>■ ROUTE NOT FOUND /// 404</span>
-              <span>REF: 404_AR_2026 +</span>
+              <span>REF: 404_FYR_2026 +</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-6 items-stretch">

@@ -24,7 +24,7 @@ export function Card({ rewind }: CardProps) {
       {/* a) Top bar: 40px */}
       <div className="h-[40px] flex items-center justify-between gap-2 border-b border-line shrink-0">
         <span className="text-[11px] text-muted tracking-widest whitespace-nowrap" style={{ fontFamily: 'var(--font-mono)' }}>
-          AR // 2026
+          FYR // 2026
         </span>
         <CategoryBadge category={rewind.category} />
       </div>

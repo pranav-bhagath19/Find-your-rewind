@@ -8,7 +8,7 @@ const INCOMING_PATH = path.join(ROOT, 'data', 'incoming.txt');
 const REWINDS_PATH = path.join(ROOT, 'src', 'data', 'rewinds.json');
 
 const TIMEOUT_MS = 10000;
-const USER_AGENT = 'Mozilla/5.0 (compatible; All-Rewinds-Intake/1.0)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; Find-Your-Rewind-Intake/1.0)';
 const GENERIC_HOSTS = ['.github.io', '.vercel.app', '.netlify.app', '.pages.dev'];
 
 const CATEGORY_MAP = {

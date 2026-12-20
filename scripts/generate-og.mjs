@@ -101,7 +101,7 @@ const html = `
       <text x="16" y="22" text-anchor="middle" fill="#9600ff" font-size="16" font-weight="bold">↻</text>
     </svg>
   </div>
-  <h1>All Rewinds</h1>
+  <h1>Find Your Rewind</h1>
   <p class="tagline">Every Rewind 2026, in one place</p>
   <div class="divider"></div>
   <div class="footer">

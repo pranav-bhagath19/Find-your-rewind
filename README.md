@@ -1,9 +1,11 @@
-# All Rewinds
+# Find Your Rewind
 
 **Every Rewind 2026, in one place.**  
 A fast, static directory of year-end Rewind, Wrapped, and Year-in-Review pages from developer tools, coding platforms, and tech ecosystems — built so you can find yours and tick them off as you go.
 
-![All Rewinds Hero](screenshots/home-1440-hero.png)
+Live at **https://find-your-rewind.web.app**
+
+![Find Your Rewind Hero](screenshots/home-1440-hero.png)
 
 ## Features
 
@@ -13,7 +15,7 @@ A fast, static directory of year-end Rewind, Wrapped, and Year-in-Review pages f
 - **Live Submission Builder (`/submit`)** — Pre-fill a GitHub issue with live URL validation and a real-time preview of how the card will render.
 - **Automated Intake & Link Auditing** — Built-in scripts (`add-rewinds` and `check-links`) verify live endpoints, follow redirects, reject homepages/login walls, and prevent duplicates.
 
-![All Rewinds Directory Grid](screenshots/home-1440-grid-top.png)
+![Find Your Rewind Directory Grid](screenshots/home-1440-grid-top.png)
 
 ## Tech Stack
 
