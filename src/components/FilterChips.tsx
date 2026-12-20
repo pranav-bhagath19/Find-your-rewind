@@ -16,18 +16,20 @@ export function FilterChips({ active, onSelect, counts, totalCount, className = 
         type="button"
         onClick={() => onSelect(null)}
         aria-pressed={active === null}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-badge text-xs font-medium border transition-colors duration-150"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill transition-all duration-150"
         style={{
-          borderColor: active === null ? 'var(--color-accent)' : 'var(--color-border)',
-          backgroundColor:
-            active === null ? 'color-mix(in srgb, var(--color-accent) 18%, transparent)' : 'var(--color-bg)',
+          backgroundColor: active === null ? 'rgba(124, 92, 255, 0.24)' : 'rgba(11, 13, 28, 0.5)',
+          boxShadow:
+            active === null
+              ? 'inset 0 1px 0 rgba(255,255,255,0.2), 0 0 18px rgba(124, 92, 255, 0.35)'
+              : 'inset 0 1px 0 rgba(255,255,255,0.08)',
           color: active === null ? 'var(--color-fg)' : 'var(--color-secondary)',
         }}
       >
         <span className="w-1.5 h-1.5 rounded-full bg-fg" aria-hidden="true" />
         <span>All</span>
         {typeof totalCount === 'number' && (
-          <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] text-secondary">
+          <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-80">
             {totalCount}
           </span>
         )}
@@ -44,17 +46,19 @@ export function FilterChips({ active, onSelect, counts, totalCount, className = 
             type="button"
             onClick={() => onSelect(key)}
             aria-pressed={isActive}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-badge text-xs font-medium border transition-colors duration-150"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill transition-all duration-150"
             style={{
-              borderColor: isActive ? color : 'var(--color-border)',
-              backgroundColor: isActive ? `color-mix(in srgb, ${color} 18%, transparent)` : 'var(--color-bg)',
+              backgroundColor: isActive ? `color-mix(in srgb, ${color} 22%, rgba(11,13,28,0.6))` : 'rgba(11, 13, 28, 0.5)',
+              boxShadow: isActive
+                ? `inset 0 1px 0 rgba(255,255,255,0.22), 0 0 18px color-mix(in srgb, ${color} 35%, transparent)`
+                : 'inset 0 1px 0 rgba(255,255,255,0.08)',
               color: isActive ? 'var(--color-fg)' : 'var(--color-secondary)',
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
             <span>{label}</span>
             {count !== null && (
-              <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] text-secondary">
+              <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-80">
                 {count}
               </span>
             )}

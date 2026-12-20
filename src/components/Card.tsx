@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Check, ExternalLink } from 'lucide-react';
 import type { Rewind } from '../types';
+import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 import { useVisited } from '../contexts/VisitedContext';
 import { CategoryBadge } from './CategoryBadge';
 import { LoginTag } from './LoginTag';
@@ -23,12 +24,12 @@ function getCardDeadPixels(id: string) {
     hash = id.charCodeAt(i) + ((hash << 5) - hash);
   }
   const positions = [
-    { top: 6, right: 6 },
-    { bottom: 6, left: 6 },
-    { top: 6, left: 6 },
-    { bottom: 6, right: 6 },
+    { top: 14, right: 16 },
+    { bottom: 14, left: 16 },
+    { top: 14, left: 16 },
+    { bottom: 14, right: 16 },
   ];
-  const count = (Math.abs(hash) % 2) + 2; // 2 or 3 pixels
+  const count = (Math.abs(hash) % 2) + 2;
   return Array.from({ length: count }, (_, idx) => ({
     pos: positions[(Math.abs(hash) + idx) % positions.length],
     color: DEAD_COLORS[(Math.abs(hash >> (idx * 3)) + idx) % DEAD_COLORS.length],
@@ -54,6 +55,7 @@ export function Card({ rewind }: Props) {
 
   const deadPixels = useMemo(() => getCardDeadPixels(rewind.id), [rewind.id]);
   const { company, title } = useMemo(() => splitName(rewind.name), [rewind.name]);
+  const catColor = CATEGORY_COLOR_VAR[rewind.category];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -89,39 +91,52 @@ export function Card({ rewind }: Props) {
       tabIndex={0}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="space-panel relative flex flex-col justify-between h-full rounded-card border border-border bg-panel p-5 transition-all duration-150 hover:-translate-y-1 hover:border-border-hover hover:bg-surface-raised"
+      className="glass-card relative flex flex-col justify-between h-full p-6 transition-all duration-200 hover:-translate-y-1.5"
+      style={{
+        boxShadow: spot.active
+          ? `inset 1px 1px 0 rgba(255,255,255,0.12), 0 18px 48px color-mix(in srgb, ${catColor} 18%, rgba(0,0,0,0.45))`
+          : undefined,
+      }}
     >
-      {/* Cursor spotlight */}
+      {/* Faint category-colored bottom-right glow */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-card transition-opacity duration-200"
+        className="pointer-events-none absolute inset-0 rounded-[28px]"
         style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(124, 92, 255, 0.14), transparent 70%)`,
+          background: `radial-gradient(circle at 90% 95%, color-mix(in srgb, ${catColor} 10%, transparent), transparent 55%)`,
         }}
         aria-hidden="true"
       />
 
-      {/* Dead-pixel mechanic: 2-3 dead pixels when unvisited, steady green lit pixel when repaired */}
+      {/* Cursor spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[28px] transition-opacity duration-200"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(124, 92, 255, 0.16), transparent 70%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Dead-pixel mechanic */}
       {!checked ? (
         deadPixels.map((px, i) => (
           <span
             key={i}
-            className="pointer-events-none absolute w-[2px] h-[2px]"
+            className="pointer-events-none absolute w-[2px] h-[2px] z-20"
             style={{ ...px.pos, backgroundColor: px.color }}
             aria-hidden="true"
           />
         ))
       ) : (
         <span
-          className={`pointer-events-none absolute top-2 right-2 w-[3px] h-[3px] bg-px-green ${
+          className={`pointer-events-none absolute top-3.5 right-4 w-[3px] h-[3px] bg-px-green z-20 ${
             flashing ? 'animate-pixel-repair' : ''
           }`}
           aria-hidden="true"
         />
       )}
 
-      <div className="relative z-10 flex flex-col gap-3.5">
-        {/* Top row: 64px Logo (never dimmed) + CategoryBadge */}
+      <div className="relative z-10 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={64} />
           <div className="flex flex-col items-end gap-1.5">
@@ -137,7 +152,6 @@ export function Card({ rewind }: Props) {
           </div>
         </div>
 
-        {/* Title + tagline (dims by 10% when visited) */}
         <div className={checked ? 'opacity-90' : 'opacity-100'}>
           {company && (
             <div
@@ -155,7 +169,6 @@ export function Card({ rewind }: Props) {
           </p>
         </div>
 
-        {/* Reserved meta row for alignment */}
         <div className={`min-h-[26px] flex items-center ${checked ? 'opacity-90' : 'opacity-100'}`}>
           {rewind.requiresLogin ? (
             <LoginTag />
@@ -167,8 +180,7 @@ export function Card({ rewind }: Props) {
         </div>
       </div>
 
-      {/* Footer row: 22px checkbox + 40px Open Rewind button */}
-      <div className="relative z-10 mt-5 pt-4 border-t border-border flex items-center justify-between gap-3">
+      <div className="relative z-10 mt-5 pt-3 flex items-center justify-between gap-3">
         <button
           type="button"
           role="checkbox"
@@ -178,10 +190,10 @@ export function Card({ rewind }: Props) {
           className="inline-flex items-center gap-2.5 text-xs font-medium text-secondary hover:text-fg transition-colors duration-150"
         >
           <span
-            className={`flex items-center justify-center w-[22px] h-[22px] rounded-[5px] border-2 transition-colors duration-150 ${
+            className={`flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 transition-colors duration-150 ${
               checked
                 ? 'bg-accent border-accent text-accent-text'
-                : 'border-accent/70 bg-bg hover:border-accent'
+                : 'border-accent/70 bg-bg/50 hover:border-accent'
             }`}
           >
             {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />}
@@ -196,11 +208,19 @@ export function Card({ rewind }: Props) {
           onClick={handleOpen}
           aria-disabled={isPlaceholder}
           aria-label={isPlaceholder ? `"${rewind.name}" placeholder link` : `Open "${rewind.name}" in a new tab`}
-          className={`inline-flex items-center justify-center gap-1.5 h-10 rounded-button px-3.5 text-xs font-medium transition-colors duration-150 ${
+          className={`inline-flex items-center justify-center gap-1.5 h-10 rounded-full px-4 text-xs font-medium transition-opacity duration-150 ${
             isPlaceholder
-              ? 'border border-border bg-bg text-muted cursor-not-allowed opacity-60'
-              : 'bg-accent text-accent-text hover:bg-accent-hover'
+              ? 'bg-white/5 text-muted cursor-not-allowed opacity-60'
+              : 'text-accent-text hover:opacity-90'
           }`}
+          style={
+            isPlaceholder
+              ? undefined
+              : {
+                  background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))',
+                  boxShadow: '0 4px 16px rgba(124, 92, 255, 0.3)',
+                }
+          }
         >
           Open Rewind
           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
