@@ -1,164 +1,167 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import rewinds from '../../data/rewinds.json';
-import { CATEGORIES, type Category, type Rewind } from '../../types';
-import { useVisited } from '../../contexts/VisitedContext';
+import { useMemo } from 'react';
+import { Eye, EyeOff, Radio } from 'lucide-react';
+import { type Category, type Rewind } from '../../types';
+import { Card } from '../Card';
 import { FilterChips } from '../FilterChips';
 import { SearchBox } from '../SearchBox';
-import { Card } from '../Card';
+import { useVisited } from '../../contexts/VisitedContext';
+import { Barcode } from '../Barcode';
 
-const allRewinds = rewinds as Rewind[];
-type SortOption = 'newest' | 'az';
+export type SortMode = 'newest' | 'az';
 
-interface Props {
+interface FinderProps {
+  rewinds: Rewind[];
   query: string;
   onQueryChange: (q: string) => void;
-  activeCategory: Category | null;
-  onCategorySelect: (cat: Category | null) => void;
-  fixedCategory?: Category;
+  selectedCategory: Category | 'all';
+  onCategoryChange: (c: Category | 'all') => void;
+  sortMode: SortMode;
+  onSortChange: (s: SortMode) => void;
+  hideVisited: boolean;
+  onHideVisitedChange: (v: boolean) => void;
+  showCategoryFilter?: boolean;
   showSearchInToolbar?: boolean;
-}
-
-function PixelAstronaut() {
-  return (
-    <svg
-      width="48"
-      height="48"
-      viewBox="0 0 12 12"
-      className="mx-auto opacity-85"
-      style={{ imageRendering: 'pixelated' }}
-      aria-hidden="true"
-    >
-      <rect x="4" y="1" width="4" height="1" fill="#F2F4FF" />
-      <rect x="3" y="2" width="6" height="3" fill="#F2F4FF" />
-      <rect x="4" y="3" width="4" height="1" fill="#3EE6FF" />
-      <rect x="3" y="5" width="6" height="4" fill="#A3A8CC" />
-      <rect x="2" y="6" width="1" height="2" fill="#F2F4FF" />
-      <rect x="9" y="6" width="1" height="2" fill="#F2F4FF" />
-      <rect x="4" y="9" width="1" height="2" fill="#F2F4FF" />
-      <rect x="7" y="9" width="1" height="2" fill="#F2F4FF" />
-    </svg>
-  );
+  featuredLayout?: boolean;
+  sectionTitle?: string;
+  sectionIndex?: string;
 }
 
 export function Finder({
+  rewinds,
   query,
   onQueryChange,
-  activeCategory,
-  onCategorySelect,
-  fixedCategory,
+  selectedCategory,
+  onCategoryChange,
+  sortMode,
+  onSortChange,
+  hideVisited,
+  onHideVisitedChange,
+  showCategoryFilter = true,
   showSearchInToolbar = false,
-}: Props) {
-  const [sortBy, setSortBy] = useState<SortOption>('newest');
-  const [hideVisited, setHideVisited] = useState(false);
+  featuredLayout = true,
+  sectionTitle = 'Featured.',
+  sectionIndex = '01 / 03',
+}: FinderProps) {
   const { isVisited } = useVisited();
 
-  const categoryCounts = useMemo(() => {
-    const counts = {} as Record<Category, number>;
-    for (const key of Object.keys(CATEGORIES) as Category[]) {
-      counts[key] = 0;
-    }
-    for (const r of allRewinds) {
-      counts[r.category] = (counts[r.category] ?? 0) + 1;
-    }
-    return counts;
-  }, []);
-
-  const effectiveCategory = fixedCategory ?? activeCategory;
-
   const filtered = useMemo(() => {
-    const result = allRewinds.filter((r) => {
-      const q = query.trim().toLowerCase();
-      const matchesQuery =
-        !q || r.name.toLowerCase().includes(q) || r.tagline.toLowerCase().includes(q);
-      const matchesCategory = effectiveCategory === null || r.category === effectiveCategory;
-      const matchesVisited = !hideVisited || !isVisited(r.id);
-      return matchesQuery && matchesCategory && matchesVisited;
+    const q = query.trim().toLowerCase();
+    const list = rewinds.filter((item) => {
+      if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+      if (hideVisited && isVisited(item.id)) return false;
+      if (q) {
+        const hay = `${item.name} ${item.tagline} ${item.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
 
-    result.sort((a, b) => {
-      if (sortBy === 'az') return a.name.localeCompare(b.name);
-      const dateA = new Date(a.addedOn).getTime();
-      const dateB = new Date(b.addedOn).getTime();
-      if (dateA !== dateB) return dateB - dateA;
-      return a.name.localeCompare(b.name);
-    });
+    if (sortMode === 'az') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return [...list].sort((a, b) => b.addedOn.localeCompare(a.addedOn));
+  }, [rewinds, selectedCategory, hideVisited, query, sortMode, isVisited]);
 
-    return result;
-  }, [query, effectiveCategory, sortBy, hideVisited, isVisited]);
-
-  const baseTotal = fixedCategory ? categoryCounts[fixedCategory] : allRewinds.length;
+  const featuredIds = useMemo(() => {
+    if (!featuredLayout || query.trim() || selectedCategory !== 'all' || hideVisited) {
+      return new Set<string>();
+    }
+    return new Set(filtered.filter((r) => r.featured).slice(0, 4).map((r) => r.id));
+  }, [featuredLayout, query, selectedCategory, hideVisited, filtered]);
 
   const clearFilters = () => {
     onQueryChange('');
-    if (!fixedCategory) onCategorySelect(null);
-    setHideVisited(false);
+    onCategoryChange('all');
+    onHideVisitedChange(false);
   };
 
   return (
-    <section id="rewinds" className="py-12 sm:py-16" aria-labelledby="finder-heading">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <h2 id="finder-heading" className="sr-only">
-          Rewind directory
-        </h2>
-
-        {/* Borderless sticky floating pill toolbar */}
-        <div className="sticky top-20 z-30 mb-8 flex flex-col gap-3">
-          {showSearchInToolbar && (
-            <div className="max-w-md">
-              <SearchBox value={query} onChange={onQueryChange} />
+    <section id="rewinds" className="scroll-mt-14 py-12 sm:py-16" aria-labelledby="finder-heading">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        {/* Section Title Header */}
+        <div className="flex items-end justify-between gap-4 pb-6">
+          <div>
+            <div
+              className="text-xs text-accent uppercase tracking-widest mb-1"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              {sectionIndex} /// DIRECTORY
             </div>
-          )}
+            <h2
+              id="finder-heading"
+              className="text-3xl sm:text-5xl font-extrabold text-fg tracking-tight"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {sectionTitle}
+            </h2>
+          </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            {!fixedCategory ? (
+          <div className="hidden sm:flex items-center gap-3 text-xs text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
+            <span>SIGNAL: ACTIVE</span>
+            <Barcode seed="finder-header" height={18} className="w-20 text-fg/60" />
+          </div>
+        </div>
+
+        {/* Sticky Ruled Toolbar (solid ink, no blur) */}
+        <div className="sticky top-14 z-30 bg-bg border-y border-line py-2.5 mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            {showCategoryFilter ? (
               <FilterChips
-                active={activeCategory}
-                onSelect={onCategorySelect}
-                counts={categoryCounts}
-                totalCount={allRewinds.length}
+                rewinds={rewinds}
+                selected={selectedCategory}
+                onSelect={onCategoryChange}
               />
             ) : (
-              <div
-                className="inline-flex items-center gap-2 rounded-full glass-pill px-4 py-1.5 text-xs text-secondary w-fit"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                sector: <span className="text-fg">{CATEGORIES[fixedCategory]}</span>
+              <div className="flex-1 max-w-md">
+                {showSearchInToolbar && (
+                  <SearchBox
+                    id="category-search"
+                    value={query}
+                    onChange={onQueryChange}
+                    showShortcut
+                  />
+                )}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div
+              className="flex flex-wrap items-center gap-2.5 shrink-0 text-xs"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              <label htmlFor="sort-select" className="sr-only">
+                Sort Rewinds
+              </label>
               <select
-                id="sort-rewinds"
-                aria-label="Sort rewinds"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="rounded-full glass-pill px-3.5 py-1.5 text-xs text-fg focus:outline-none"
+                id="sort-select"
+                value={sortMode}
+                onChange={(e) => onSortChange(e.target.value as SortMode)}
+                className="bg-surface border border-line px-2.5 py-1.5 text-fg uppercase tracking-wider focus:border-accent focus:outline-none cursor-pointer"
               >
-                <option value="newest" className="bg-[#0B0D1C]">Sort: Newest</option>
-                <option value="az" className="bg-[#0B0D1C]">Sort: A–Z</option>
+                <option value="newest">SORT: NEWEST</option>
+                <option value="az">SORT: A–Z</option>
               </select>
 
               <button
                 type="button"
                 role="switch"
                 aria-checked={hideVisited}
-                onClick={() => setHideVisited((v) => !v)}
-                className="rounded-full glass-pill px-3.5 py-1.5 text-xs transition-all duration-150"
-                style={{
-                  backgroundColor: hideVisited ? 'rgba(124, 92, 255, 0.25)' : 'rgba(11, 13, 28, 0.55)',
-                  color: hideVisited ? 'var(--color-fg)' : 'var(--color-secondary)',
-                }}
+                onClick={() => onHideVisitedChange(!hideVisited)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border uppercase tracking-wider transition-colors cursor-pointer ${
+                  hideVisited
+                    ? 'border-accent bg-accent text-ink font-bold'
+                    : 'border-line bg-surface text-fg hover:border-accent'
+                }`}
               >
-                Hide visited
+                {hideVisited ? (
+                  <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span>HIDE VISITED</span>
               </button>
 
-              <span
-                className="rounded-full glass-pill px-3 py-1.5 text-xs text-secondary"
-                style={{ fontFamily: 'var(--font-mono)' }}
-                aria-live="polite"
-              >
-                {filtered.length}/{baseTotal}
+              <span className="px-2.5 py-1.5 border border-line bg-ink text-muted">
+                {String(filtered.length).padStart(2, '0')}/{String(rewinds.length).padStart(2, '0')}
               </span>
             </div>
           </div>
@@ -166,46 +169,38 @@ export function Finder({
 
         {/* Grid or Empty State */}
         {filtered.length === 0 ? (
-          <div className="glass-card rounded-[32px] py-16 px-6 text-center space-y-4">
-            <PixelAstronaut />
-            <h3 className="text-lg font-semibold text-fg">No signal.</h3>
-            <p className="text-sm text-secondary">
-              No rewinds match your current search or filters.
+          <div className="panel bg-surface p-8 sm:p-12 text-center max-w-xl mx-auto">
+            <div className="hazard-stripes h-3 w-full mb-6" aria-hidden="true" />
+            <Radio className="w-8 h-8 text-accent mx-auto mb-3" aria-hidden="true" />
+            <div
+              className="text-3xl sm:text-4xl text-fg uppercase mb-2"
+              style={{ fontFamily: 'var(--font-anton)' }}
+            >
+              NO RESULTS FOUND
+            </div>
+            <p className="text-sm text-muted mb-6">
+              No Rewinds match the active query or filter parameters.
             </p>
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-2 inline-flex items-center rounded-full px-5 py-2.5 text-xs font-medium text-accent-text transition-opacity hover:opacity-90"
-              style={{ background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))' }}
+              className="btn-poster btn-poster-accent px-5 py-2.5 text-xs font-bold uppercase tracking-widest cursor-pointer"
+              style={{ fontFamily: 'var(--font-mono)' }}
             >
-              No signal. Clear filters
+              CLEAR FILTERS ▸
             </button>
           </div>
         ) : (
-          <motion.ul
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0"
-            role="list"
-          >
-            {filtered.map((r, idx) => (
-              <motion.li
-                key={r.id}
-                layout
-                className="h-full"
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.25, delay: Math.min((idx % 6) * 0.04, 0.2) }}
-              >
-                <div
-                  className="h-full animate-bob"
-                  style={{ animationDelay: `${(idx % 7) * 0.85}s` }}
-                >
-                  <Card rewind={r} />
-                </div>
-              </motion.li>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense gap-[1px] bg-line border border-line">
+            {filtered.map((item, idx) => (
+              <Card
+                key={item.id}
+                rewind={item}
+                index={idx}
+                featuredSpan={featuredIds.has(item.id)}
+              />
             ))}
-          </motion.ul>
+          </div>
         )}
       </div>
     </section>

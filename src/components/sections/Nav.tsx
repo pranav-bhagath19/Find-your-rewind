@@ -1,236 +1,308 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, RotateCcw, Star, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { config } from '../../config';
 import { CATEGORIES, type Category } from '../../types';
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
+import { CATEGORY_COLOR_VAR } from '../../lib/categoryColors';
+import { ACCENT_PRESETS, useThemePreset } from '../../contexts/ThemePresetContext';
 
-const CATEGORY_LIST = Object.entries(CATEGORIES) as [Category, string][];
-
-const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
-  'dev-tools': 'GitHub, Chrome, Cloudflare, and developer tooling recaps.',
-  coding: 'IDE stats, LeetCode, competitive programming, and coding metrics.',
-  platforms: 'Spotify, Steam, YouTube, console, and consumer platforms.',
-  community: 'DEV.to and community-built year-in-review pages.',
-  other: 'Miscellaneous 2026 recaps and annual trackers.',
-};
+const CATEGORY_ENTRIES = Object.entries(CATEGORIES) as [Category, string][];
 
 export function Nav() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
+  const [browseOpen, setBrowseOpen] = useState(false);
+  const { accent, setAccent, fxEnabled, toggleFx } = useThemePreset();
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y > 96 && y > lastY.current + 6) {
-        setHidden(true);
-      } else if (y < lastY.current - 6 || y <= 48) {
-        setHidden(false);
-      }
-      lastY.current = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    setMobileOpen(false);
+    setBrowseOpen(false);
+  }, [location.pathname, location.hash]);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
+  const isBrowseActive = location.pathname === '/' || location.pathname.startsWith('/c/');
+  const isSubmitActive = location.pathname === '/submit';
+  const isAboutActive = location.pathname === '/about';
 
   return (
     <>
-      <div
-        className={`fixed top-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none transition-transform duration-300 ${
-          hidden && !mobileOpen ? '-translate-y-24' : 'translate-y-0'
+      <header
+        className={`sticky top-0 z-50 transition-colors duration-150 border-b border-line ${
+          scrolled ? 'bg-bg' : 'bg-transparent'
         }`}
       >
-        <header className="pointer-events-auto w-full max-w-[880px] rounded-full glass-pill px-4 sm:px-5 h-14 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-fg font-semibold tracking-tight shrink-0">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          {/* Left: Square outlined logo mark with RGB dead-pixel trio + ALL REWINDS */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 shrink-0 focus-visible:outline-accent"
+            aria-label="All Rewinds Home"
+          >
             <span
-              className="flex items-center justify-center w-8 h-8 rounded-full text-accent-text"
-              style={{
-                background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))',
-                boxShadow: '0 0 16px rgba(124, 92, 255, 0.5)',
-              }}
+              className="w-7 h-7 border border-line-strong bg-ink flex items-center justify-center gap-[2px]"
+              aria-hidden="true"
             >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <span className="w-1 h-1 bg-px-red" />
+              <span className="w-1 h-1 bg-px-green" />
+              <span className="w-1 h-1 bg-px-blue" />
             </span>
-            <span className="text-[15px]">All Rewinds</span>
+            <span
+              className="text-base sm:text-lg font-bold tracking-tight text-fg uppercase"
+              style={{ fontFamily: 'var(--font-pixel)' }}
+            >
+              ALL REWINDS
+            </span>
           </Link>
 
-          <div className="hidden md:flex items-center">
-            <NavigationMenu viewport={false}>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="rounded-full bg-transparent text-secondary hover:bg-white/5 hover:text-fg focus:bg-white/5 focus:text-fg data-[state=open]:bg-white/10 data-[state=open]:text-fg">
-                    Browse
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent className="rounded-[24px] border-0 bg-transparent p-0 shadow-none">
-                    <ul className="glass-card grid w-[430px] gap-1.5 p-3 md:grid-cols-2">
-                      <li className="md:col-span-2">
-                        <NavigationMenuLink asChild className="rounded-[18px] hover:bg-white/5 focus:bg-white/5">
-                          <Link to="/" className="flex flex-col gap-1 p-3">
-                            <div className="text-sm font-medium text-fg">All Rewinds 2026</div>
-                            <p className="text-xs text-secondary leading-snug">
-                              Browse the full directory, search, and track your explored systems.
-                            </p>
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                      {CATEGORY_LIST.map(([cat, label]) => (
-                        <li key={cat}>
-                          <NavigationMenuLink asChild className="rounded-[16px] hover:bg-white/5 focus:bg-white/5">
-                            <Link to={`/c/${cat}`}>
-                              <div className="text-sm leading-none font-medium text-fg">{label}</div>
-                              <p className="text-secondary line-clamp-2 text-xs leading-snug">
-                                {CATEGORY_DESCRIPTIONS[cat]}
-                              </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
+          {/* Center: Mono caps navigation */}
+          <nav
+            className="hidden md:flex items-center gap-6 text-xs uppercase tracking-widest"
+            style={{ fontFamily: 'var(--font-mono)' }}
+            aria-label="Primary navigation"
+          >
+            <div
+              className="relative"
+              onMouseEnter={() => setBrowseOpen(true)}
+              onMouseLeave={() => setBrowseOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setBrowseOpen((v) => !v)}
+                aria-expanded={browseOpen}
+                className={`inline-flex items-center gap-1 py-1.5 border-b-2 transition-colors ${
+                  isBrowseActive
+                    ? 'border-accent text-fg'
+                    : 'border-transparent text-muted hover:text-fg'
+                }`}
+              >
+                BROWSE
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
 
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    asChild
-                    active={pathname === '/submit'}
-                    className={`${navigationMenuTriggerStyle()} rounded-full bg-transparent text-secondary hover:bg-white/5 hover:text-fg focus:bg-white/5 focus:text-fg data-[active=true]:bg-white/10 data-[active=true]:text-fg`}
-                  >
-                    <Link to="/submit">Submit</Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
+              {browseOpen && (
+                <div className="absolute left-0 top-full pt-1 w-56 z-50">
+                  <div className="panel bg-surface p-2 flex flex-col gap-0.5">
+                    <Link
+                      to="/#rewinds"
+                      className="px-2.5 py-2 text-xs text-fg hover:bg-raised hover:text-accent transition-colors flex items-center justify-between"
+                    >
+                      <span>ALL SYSTEMS</span>
+                      <span className="text-muted">00</span>
+                    </Link>
+                    <div className="border-t border-line my-1" />
+                    {CATEGORY_ENTRIES.map(([key, label], idx) => (
+                      <Link
+                        key={key}
+                        to={`/c/${key}`}
+                        className="px-2.5 py-1.5 text-xs text-fg hover:bg-raised hover:text-accent transition-colors flex items-center justify-between"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <span
+                            className="w-2 h-2 inline-block"
+                            style={{ backgroundColor: CATEGORY_COLOR_VAR[key] }}
+                            aria-hidden="true"
+                          />
+                          {label.toUpperCase()}
+                        </span>
+                        <span className="text-muted">0{idx + 1}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
 
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    asChild
-                    active={pathname === '/about'}
-                    className={`${navigationMenuTriggerStyle()} rounded-full bg-transparent text-secondary hover:bg-white/5 hover:text-fg focus:bg-white/5 focus:text-fg data-[active=true]:bg-white/10 data-[active=true]:text-fg`}
-                  >
-                    <Link to="/about">About</Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
+            <Link
+              to="/submit"
+              className={`py-1.5 border-b-2 transition-colors ${
+                isSubmitActive
+                  ? 'border-accent text-fg'
+                  : 'border-transparent text-muted hover:text-fg'
+              }`}
+            >
+              SUBMIT
+            </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              to="/about"
+              className={`py-1.5 border-b-2 transition-colors ${
+                isAboutActive
+                  ? 'border-accent text-fg'
+                  : 'border-transparent text-muted hover:text-fg'
+              }`}
+            >
+              ABOUT
+            </Link>
+          </nav>
+
+          {/* Right: 4 Accent swatches + FX toggle + GitHub */}
+          <div className="hidden md:flex items-center gap-3">
+            {/* Palette dots */}
+            <div
+              className="flex items-center gap-1.5 px-2 py-1 border border-line bg-surface"
+              role="group"
+              aria-label="Accent color preset"
+            >
+              {ACCENT_PRESETS.map((preset) => {
+                const active = accent === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => setAccent(preset.id)}
+                    aria-label={`Set accent color to ${preset.label}`}
+                    aria-pressed={active}
+                    className={`w-3.5 h-3.5 transition-transform ${
+                      active ? 'ring-1 ring-fg ring-offset-2 ring-offset-ink scale-110' : 'opacity-70 hover:opacity-100'
+                    }`}
+                    style={{ backgroundColor: preset.hex }}
+                  />
+                );
+              })}
+            </div>
+
+            {/* FX toggle */}
+            <button
+              type="button"
+              onClick={toggleFx}
+              aria-pressed={fxEnabled}
+              aria-label={`Toggle visual effects (currently ${fxEnabled ? 'on' : 'off'})`}
+              className={`px-2 py-1 border text-[11px] uppercase tracking-wider transition-colors ${
+                fxEnabled
+                  ? 'border-accent text-accent bg-accent-soft'
+                  : 'border-line text-muted bg-surface hover:text-fg'
+              }`}
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              FX:{fxEnabled ? 'ON' : 'OFF'}
+            </button>
+
             <a
               href={config.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Star on GitHub (opens in new tab)"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/10 px-3.5 py-1.5 text-xs font-medium text-fg transition-colors duration-150"
+              aria-label="GitHub repository (opens in new tab)"
+              className="btn-poster inline-flex items-center gap-1.5 px-3 py-1.5 border border-line-strong bg-surface text-xs text-fg hover:border-accent hover:text-accent uppercase tracking-wider"
+              style={{ fontFamily: 'var(--font-mono)' }}
             >
-              <Star className="w-3.5 h-3.5 text-cyan" aria-hidden="true" />
-              <span>GitHub</span>
+              GITHUB
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-
-            <button
-              type="button"
-              aria-label="Open menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(true)}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 text-fg hover:bg-white/10"
-            >
-              <Menu className="w-4 h-4" aria-hidden="true" />
-            </button>
           </div>
-        </header>
-      </div>
 
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="md:hidden p-2 border border-line bg-surface text-fg hover:border-accent"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Full-screen Poster Index Menu */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 bg-bg/80 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-ink flex flex-col justify-between p-6 md:hidden overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          <div className="glass-card w-full max-w-md rounded-[32px] p-6 max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between pb-4">
-              <Link to="/" onClick={() => setMobileOpen(false)} className="font-semibold text-fg">
-                All Rewinds
-              </Link>
+          <div>
+            <div className="flex items-center justify-between pb-4 border-b border-line">
+              <span
+                className="text-sm font-bold text-accent uppercase tracking-widest"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                INDEX /// MENU
+              </span>
               <button
                 type="button"
-                autoFocus
-                aria-label="Close menu"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 text-fg hover:bg-white/10"
+                aria-label="Close menu"
+                className="p-2 border border-line text-fg hover:border-accent"
               >
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="mt-2 flex-1 overflow-y-auto space-y-6" aria-label="Mobile links">
-              <div className="space-y-1">
-                <div className="px-3 pb-1 text-[11px] uppercase tracking-wider text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-                  Browse
-                </div>
-                <Link to="/" onClick={() => setMobileOpen(false)} className="block rounded-full px-4 py-2 text-base text-fg hover:bg-white/5">
-                  All Rewinds
-                </Link>
-                {CATEGORY_LIST.map(([cat, label]) => (
+            <div className="mt-6 flex flex-col divide-y divide-line" style={{ fontFamily: 'var(--font-mono)' }}>
+              <Link to="/" onClick={() => setMobileOpen(false)} className="py-4 text-lg text-fg flex justify-between">
+                <span>01 / HOME</span>
+                <span className="text-accent">▸</span>
+              </Link>
+              <Link to="/submit" onClick={() => setMobileOpen(false)} className="py-4 text-lg text-fg flex justify-between">
+                <span>02 / SUBMIT REWIND</span>
+                <span className="text-accent">▸</span>
+              </Link>
+              <Link to="/about" onClick={() => setMobileOpen(false)} className="py-4 text-lg text-fg flex justify-between">
+                <span>03 / ABOUT</span>
+                <span className="text-accent">▸</span>
+              </Link>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-line">
+              <div className="text-xs text-muted uppercase tracking-widest mb-3" style={{ fontFamily: 'var(--font-mono)' }}>
+                CATEGORIES
+              </div>
+              <div className="grid grid-cols-2 gap-2" style={{ fontFamily: 'var(--font-mono)' }}>
+                {CATEGORY_ENTRIES.map(([key, label]) => (
                   <Link
-                    key={cat}
-                    to={`/c/${cat}`}
+                    key={key}
+                    to={`/c/${key}`}
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-full px-4 py-2 text-base text-secondary hover:text-fg hover:bg-white/5"
+                    className="panel px-3 py-2 text-xs text-fg flex items-center gap-2"
                   >
-                    {label}
+                    <span className="w-2 h-2" style={{ backgroundColor: CATEGORY_COLOR_VAR[key] }} />
+                    {label.toUpperCase()}
                   </Link>
                 ))}
               </div>
+            </div>
+          </div>
 
-              <div className="space-y-1 pt-2">
-                <div className="px-3 pb-1 text-[11px] uppercase tracking-wider text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-                  Project
-                </div>
-                <Link to="/submit" onClick={() => setMobileOpen(false)} className="block rounded-full px-4 py-2 text-base text-fg hover:bg-white/5">
-                  Submit a Rewind
-                </Link>
-                <Link to="/about" onClick={() => setMobileOpen(false)} className="block rounded-full px-4 py-2 text-base text-fg hover:bg-white/5">
-                  About
-                </Link>
-                <a
-                  href={config.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-base text-fg hover:bg-white/5"
-                >
-                  <Star className="w-4 h-4 text-cyan" aria-hidden="true" />
-                  GitHub (opens in new tab)
-                </a>
-              </div>
-            </nav>
+          <div className="mt-8 pt-4 border-t border-line flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              {ACCENT_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setAccent(preset.id)}
+                  aria-label={`Set accent ${preset.label}`}
+                  className={`w-5 h-5 ${accent === preset.id ? 'ring-2 ring-fg ring-offset-2 ring-offset-ink' : ''}`}
+                  style={{ backgroundColor: preset.hex }}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleFx}
+              className="px-3 py-1.5 border border-line text-xs text-fg"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              FX:{fxEnabled ? 'ON' : 'OFF'}
+            </button>
+
+            <a
+              href={config.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 border border-line-strong text-xs text-accent"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              GITHUB ↗
+            </a>
           </div>
         </div>
       )}

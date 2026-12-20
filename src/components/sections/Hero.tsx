@@ -1,74 +1,78 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
-import rewinds from '../../data/rewinds.json';
-import type { Rewind } from '../../types';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CATEGORIES, type Rewind } from '../../types';
 import { SearchBox } from '../SearchBox';
 import { Logo } from '../Logo';
+import { DitherCanvas } from '../DitherCanvas';
+import { Barcode } from '../Barcode';
+import { useVisited } from '../../contexts/VisitedContext';
 
-const allRewinds = rewinds as Rewind[];
-
-interface Props {
+interface HeroProps {
+  rewinds: Rewind[];
   query: string;
   onQueryChange: (q: string) => void;
 }
 
-function getShortName(name: string): string {
-  const parts = name.split(' — ');
-  return parts.length > 1 ? parts[1] : name;
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#';
+
+function useScrambleOnce(target: string) {
+  const [text, setText] = useState(target);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setText(target);
+      return;
+    }
+    let frame = 0;
+    const total = 12;
+    const interval = setInterval(() => {
+      frame++;
+      if (frame >= total) {
+        setText(target);
+        clearInterval(interval);
+        return;
+      }
+      const revealed = Math.floor((frame / total) * target.length);
+      setText(
+        target
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ' || ch === '.') return ch;
+            if (idx < revealed) return ch;
+            return SCRAMBLE_CHARS[(frame * 7 + idx * 13) % SCRAMBLE_CHARS.length];
+          })
+          .join(''),
+      );
+    }, 36);
+
+    return () => clearInterval(interval);
+  }, [target]);
+
+  return text;
 }
 
-export function Hero({ query, onQueryChange }: Props) {
+export function Hero({ rewinds, query, onQueryChange }: HeroProps) {
   const searchRef = useRef<HTMLInputElement>(null);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 640
-  );
+  const { visitedCount } = useVisited();
+  const scrambledLine3 = useScrambleOnce('IN ONE PLACE.');
 
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  const [deadPixelsFound] = useState<number>(() => {
+    try {
+      const raw = localStorage.getItem('all-rewinds-dead-pixels-poster');
+      return raw ? (JSON.parse(raw) as unknown[]).length : 0;
+    } catch {
+      return 0;
+    }
+  });
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const typing =
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable);
-
-      if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
-        e.preventDefault();
-        searchRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const featured = useMemo(() => {
-    const list = allRewinds.filter((r) => r.featured);
-    return list.length > 0 ? list : allRewinds.slice(0, 8);
-  }, []);
+  const activeCategoryCount = Object.keys(CATEGORIES).filter((cat) =>
+    rewinds.some((r) => r.category === cat),
+  ).length;
 
   const scrollToGrid = () => {
-    document.getElementById('rewinds')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleQueryChange = (val: string) => {
-    onQueryChange(val);
-    if (val.trim().length === 1) {
-      scrollToGrid();
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    scrollToGrid();
+    const el = document.getElementById('rewinds');
+    el?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const scrollToCard = (id: string) => {
@@ -81,230 +85,265 @@ export function Hero({ query, onQueryChange }: Props) {
     }
   };
 
-  // Orbit rings configuration (desktop: 8 planets across 3 rings, mobile: 5 planets)
-  const planets = isMobile ? featured.slice(0, 5) : featured.slice(0, 8);
-  const ringConfigs = isMobile
-    ? [
-        { radius: 92, duration: '34s', offset: 35, items: planets.slice(0, 2) },
-        { radius: 138, duration: '50s', offset: 145, items: planets.slice(2, 5) },
-      ]
-    : [
-        { radius: 130, duration: '36s', offset: 25, items: planets.slice(0, 2) },
-        { radius: 205, duration: '52s', offset: 140, items: planets.slice(2, 5) },
-        { radius: 280, duration: '70s', offset: 255, items: planets.slice(5, 8) },
-      ];
+  const handleQueryChange = (val: string) => {
+    onQueryChange(val);
+    if (val.trim().length === 1) {
+      scrollToGrid();
+    }
+  };
 
-  const planetSize = isMobile ? 54 : 72;
-  const marqueeItems = [...featured, ...featured];
+  const tickerItems = [...rewinds, ...rewinds];
 
   return (
-    <>
-      <section
-        className="relative min-h-[100svh] pt-[120px] pb-10 flex flex-col justify-between items-center text-center overflow-hidden"
-        aria-label="Featured Rewinds"
-      >
-        {/* Huge horizon planet at the bottom of the hero (pure CSS) */}
-        <div
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full"
-          style={{
-            width: '160vw',
-            height: '160vw',
-            top: 'calc(100% - 110px)',
-            background:
-              'radial-gradient(circle at 50% 0%, rgba(62, 230, 255, 0.25) 0%, rgba(124, 92, 255, 0.16) 2%, #070815 6%, #02030A 25%)',
-            boxShadow:
-              '0 -4px 60px rgba(62, 230, 255, 0.22), 0 -12px 120px rgba(124, 92, 255, 0.2)',
-          }}
-          aria-hidden="true"
-        >
-          {/* Soft city-light dot pattern on the horizon */}
-          <div
-            className="absolute inset-x-0 top-0 h-40 opacity-25 rounded-t-full"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(62, 230, 255, 0.55) 1px, transparent 1px)',
-              backgroundSize: '26px 26px',
-              maskImage: 'radial-gradient(ellipse 40% 80% at 50% 0%, black, transparent)',
-              WebkitMaskImage: 'radial-gradient(ellipse 40% 80% at 50% 0%, black, transparent)',
-            }}
-          />
-        </div>
+    <section className="relative overflow-hidden border-b border-line" aria-label="Hero">
+      {/* 64px Hero Grid + Crosshairs */}
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        {/* Top: pill + headline + subtext */}
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col items-center">
+      {/* Soft colored glow blob behind planet (12% opacity) */}
+      <div
+        className="pointer-events-none absolute right-[8%] top-[18%] w-[380px] h-[380px] rounded-full opacity-12"
+        style={{
+          background:
+            'radial-gradient(circle, #FF6A00 0%, #4DA8E0 45%, #2AFFB2 75%, transparent 100%)',
+          filter: 'blur(72px)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Sweeping sine/orbit curve with travelling dot */}
+      <svg
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
+        viewBox="0 0 1240 680"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          id="hero-sine-path"
+          d="M -40 520 C 260 60, 480 620, 790 220 C 980 -20, 1120 420, 1300 180"
+          stroke="rgba(237, 230, 211, 0.24)"
+          strokeWidth="1.25"
+        />
+        <circle r="4" fill="var(--accent)">
+          <animateMotion
+            dur="14s"
+            repeatCount="indefinite"
+            path="M -40 520 C 260 60, 480 620, 790 220 C 980 -20, 1120 420, 1300 180"
+          />
+        </circle>
+      </svg>
+
+      {/* Vertical side text (hidden on mobile) */}
+      <div
+        className="hidden xl:flex pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 -rotate-90 origin-center text-[10px] text-muted uppercase tracking-[0.26em] whitespace-nowrap"
+        style={{ fontFamily: 'var(--font-mono)' }}
+        aria-hidden="true"
+      >
+        REWIND 2026 · {rewinds.length} PAGES · EXPERIMENTAL
+      </div>
+
+      {/* Ruler tick marks along right edge */}
+      <div
+        className="hidden xl:flex pointer-events-none absolute right-2 top-24 bottom-24 flex-col justify-between items-end opacity-40"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 12 }, (_, i) => (
+          <span
+            key={i}
+            className={`block bg-fg ${i % 3 === 0 ? 'w-3 h-[1px]' : 'w-1.5 h-[1px]'}`}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-8 pb-10 min-h-[calc(100svh-56px)] flex flex-col justify-between gap-8">
+        {/* Top status line */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3">
           <div
-            className="inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1 text-xs text-secondary mb-5"
+            className="text-xs text-fg uppercase tracking-widest flex items-center gap-2"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan" aria-hidden="true" />
-            <span>Rewind 2026 · {allRewinds.length} pages</span>
+            <span className="inline-block w-2 h-2 bg-accent" aria-hidden="true" />
+            <span>SYSTEM ONLINE /// REWIND 2026 &gt;&gt;&gt;</span>
           </div>
 
-          <h1
-            className="max-w-3xl text-3xl sm:text-5xl md:text-[56px] font-bold leading-[1.08] bg-gradient-to-b from-[#F2F4FF] via-[#D8DDF8] to-[#989EC8] bg-clip-text text-transparent rgb-glitch-load"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Every Rewind 2026, in one place.
-          </h1>
-
-          <p className="mt-4 max-w-xl text-sm sm:text-base text-secondary leading-relaxed">
-            Find your year in review from the tools you use. Tick them off as you go.
-          </p>
+          <div className="flex items-center gap-3 text-muted">
+            <span className="text-[10px] uppercase tracking-widest" style={{ fontFamily: 'var(--font-mono)' }}>
+              INDEX: {rewinds.length}
+            </span>
+            <Barcode seed="all-rewinds-2026-hero" height={18} className="w-24 text-fg/80" />
+          </div>
         </div>
 
-        {/* Center: Orbit System */}
-        <div
-          className="orbit-system relative z-10 my-6 flex items-center justify-center w-full"
-          style={{ height: isMobile ? 310 : 420, perspective: '900px' }}
-          aria-label="Featured Rewinds orbit"
-        >
-          <div
-            className="relative flex items-center justify-center"
-            style={{
-              width: isMobile ? 300 : 600,
-              height: isMobile ? 300 : 600,
-              transform: 'rotateX(58deg)',
-              transformStyle: 'preserve-3d',
-            }}
-          >
-            {/* Glowing star core */}
-            <div
-              className="absolute w-10 h-10 sm:w-14 sm:h-14 rounded-full"
-              style={{
-                transform: 'rotateX(-58deg)',
-                background: 'radial-gradient(circle, #FFFFFF 0%, #3EE6FF 38%, #7C5CFF 75%, transparent 100%)',
-                boxShadow: '0 0 40px rgba(62, 230, 255, 0.55), 0 0 80px rgba(124, 92, 255, 0.4)',
-              }}
-              aria-hidden="true"
-            />
-
-            {/* Orbit rings & planets */}
-            {ringConfigs.map((ring, rIdx) => (
-              <div
-                key={rIdx}
-                className="absolute rounded-full pointer-events-none"
-                style={{
-                  width: ring.radius * 2,
-                  height: ring.radius * 2,
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  transformStyle: 'preserve-3d',
-                }}
+        {/* 12-col Poster Bento */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left 8 cols: Headline stack + subtext + terminal search + buttons */}
+          <div className="lg:col-span-8 flex flex-col gap-5">
+            <div className="relative">
+              {/* Crosshair marker */}
+              <span
+                className="hidden sm:inline-block absolute -top-4 right-4 text-accent text-sm select-none"
+                style={{ fontFamily: 'var(--font-mono)' }}
+                aria-hidden="true"
               >
-                <div
-                  className="orbit-track absolute inset-0"
-                  style={{ '--orbit-duration': ring.duration, transformStyle: 'preserve-3d' } as React.CSSProperties}
+                +
+              </span>
+
+              <h1 className="flex flex-col leading-[0.94]">
+                <span
+                  className="text-[clamp(2.3rem,5.4vw,4.6rem)] font-extrabold text-fg uppercase tracking-tight"
+                  style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  {ring.items.map((item, idx) => {
-                    const angle = ring.offset + (360 / ring.items.length) * idx;
-                    return (
-                      <div
-                        key={item.id}
-                        className="absolute top-1/2 left-1/2"
-                        style={{
-                          transform: `rotate(${angle}deg) translateX(${ring.radius}px) rotate(-${angle}deg)`,
-                          transformStyle: 'preserve-3d',
-                        }}
-                      >
-                        <div
-                          className="orbit-planet-upright -translate-x-1/2 -translate-y-1/2"
-                          style={{ '--orbit-duration': ring.duration } as React.CSSProperties}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => scrollToCard(item.id)}
-                            aria-label={`Jump to ${item.name}`}
-                            style={{ transform: 'rotateX(-58deg)' }}
-                            className="pointer-events-auto group flex flex-col items-center gap-1.5 focus-visible:outline-none"
-                          >
-                            <Logo
-                              url={item.url}
-                              name={item.name}
-                              logo={item.logo}
-                              category={item.category}
-                              size={planetSize}
-                              padding={10}
-                              className="transition-transform duration-200 group-hover:scale-110"
-                            />
-                            <span
-                              className="px-2 py-0.5 rounded-full glass-pill text-[10px] text-fg/90 whitespace-nowrap max-w-[115px] truncate opacity-90 group-hover:opacity-100"
-                              style={{ fontFamily: 'var(--font-mono)' }}
-                            >
-                              {getShortName(item.name)}
-                            </span>
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
+                  EVERY REWIND
+                </span>
+                <span
+                  className="poster-outline-text text-[clamp(3.2rem,8vw,6.8rem)] font-extrabold uppercase tracking-tight my-1"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  2026
+                </span>
+                <span
+                  className="text-[clamp(2rem,4.5vw,3.6rem)] font-bold text-accent uppercase tracking-normal"
+                  style={{ fontFamily: 'var(--font-pixel)' }}
+                >
+                  {scrambledLine3}
+                </span>
+              </h1>
+            </div>
+
+            <p className="max-w-xl text-sm sm:text-base text-muted leading-relaxed">
+              Find your year in review from the tools you use. Tick them off as you go.
+            </p>
+
+            {/* Terminal Search */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                scrollToGrid();
+              }}
+              className="max-w-xl"
+              role="search"
+            >
+              <SearchBox
+                ref={searchRef}
+                id="hero-search"
+                value={query}
+                onChange={handleQueryChange}
+                showShortcut
+              />
+            </form>
+
+            {/* Two square buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={scrollToGrid}
+                className="btn-poster btn-poster-accent px-5 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                BROWSE ALL ▸
+              </button>
+              <Link
+                to="/submit"
+                className="btn-poster px-5 py-3 border border-line-strong bg-surface text-xs font-bold text-fg hover:border-accent hover:text-accent uppercase tracking-widest"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                SUBMIT
+              </Link>
+            </div>
+          </div>
+
+          {/* Right 4 cols: Framed art panel (DitherCanvas) + DATA CARD */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            {/* Framed Art Panel (14px radius allowed on art panel) */}
+            <div className="relative border border-line-strong bg-surface rounded-[14px] p-4 pb-8 overflow-visible">
+              <div className="flex items-center justify-between text-[10px] text-muted uppercase tracking-widest mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
+                <span>ORBITAL BODY // 01</span>
+                <span>BAYER 4X4</span>
+              </div>
+
+              <div className="hero-grid border border-line rounded-[8px] flex items-center justify-center py-4 bg-ink">
+                <DitherCanvas className="w-44 h-44 sm:w-48 sm:h-48" />
+              </div>
+
+              {/* Overlapping accent-filled caption box */}
+              <div
+                className="absolute -bottom-3 -left-2 sm:-left-3 bg-accent text-ink px-3 py-1.5 border border-ink text-[11px] font-bold uppercase tracking-wider shadow-[3px_3px_0_#07080A]"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                SECTOR: YEAR_IN_REVIEW_26
+              </div>
+            </div>
+
+            {/* DATA CARD panel */}
+            <div className="panel p-4 mt-2">
+              <div className="flex items-center justify-between border-b border-line pb-2 mb-3">
+                <span
+                  className="text-xs font-bold text-fg uppercase tracking-widest"
+                  style={{ fontFamily: 'var(--font-pixel)' }}
+                >
+                  DATA CARD
+                </span>
+                <span className="text-[10px] text-accent" style={{ fontFamily: 'var(--font-mono)' }}>
+                  LIVE +
+                </span>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
+                <div className="flex justify-between border-b border-line pb-1">
+                  <dt className="text-muted">REWINDS</dt>
+                  <dd className="text-fg font-semibold">{rewinds.length}</dd>
                 </div>
+                <div className="flex justify-between border-b border-line pb-1">
+                  <dt className="text-muted">CATEGORIES</dt>
+                  <dd className="text-fg font-semibold">{activeCategoryCount}</dd>
+                </div>
+                <div className="flex justify-between border-b border-line pb-1">
+                  <dt className="text-muted">REPAIRED</dt>
+                  <dd className="text-accent font-semibold">{visitedCount}</dd>
+                </div>
+                <div className="flex justify-between border-b border-line pb-1">
+                  <dt className="text-muted">DEAD PIXELS</dt>
+                  <dd className="text-px-green font-semibold">{deadPixelsFound}/8</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom: Accent-filled Ticker Strip */}
+        <div
+          className="relative bg-accent text-ink border border-ink overflow-hidden py-2"
+          style={{
+            maskImage: 'linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)',
+          }}
+        >
+          <div className="flex items-center gap-4 w-max animate-ticker-marquee">
+            {tickerItems.map((item, idx) => (
+              <div key={`${item.id}-${idx}`} className="flex items-center gap-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollToCard(item.id)}
+                  className="inline-flex items-center gap-2 px-1.5 py-0.5 hover:bg-ink hover:text-accent transition-colors cursor-pointer"
+                  aria-label={`Jump to ${item.name}`}
+                >
+                  <Logo url={item.url} name={item.name} logo={item.logo} size={24} padding={3} />
+                  <span
+                    className="text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    {item.name}
+                  </span>
+                </button>
+                <span className="text-xs font-bold" aria-hidden="true">+</span>
+                {idx % 3 === 0 && (
+                  <Barcode seed={`ticker-${item.id}`} height={14} className="w-10 opacity-75" />
+                )}
               </div>
             ))}
           </div>
         </div>
-
-        {/* Bottom: floating glass search pill + round Browse button */}
-        <div className="relative z-10 w-full max-w-xl mx-auto px-4 flex flex-col items-center gap-3">
-          <form onSubmit={handleSubmit} className="w-full" role="search">
-            <SearchBox
-              ref={searchRef}
-              id="hero-search"
-              value={query}
-              onChange={handleQueryChange}
-              placeholder="Search tools, wrapped, or year-in-review…"
-              showShortcut
-            />
-          </form>
-
-          <button
-            type="button"
-            onClick={scrollToGrid}
-            className="inline-flex items-center gap-2 rounded-full glass-pill px-5 py-2 text-xs font-medium text-fg hover:bg-white/10 transition-colors duration-150"
-          >
-            <span>Browse all Rewinds</span>
-            <ArrowDown className="w-3.5 h-3.5 text-cyan" aria-hidden="true" />
-          </button>
-        </div>
-      </section>
-
-      {/* Free-floating borderless Popular now marquee */}
-      <div className="py-5">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center gap-4">
-          <span
-            className="text-[11px] uppercase tracking-wider text-muted shrink-0"
-            style={{ fontFamily: 'var(--font-mono)' }}
-          >
-            Popular now
-          </span>
-
-          <div
-            className="flex-1 overflow-hidden no-scrollbar"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-            }}
-          >
-            <div className="flex w-max gap-3 animate-popular-marquee py-1">
-              {marqueeItems.map((item, idx) => (
-                <button
-                  key={`${item.id}-${idx}`}
-                  type="button"
-                  onClick={() => scrollToCard(item.id)}
-                  className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1.5 text-xs text-secondary hover:text-fg transition-colors shrink-0"
-                >
-                  <Logo
-                    url={item.url}
-                    name={item.name}
-                    logo={item.logo}
-                    category={item.category}
-                    size={24}
-                    padding={3}
-                  />
-                  <span className="whitespace-nowrap">{item.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
-    </>
+    </section>
   );
 }

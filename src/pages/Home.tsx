@@ -1,19 +1,27 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CATEGORIES, type Category } from '../types';
+import rewindsData from '../data/rewinds.json';
+import { CATEGORIES, type Category, type Rewind } from '../types';
 import { Nav } from '../components/sections/Nav';
 import { Hero } from '../components/sections/Hero';
-import { Finder } from '../components/sections/Finder';
+import { Finder, type SortMode } from '../components/sections/Finder';
+import { TornPaperDivider } from '../components/TornPaperDivider';
 import { HowItWorks } from '../components/sections/HowItWorks';
 import { CTA } from '../components/sections/CTA';
 import { Footer } from '../components/sections/Footer';
 import { ProgressBar } from '../components/ProgressBar';
 
+const rewinds = rewindsData as Rewind[];
+
 export function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [sortMode, setSortMode] = useState<SortMode>('newest');
+  const [hideVisited, setHideVisited] = useState(false);
+
   const query = searchParams.get('q') ?? '';
   const rawCategory = searchParams.get('c');
-  const activeCategory: Category | null =
-    rawCategory && rawCategory in CATEGORIES ? (rawCategory as Category) : null;
+  const selectedCategory: Category | 'all' =
+    rawCategory && rawCategory in CATEGORIES ? (rawCategory as Category) : 'all';
 
   const setQuery = (next: string) => {
     const params = new URLSearchParams(searchParams);
@@ -22,9 +30,9 @@ export function Home() {
     setSearchParams(params, { replace: true });
   };
 
-  const setCategory = (cat: Category | null) => {
+  const setCategory = (cat: Category | 'all') => {
     const params = new URLSearchParams(searchParams);
-    if (cat) params.set('c', cat);
+    if (cat !== 'all') params.set('c', cat);
     else params.delete('c');
     setSearchParams(params, { replace: true });
   };
@@ -33,13 +41,22 @@ export function Home() {
     <>
       <Nav />
       <main className="flex-1">
-        <Hero query={query} onQueryChange={setQuery} />
+        <Hero rewinds={rewinds} query={query} onQueryChange={setQuery} />
         <Finder
+          rewinds={rewinds}
           query={query}
           onQueryChange={setQuery}
-          activeCategory={activeCategory}
-          onCategorySelect={setCategory}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setCategory}
+          sortMode={sortMode}
+          onSortChange={setSortMode}
+          hideVisited={hideVisited}
+          onHideVisitedChange={setHideVisited}
+          featuredLayout
+          sectionTitle="Featured."
+          sectionIndex="01 / 03"
         />
+        <TornPaperDivider />
         <HowItWorks />
         <CTA />
       </main>

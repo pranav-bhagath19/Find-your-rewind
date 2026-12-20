@@ -1,229 +1,225 @@
-import { useMemo, useRef, useState } from 'react';
-import { Check, ExternalLink } from 'lucide-react';
-import type { Rewind } from '../types';
-import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
-import { useVisited } from '../contexts/VisitedContext';
+import { useState } from 'react';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { type Rewind } from '../types';
+import { Logo } from './Logo';
 import { CategoryBadge } from './CategoryBadge';
 import { LoginTag } from './LoginTag';
-import { Logo } from './Logo';
+import { Barcode } from './Barcode';
+import { CategoryArt } from './CategoryArt';
+import { useVisited } from '../contexts/VisitedContext';
 
-interface Props {
+interface CardProps {
   rewind: Rewind;
+  index: number;
+  featuredSpan?: boolean;
 }
 
-const DEAD_COLORS = [
-  'var(--color-px-red)',
-  'var(--color-px-blue)',
-  'var(--color-px-white)',
-  'var(--color-px-green)',
-];
-
-function getCardDeadPixels(id: string) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = id.charCodeAt(i) + ((hash << 5) - hash);
+function splitName(name: string): { company: string | null; title: string } {
+  const parts = name.split(' — ');
+  if (parts.length > 1) {
+    return { company: parts[0], title: parts.slice(1).join(' — ') };
   }
-  const positions = [
-    { top: 14, right: 16 },
-    { bottom: 14, left: 16 },
-    { top: 14, left: 16 },
-    { bottom: 14, right: 16 },
+  return { company: null, title: name };
+}
+
+function hashId(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) {
+    h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
+const PIXEL_COLORS = ['var(--px-red)', 'var(--px-green)', 'var(--px-blue)', 'var(--px-white)'];
+
+export function Card({ rewind, index, featuredSpan = false }: CardProps) {
+  const { isVisited, toggleVisited, markVisited } = useVisited();
+  const visited = isVisited(rewind.id);
+  const [justRepaired, setJustRepaired] = useState(false);
+
+  const { company, title } = splitName(rewind.name);
+  const code = `RW-${String(index + 1).padStart(2, '0')}`;
+
+  const h = hashId(rewind.id);
+  const deadPixels = [
+    { top: 10 + (h % 24), left: 6, color: PIXEL_COLORS[h % 4] },
+    { bottom: 12 + ((h >> 3) % 28), right: 6, color: PIXEL_COLORS[(h >> 2) % 4] },
+    { top: 6, right: 32 + ((h >> 5) % 40), color: PIXEL_COLORS[(h >> 4) % 4] },
   ];
-  const count = (Math.abs(hash) % 2) + 2;
-  return Array.from({ length: count }, (_, idx) => ({
-    pos: positions[(Math.abs(hash) + idx) % positions.length],
-    color: DEAD_COLORS[(Math.abs(hash >> (idx * 3)) + idx) % DEAD_COLORS.length],
-  }));
-}
-
-function splitName(fullName: string): { company: string | null; title: string } {
-  const idx = fullName.indexOf(' — ');
-  if (idx === -1) return { company: null, title: fullName };
-  return {
-    company: fullName.slice(0, idx).trim(),
-    title: fullName.slice(idx + 3).trim(),
-  };
-}
-
-export function Card({ rewind }: Props) {
-  const { toggleVisited, markVisited, isVisited } = useVisited();
-  const checked = isVisited(rewind.id);
-  const isPlaceholder = rewind.url === '#';
-  const cardRef = useRef<HTMLElement>(null);
-  const [spot, setSpot] = useState({ x: 0, y: 0, active: false });
-  const [flashing, setFlashing] = useState(false);
-
-  const deadPixels = useMemo(() => getCardDeadPixels(rewind.id), [rewind.id]);
-  const { company, title } = useMemo(() => splitName(rewind.name), [rewind.name]);
-  const catColor = CATEGORY_COLOR_VAR[rewind.category];
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
-  };
-
-  const triggerRepairFlash = () => {
-    setFlashing(true);
-    window.setTimeout(() => setFlashing(false), 400);
-  };
 
   const handleToggle = () => {
-    if (!checked) triggerRepairFlash();
+    if (!visited) {
+      setJustRepaired(true);
+      setTimeout(() => setJustRepaired(false), 380);
+    }
     toggleVisited(rewind.id);
   };
 
-  const handleOpen = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isPlaceholder) {
-      e.preventDefault();
-      return;
+  const handleOpen = () => {
+    if (!visited) {
+      setJustRepaired(true);
+      setTimeout(() => setJustRepaired(false), 380);
+      markVisited(rewind.id);
     }
-    e.preventDefault();
-    if (!checked) triggerRepairFlash();
-    markVisited(rewind.id);
-    window.open(rewind.url, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <article
       id={`rewind-${rewind.id}`}
-      ref={cardRef}
-      tabIndex={0}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="glass-card relative flex flex-col justify-between h-full p-6 transition-all duration-200 hover:-translate-y-1.5"
-      style={{
-        boxShadow: spot.active
-          ? `inset 1px 1px 0 rgba(255,255,255,0.12), 0 18px 48px color-mix(in srgb, ${catColor} 18%, rgba(0,0,0,0.45))`
-          : undefined,
-      }}
+      tabIndex={-1}
+      className={`panel panel-interactive relative flex flex-col justify-between p-5 bg-surface overflow-hidden h-full ${
+        featuredSpan ? 'lg:col-span-2' : ''
+      }`}
     >
-      {/* Faint category-colored bottom-right glow */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[28px]"
-        style={{
-          background: `radial-gradient(circle at 90% 95%, color-mix(in srgb, ${catColor} 10%, transparent), transparent 55%)`,
-        }}
-        aria-hidden="true"
-      />
+      {/* One-shot scanline sweep on hover */}
+      <span className="panel-scanline" aria-hidden="true" />
 
-      {/* Cursor spotlight */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[28px] transition-opacity duration-200"
-        style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(124, 92, 255, 0.16), transparent 70%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Dead-pixel mechanic */}
-      {!checked ? (
-        deadPixels.map((px, i) => (
-          <span
-            key={i}
-            className="pointer-events-none absolute w-[2px] h-[2px] z-20"
-            style={{ ...px.pos, backgroundColor: px.color }}
-            aria-hidden="true"
-          />
-        ))
+      {/* Dead pixels (unvisited) or repaired green pixel */}
+      {!visited ? (
+        <div className="pointer-events-none" aria-hidden="true">
+          {deadPixels.map((dp, i) => (
+            <span
+              key={i}
+              className="absolute w-[2px] h-[2px] z-10"
+              style={{
+                top: dp.top,
+                bottom: dp.bottom,
+                left: dp.left,
+                right: dp.right,
+                backgroundColor: dp.color,
+              }}
+            />
+          ))}
+        </div>
       ) : (
         <span
-          className={`pointer-events-none absolute top-3.5 right-4 w-[3px] h-[3px] bg-px-green z-20 ${
-            flashing ? 'animate-pixel-repair' : ''
+          className={`pointer-events-none absolute top-2.5 right-2.5 w-[3px] h-[3px] bg-px-green z-10 ${
+            justRepaired ? 'animate-pixel-repair' : ''
           }`}
           aria-hidden="true"
         />
       )}
 
-      <div className="relative z-10 flex flex-col gap-4">
-        <div className="flex items-start justify-between gap-3">
-          <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={64} />
-          <div className="flex flex-col items-end gap-1.5">
-            <CategoryBadge category={rewind.category} />
-            {checked && (
-              <span
-                className="text-[10px] font-medium uppercase tracking-wider text-px-green"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                REPAIRED
-              </span>
-            )}
-          </div>
+      {/* Tilted REPAIRED sticker when visited */}
+      {visited && (
+        <div
+          className="pointer-events-none absolute top-11 right-3 z-20 bg-accent text-ink border border-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rotate-[-6deg] shadow-[2px_2px_0_#07080A]"
+          style={{ fontFamily: 'var(--font-mono)' }}
+          aria-hidden="true"
+        >
+          REPAIRED
         </div>
+      )}
 
-        <div className={checked ? 'opacity-90' : 'opacity-100'}>
-          {company && (
-            <div
-              className="text-[11px] uppercase tracking-wider text-muted mb-0.5"
-              style={{ fontFamily: 'var(--font-mono)' }}
-            >
-              {company}
-            </div>
-          )}
-          <h3 className="text-[18px] font-semibold text-fg leading-snug line-clamp-2 min-h-[2.75rem]" title={rewind.name}>
-            {title}
-          </h3>
-          <p className="mt-1.5 text-sm text-secondary line-clamp-2 leading-relaxed min-h-[2.8rem]">
-            {rewind.tagline}
-          </p>
-        </div>
-
-        <div className={`min-h-[26px] flex items-center ${checked ? 'opacity-90' : 'opacity-100'}`}>
-          {rewind.requiresLogin ? (
-            <LoginTag />
-          ) : (
-            <span className="text-[11px] text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-              Open access
-            </span>
-          )}
+      {/* Top Bar: RW-nn + Category Tag + "+" */}
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
+        <span className="text-[11px] text-muted tracking-widest" style={{ fontFamily: 'var(--font-mono)' }}>
+          {code}
+        </span>
+        <div className="flex items-center gap-2.5">
+          <CategoryBadge category={rewind.category} />
+          <span className="text-xs text-muted select-none" style={{ fontFamily: 'var(--font-mono)' }} aria-hidden="true">
+            +
+          </span>
         </div>
       </div>
 
-      <div className="relative z-10 mt-5 pt-3 flex items-center justify-between gap-3">
+      {/* Body (dims at most 8% when visited, never the logo) */}
+      <div className={`flex-1 flex flex-col gap-4 py-4 ${featuredSpan ? 'lg:flex-row lg:items-stretch' : ''}`}>
+        {featuredSpan && (
+          <CategoryArt category={rewind.category} className="w-full lg:w-52 h-32 lg:h-auto shrink-0" />
+        )}
+
+        <div className="flex-1 flex flex-col justify-between min-w-0">
+          <div className="flex items-start gap-3.5">
+            {/* Logo never dimmed */}
+            <Logo
+              url={rewind.url}
+              name={rewind.name}
+              logo={rewind.logo}
+              size={featuredSpan ? 84 : 72}
+              padding={10}
+            />
+
+            <div className={`min-w-0 flex-1 ${visited ? 'opacity-92' : ''}`}>
+              {company && (
+                <div
+                  className="text-[10px] text-muted uppercase tracking-widest mb-0.5 truncate"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
+                  {company}
+                </div>
+              )}
+              <h3 className="rgb-glitch-title text-[18px] font-semibold text-fg leading-snug line-clamp-2">
+                {title}
+              </h3>
+            </div>
+          </div>
+
+          <p className={`mt-3 text-sm text-muted leading-relaxed line-clamp-2 ${visited ? 'opacity-92' : ''}`}>
+            {rewind.tagline}
+          </p>
+
+          {/* Spec Table with Hairlines */}
+          <div className={`mt-4 pt-3 border-t border-line flex items-end justify-between gap-3 ${visited ? 'opacity-92' : ''}`}>
+            <dl className="flex-1 grid grid-cols-3 gap-2 text-[10px]" style={{ fontFamily: 'var(--font-mono)' }}>
+              <div>
+                <dt className="text-muted uppercase mb-0.5">ACCESS</dt>
+                <dd>
+                  <LoginTag requiresLogin={rewind.requiresLogin} />
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted uppercase mb-0.5">ADDED</dt>
+                <dd className="text-fg">{rewind.addedOn}</dd>
+              </div>
+              <div>
+                <dt className="text-muted uppercase mb-0.5">STATUS</dt>
+                <dd className={visited ? 'text-px-green font-bold' : 'text-muted'}>
+                  {visited ? 'REPAIRED' : 'UNVISITED'}
+                </dd>
+              </div>
+            </dl>
+
+            <Barcode seed={rewind.id} height={18} className="w-16 text-fg/65 shrink-0 hidden sm:block" />
+          </div>
+        </div>
+      </div>
+
+      {/* Footer: 22px square VISITED checkbox + OPEN ▸ */}
+      <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
         <button
           type="button"
           role="checkbox"
-          aria-checked={checked}
-          aria-label={`Mark "${rewind.name}" as visited`}
+          aria-checked={visited}
           onClick={handleToggle}
-          className="inline-flex items-center gap-2.5 text-xs font-medium text-secondary hover:text-fg transition-colors duration-150"
+          className="inline-flex items-center gap-2.5 text-xs uppercase tracking-wider text-fg hover:text-accent transition-colors cursor-pointer"
+          style={{ fontFamily: 'var(--font-mono)' }}
         >
           <span
-            className={`flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 transition-colors duration-150 ${
-              checked
-                ? 'bg-accent border-accent text-accent-text'
-                : 'border-accent/70 bg-bg/50 hover:border-accent'
+            className={`w-[22px] h-[22px] border flex items-center justify-center transition-colors ${
+              visited
+                ? 'bg-px-green border-px-green text-ink'
+                : 'bg-ink border-line-strong hover:border-accent'
             }`}
+            aria-hidden="true"
           >
-            {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />}
+            {visited && <Check className="w-3.5 h-3.5 stroke-[3]" />}
           </span>
-          <span>Visited</span>
+          <span>VISITED</span>
         </button>
 
         <a
           href={rewind.url}
-          target={isPlaceholder ? undefined : '_blank'}
-          rel={isPlaceholder ? undefined : 'noopener noreferrer'}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={handleOpen}
-          aria-disabled={isPlaceholder}
-          aria-label={isPlaceholder ? `"${rewind.name}" placeholder link` : `Open "${rewind.name}" in a new tab`}
-          className={`inline-flex items-center justify-center gap-1.5 h-10 rounded-full px-4 text-xs font-medium transition-opacity duration-150 ${
-            isPlaceholder
-              ? 'bg-white/5 text-muted cursor-not-allowed opacity-60'
-              : 'text-accent-text hover:opacity-90'
-          }`}
-          style={
-            isPlaceholder
-              ? undefined
-              : {
-                  background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))',
-                  boxShadow: '0 4px 16px rgba(124, 92, 255, 0.3)',
-                }
-          }
+          aria-label={`Open ${rewind.name} (opens in new tab)`}
+          className="btn-poster btn-poster-accent inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider"
+          style={{ fontFamily: 'var(--font-mono)' }}
         >
-          Open Rewind
-          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>OPEN ▸</span>
+          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>
     </article>

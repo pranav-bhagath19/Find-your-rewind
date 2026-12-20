@@ -1,27 +1,18 @@
-import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 import { CATEGORIES, type Category } from '../types';
+import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 
-interface Props {
-  category: Category;
-}
-
-export function CategoryBadge({ category }: Props) {
+export function CategoryBadge({ category }: { category: Category }) {
+  const label = CATEGORIES[category];
   const color = CATEGORY_COLOR_VAR[category];
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-secondary"
+      className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink"
       style={{
         fontFamily: 'var(--font-mono)',
-        background: `color-mix(in srgb, ${color} 10%, rgba(11,13,28,0.6))`,
+        backgroundColor: color,
       }}
-      aria-label={`Category: ${CATEGORIES[category]}`}
     >
-      <span
-        className="w-1.5 h-1.5 rounded-full"
-        style={{ backgroundColor: color }}
-        aria-hidden="true"
-      />
-      {CATEGORIES[category]}
+      {label}
     </span>
   );
 }

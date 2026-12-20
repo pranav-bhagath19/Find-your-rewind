@@ -1,67 +1,69 @@
+import { CATEGORIES, type Category, type Rewind } from '../types';
 import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
-import { CATEGORIES, type Category } from '../types';
 
-interface Props {
-  active: Category | null;
-  onSelect: (category: Category | null) => void;
-  counts?: Record<Category, number>;
-  totalCount?: number;
-  className?: string;
+interface FilterChipsProps {
+  rewinds: Rewind[];
+  selected: Category | 'all';
+  onSelect: (category: Category | 'all') => void;
 }
 
-export function FilterChips({ active, onSelect, counts, totalCount, className = '' }: Props) {
+export function FilterChips({ rewinds, selected, onSelect }: FilterChipsProps) {
+  const counts = rewinds.reduce<Record<string, number>>((acc, item) => {
+    acc[item.category] = (acc[item.category] || 0) + 1;
+    return acc;
+  }, {});
+
+  const categories = (Object.keys(CATEGORIES) as Category[]).filter((c) => (counts[c] || 0) > 0);
+
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`} role="group" aria-label="Filter by category">
+    <div
+      className="flex items-center gap-4 overflow-x-auto py-1"
+      role="tablist"
+      aria-label="Filter by category"
+      style={{ fontFamily: 'var(--font-mono)', scrollbarWidth: 'none' }}
+    >
       <button
         type="button"
-        onClick={() => onSelect(null)}
-        aria-pressed={active === null}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill transition-all duration-150"
-        style={{
-          backgroundColor: active === null ? 'rgba(124, 92, 255, 0.24)' : 'rgba(11, 13, 28, 0.5)',
-          boxShadow:
-            active === null
-              ? 'inset 0 1px 0 rgba(255,255,255,0.2), 0 0 18px rgba(124, 92, 255, 0.35)'
-              : 'inset 0 1px 0 rgba(255,255,255,0.08)',
-          color: active === null ? 'var(--color-fg)' : 'var(--color-secondary)',
-        }}
+        role="tab"
+        aria-selected={selected === 'all'}
+        onClick={() => onSelect('all')}
+        className={`shrink-0 inline-flex items-center gap-1.5 py-2 border-b-2 text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+          selected === 'all'
+            ? 'border-accent text-accent font-bold'
+            : 'border-transparent text-muted hover:text-fg'
+        }`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-fg" aria-hidden="true" />
-        <span>All</span>
-        {typeof totalCount === 'number' && (
-          <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-80">
-            {totalCount}
-          </span>
-        )}
+        <span>01</span>
+        <span>ALL</span>
+        <span className="text-[10px] opacity-80">{rewinds.length}</span>
       </button>
 
-      {(Object.entries(CATEGORIES) as [Category, string][]).map(([key, label]) => {
-        const count = counts ? (counts[key] ?? 0) : null;
-        if (count === 0) return null;
-        const isActive = active === key;
-        const color = CATEGORY_COLOR_VAR[key];
+      {categories.map((cat, idx) => {
+        const label = CATEGORIES[cat];
+        const color = CATEGORY_COLOR_VAR[cat];
+        const active = selected === cat;
+        const num = String(idx + 2).padStart(2, '0');
         return (
           <button
-            key={key}
+            key={cat}
             type="button"
-            onClick={() => onSelect(key)}
-            aria-pressed={isActive}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill transition-all duration-150"
-            style={{
-              backgroundColor: isActive ? `color-mix(in srgb, ${color} 22%, rgba(11,13,28,0.6))` : 'rgba(11, 13, 28, 0.5)',
-              boxShadow: isActive
-                ? `inset 0 1px 0 rgba(255,255,255,0.22), 0 0 18px color-mix(in srgb, ${color} 35%, transparent)`
-                : 'inset 0 1px 0 rgba(255,255,255,0.08)',
-              color: isActive ? 'var(--color-fg)' : 'var(--color-secondary)',
-            }}
+            role="tab"
+            aria-selected={active}
+            onClick={() => onSelect(cat)}
+            className={`shrink-0 inline-flex items-center gap-1.5 py-2 border-b-2 text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+              active
+                ? 'border-accent text-fg font-bold'
+                : 'border-transparent text-muted hover:text-fg'
+            }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
-            <span>{label}</span>
-            {count !== null && (
-              <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-80">
-                {count}
-              </span>
-            )}
+            <span className="text-muted">{num}</span>
+            <span
+              className="w-2 h-2 inline-block"
+              style={{ backgroundColor: color }}
+              aria-hidden="true"
+            />
+            <span>{label.toUpperCase()}</span>
+            <span className="text-[10px] opacity-80">{counts[cat]}</span>
           </button>
         );
       })}

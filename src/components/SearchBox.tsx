@@ -1,51 +1,92 @@
-import { forwardRef } from 'react';
-import { Search } from 'lucide-react';
+import { forwardRef, useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 
-interface Props {
+interface SearchBoxProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   showShortcut?: boolean;
-  className?: string;
   id?: string;
 }
 
-export const SearchBox = forwardRef<HTMLInputElement, Props>(function SearchBox(
-  {
-    value,
-    onChange,
-    placeholder = 'Search rewinds…',
-    showShortcut = false,
-    className = '',
-    id,
-  },
-  ref
+export const SearchBox = forwardRef<HTMLInputElement, SearchBoxProps>(function SearchBox(
+  { value, onChange, placeholder = 'Search tools, wrapped, or year-in-review…', showShortcut = true, id = 'search-input' },
+  ref,
 ) {
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!showShortcut) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable;
+
+      if ((e.key === '/' && !isEditable) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        const el = document.getElementById(id) as HTMLInputElement | null;
+        el?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [id, showShortcut]);
+
   return (
-    <div className={`relative ${className}`}>
-      <Search
-        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-secondary"
+    <div className="panel panel-interactive relative flex items-center bg-surface px-3.5 py-2.5">
+      <label htmlFor={id} className="sr-only">
+        Search Rewinds
+      </label>
+
+      <span
+        className="shrink-0 mr-2.5 text-xs font-semibold text-accent select-none uppercase tracking-wider"
+        style={{ fontFamily: 'var(--font-mono)' }}
         aria-hidden="true"
-      />
-      <input
-        ref={ref}
-        id={id}
-        type="search"
-        placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full pl-11 ${showShortcut ? 'pr-14' : 'pr-4'} py-3 rounded-full glass-pill text-sm text-fg placeholder:text-muted focus:outline-none focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_0_0_2px_rgba(124,92,255,0.65),0_0_28px_rgba(124,92,255,0.3)] transition-all duration-150`}
-        aria-label="Search rewinds"
-        spellCheck={false}
-      />
-      {showShortcut && (
+      >
+        QUERY ▸
+      </span>
+
+      <div className="relative flex-1 flex items-center min-w-0">
+        <input
+          ref={ref}
+          id={id}
+          type="search"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          placeholder={placeholder}
+          className="w-full bg-transparent text-sm sm:text-base text-fg placeholder:text-muted focus:outline-none min-w-0"
+          style={{ fontFamily: 'var(--font-mono)' }}
+        />
+        {!value && !focused && (
+          <span
+            className="hidden sm:inline-block w-2 h-4 bg-accent animate-block-blink ml-1 shrink-0"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+
+      {value ? (
+        <button
+          type="button"
+          onClick={() => onChange('')}
+          aria-label="Clear search"
+          className="ml-2 p-1 text-muted hover:text-fg transition-colors"
+        >
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
+      ) : showShortcut ? (
         <kbd
-          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-surface-raised/90 text-[11px] text-secondary"
+          className="ml-2 hidden sm:inline-flex items-center px-1.5 py-0.5 border border-line text-[11px] text-muted bg-ink"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           /
         </kbd>
-      )}
+      ) : null}
     </div>
   );
 });

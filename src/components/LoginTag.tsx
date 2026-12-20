@@ -1,14 +1,25 @@
-import { Lock } from 'lucide-react';
+import { Lock, Unlock } from 'lucide-react';
 
-export function LoginTag() {
+export function LoginTag({ requiresLogin }: { requiresLogin: boolean }) {
+  if (!requiresLogin) {
+    return (
+      <span
+        className="inline-flex items-center gap-1 text-[11px] text-fg uppercase tracking-wider"
+        style={{ fontFamily: 'var(--font-mono)' }}
+      >
+        <Unlock className="w-3 h-3 text-muted" aria-hidden="true" />
+        OPEN
+      </span>
+    );
+  }
+
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-secondary"
+      className="inline-flex items-center gap-1 text-[11px] text-accent uppercase tracking-wider font-semibold"
       style={{ fontFamily: 'var(--font-mono)' }}
-      aria-label="Login required"
     >
-      <Lock className="w-3 h-3 text-cat-platforms" aria-hidden="true" />
-      Login required
+      <Lock className="w-3 h-3" aria-hidden="true" />
+      LOGIN REQUIRED
     </span>
   );
 }

@@ -1,36 +1,43 @@
 import { useEffect, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { ChevronUp, RotateCcw, Share2, X } from 'lucide-react';
 import { useVisited } from '../contexts/VisitedContext';
+
+const DEAD_PIXELS_KEY = 'all-rewinds-dead-pixels-poster';
 
 export function ProgressBar() {
   const { visitedCount, totalCount, clearVisited } = useVisited();
   const [expanded, setExpanded] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const ratio = totalCount === 0 ? 0 : visitedCount / totalCount;
-  const allExplored = totalCount > 0 && visitedCount === totalCount;
-
-  const r = 22;
-  const circumference = 2 * Math.PI * r;
-  const strokeDashoffset = circumference * (1 - ratio);
+  const [deadPixelsFound, setDeadPixelsFound] = useState<number>(0);
 
   useEffect(() => {
-    if (allExplored && !dismissed) {
-      setCelebrating(true);
-    } else if (!allExplored) {
-      setCelebrating(false);
-      setDismissed(false);
-    }
-  }, [allExplored, dismissed]);
+    const readCount = () => {
+      try {
+        const raw = localStorage.getItem(DEAD_PIXELS_KEY);
+        setDeadPixelsFound(raw ? (JSON.parse(raw) as unknown[]).length : 0);
+      } catch {
+        setDeadPixelsFound(0);
+      }
+    };
+    readCount();
+    const id = setInterval(readCount, 1200);
+    return () => clearInterval(id);
+  }, []);
 
-  const handleCopy = async () => {
-    const text = `I explored all ${totalCount} Rewinds on All Rewinds ${window.location.origin}`;
+  useEffect(() => {
+    if (totalCount > 0 && visitedCount === totalCount) {
+      setCelebrating(true);
+    }
+  }, [visitedCount, totalCount]);
+
+  const handleShare = async () => {
+    const text = `I repaired all ${totalCount} Rewinds on ${window.location.origin}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       // ignore clipboard errors
     }
@@ -38,144 +45,121 @@ export function ProgressBar() {
 
   return (
     <>
-      <div
-        className="fixed bottom-5 right-5 z-40"
-        onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
-        role="region"
-        aria-label="Exploration progress"
-      >
-        {!expanded ? (
+      {/* Expandable drawer above bottom HUD */}
+      {expanded && (
+        <div
+          className="fixed bottom-11 left-4 z-50 panel bg-surface p-4 w-72 shadow-[4px_4px_0_#07080A]"
+          style={{ fontFamily: 'var(--font-mono)' }}
+        >
+          <div className="flex items-center justify-between border-b border-line pb-2 mb-3">
+            <span className="text-xs font-bold text-fg uppercase">HUD // STATUS</span>
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              aria-label="Close HUD panel"
+              className="text-muted hover:text-fg cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <p className="text-xs text-muted mb-3">
+            {visitedCount} of {totalCount} Rewinds repaired locally.
+          </p>
           <button
             type="button"
-            onClick={() => setExpanded(true)}
-            aria-label={`${visitedCount} of ${totalCount} systems explored. Expand progress`}
-            className="relative w-14 h-14 rounded-full glass-pill flex items-center justify-center transition-transform duration-150 hover:scale-105"
-            style={{
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), 0 0 28px rgba(124, 92, 255, 0.35)',
+            onClick={() => {
+              clearVisited();
+              setExpanded(false);
             }}
+            className="w-full inline-flex items-center justify-center gap-2 border border-line-strong bg-ink px-3 py-2 text-xs text-fg hover:border-accent hover:text-accent uppercase tracking-wider cursor-pointer"
           >
-            <svg width="56" height="56" viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden="true">
-              <circle
-                cx="28"
-                cy="28"
-                r={r}
-                fill="none"
-                stroke="rgba(255,255,255,0.1)"
-                strokeWidth="3"
-              />
-              <circle
-                cx="28"
-                cy="28"
-                r={r}
-                fill="none"
-                stroke={allExplored ? 'var(--color-px-green)' : 'var(--color-cyan)'}
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
-                className="transition-[stroke-dashoffset] duration-300"
-              />
-            </svg>
-            <span className="text-xs font-semibold text-fg" style={{ fontFamily: 'var(--font-mono)' }}>
-              {visitedCount}
-            </span>
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            RESET PROGRESS
           </button>
-        ) : (
-          <div className="glass-card rounded-[28px] p-4 w-72 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-fg font-medium" style={{ fontFamily: 'var(--font-mono)' }}>
-                {visitedCount} / {totalCount} systems explored
-              </span>
-              <button
-                type="button"
-                onClick={() => setExpanded(false)}
-                className="text-[11px] text-muted hover:text-fg"
-                aria-label="Collapse progress"
-              >
-                ×
-              </button>
-            </div>
+        </div>
+      )}
 
-            <div
-              className="flex items-center gap-[2px]"
-              role="progressbar"
-              aria-valuenow={visitedCount}
-              aria-valuemin={0}
-              aria-valuemax={totalCount}
-              aria-label={`${visitedCount} of ${totalCount} systems explored`}
-            >
-              {Array.from({ length: totalCount }, (_, i) => (
-                <span
-                  key={i}
-                  className={`flex-1 h-1.5 rounded-full transition-colors duration-200 ${
-                    i < visitedCount ? 'bg-cyan' : 'bg-white/10'
-                  }`}
-                />
-              ))}
-            </div>
+      {/* Fixed bottom status strip (solid ink, mono) */}
+      <div
+        className="fixed bottom-0 inset-x-0 z-40 bg-ink border-t border-line h-10 px-4 sm:px-6 flex items-center justify-between gap-4 text-[11px]"
+        style={{ fontFamily: 'var(--font-mono)' }}
+        role="region"
+        aria-label="Rewind progress HUD"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-fg hover:text-accent font-semibold uppercase tracking-wider shrink-0 cursor-pointer"
+            aria-expanded={expanded}
+          >
+            <span>
+              [ {String(visitedCount).padStart(2, '0')}/{String(totalCount).padStart(2, '0')} REPAIRED ]
+            </span>
+            <ChevronUp className={`w-3.5 h-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+          </button>
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
-                {Math.round(ratio * 100)}% complete
-              </span>
-              <button
-                type="button"
-                onClick={clearVisited}
-                disabled={visitedCount === 0}
-                className="inline-flex items-center gap-1 rounded-full bg-white/5 hover:bg-white/10 px-2.5 py-1 text-[11px] text-secondary hover:text-fg disabled:opacity-40 transition-colors"
-              >
-                <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                Reset
-              </button>
-            </div>
+          {/* Segmented bar (1 segment per Rewind) */}
+          <div className="hidden sm:flex items-center gap-[2px]" aria-hidden="true">
+            {Array.from({ length: totalCount }, (_, i) => (
+              <span
+                key={i}
+                className={`w-1.5 h-3 ${
+                  i < visitedCount ? 'bg-accent' : 'bg-raised border border-line'
+                }`}
+              />
+            ))}
           </div>
-        )}
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0 text-muted uppercase tracking-wider">
+          <span className="hidden md:inline">DEAD PIXELS {deadPixelsFound}/8</span>
+          <span className="text-fg">/ SEARCH</span>
+        </div>
       </div>
 
+      {/* 100% Full-screen Poster Celebration */}
       {celebrating && (
         <div
-          className="fixed inset-0 z-50 bg-bg/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-ink/95 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="All systems explored supernova celebration"
+          aria-label="All pixels repaired"
         >
-          <div
-            className="glass-card max-w-md w-full rounded-[32px] p-8 text-center space-y-5"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 50% 0%, rgba(62, 230, 255, 0.22), rgba(124, 92, 255, 0.16) 45%, transparent 75%)',
-            }}
-          >
+          <div className="panel bg-surface max-w-md w-full p-6 sm:p-8 text-center">
+            <div className="hazard-stripes h-4 w-full mb-6" aria-hidden="true" />
+            <div className="flex justify-center gap-2 mb-4" aria-hidden="true">
+              <span className="w-2.5 h-2.5 bg-px-green" />
+              <span className="w-2.5 h-2.5 bg-accent" />
+              <span className="w-2.5 h-2.5 bg-px-red" />
+              <span className="w-2.5 h-2.5 bg-px-blue" />
+            </div>
             <h2
-              className="text-lg sm:text-xl text-cyan tracking-wide"
-              style={{ fontFamily: 'var(--font-hud)' }}
+              className="text-3xl sm:text-4xl font-extrabold text-fg uppercase mb-2"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
-              ALL SYSTEMS EXPLORED
+              ALL PIXELS REPAIRED
             </h2>
-
-            <p className="text-sm text-secondary">
-              Supernova unlocked — you explored all {totalCount} Rewinds for 2026.
+            <p className="text-sm text-muted mb-6" style={{ fontFamily: 'var(--font-mono)' }}>
+              {totalCount}/{totalCount} REWINDS EXPLORED
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <button
                 type="button"
-                onClick={handleCopy}
-                className="rounded-full px-5 py-2 text-xs font-medium text-accent-text hover:opacity-90 transition-opacity"
-                style={{ background: 'linear-gradient(135deg, var(--color-accent), var(--color-cyan))' }}
+                onClick={handleShare}
+                className="btn-poster btn-poster-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
-                {copied ? 'Copied!' : 'Share'}
+                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                {copied ? 'COPIED TO CLIPBOARD' : 'SHARE RESULT'}
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setCelebrating(false);
-                  setDismissed(true);
-                }}
-                className="rounded-full glass-pill px-5 py-2 text-xs font-medium text-secondary hover:text-fg"
+                onClick={() => setCelebrating(false)}
+                className="btn-poster border border-line-strong bg-ink px-5 py-2.5 text-xs text-fg uppercase tracking-wider cursor-pointer"
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
-                Close
+                CLOSE
               </button>
             </div>
           </div>
