@@ -12,24 +12,21 @@ interface DeadPixelDef {
 }
 
 const DEAD_PIXELS: DeadPixelDef[] = [
-  { id: 0, top: '8%', left: '7%', size: 2, color: 'var(--color-px-red)', flicker: true },
-  { id: 1, top: '14%', left: '84%', size: 2, color: 'var(--color-px-green)', flicker: false },
-  { id: 2, top: '21%', left: '22%', size: 3, color: 'var(--color-px-blue)', flicker: false },
-  { id: 3, top: '26%', left: '93%', size: 2, color: 'var(--color-px-white)', flicker: true },
-  { id: 4, top: '34%', left: '12%', size: 2, color: 'var(--color-px-green)', flicker: false },
-  { id: 5, top: '39%', left: '68%', size: 2, color: 'var(--color-px-red)', flicker: false },
-  { id: 6, top: '47%', left: '41%', size: 2, color: 'var(--color-bg)', flicker: false },
-  { id: 7, top: '53%', left: '89%', size: 3, color: 'var(--color-px-blue)', flicker: true },
-  { id: 8, top: '61%', left: '5%', size: 2, color: 'var(--color-px-white)', flicker: false },
-  { id: 9, top: '67%', left: '57%', size: 2, color: 'var(--color-px-red)', flicker: false },
-  { id: 10, top: '74%', left: '29%', size: 3, color: 'var(--color-px-green)', flicker: true },
-  { id: 11, top: '81%', left: '77%', size: 2, color: 'var(--color-bg)', flicker: false },
-  { id: 12, top: '88%', left: '16%', size: 2, color: 'var(--color-px-blue)', flicker: false },
-  { id: 13, top: '92%', left: '63%', size: 2, color: 'var(--color-px-white)', flicker: false },
+  { id: 0, top: '14%', left: '8%', size: 2, color: 'var(--color-px-red)', flicker: true },
+  { id: 1, top: '22%', left: '88%', size: 2, color: 'var(--color-px-green)', flicker: false },
+  { id: 2, top: '42%', left: '16%', size: 3, color: 'var(--color-px-blue)', flicker: false },
+  { id: 3, top: '58%', left: '91%', size: 2, color: 'var(--color-px-white)', flicker: true },
+  { id: 4, top: '76%', left: '11%', size: 2, color: 'var(--color-px-red)', flicker: false },
+  { id: 5, top: '87%', left: '72%', size: 3, color: 'var(--color-px-green)', flicker: true },
 ];
 
 export function SpaceBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const milkyRef = useRef<HTMLDivElement>(null);
+  const neb1Ref = useRef<HTMLDivElement>(null);
+  const neb2Ref = useRef<HTMLDivElement>(null);
+  const neb3Ref = useRef<HTMLDivElement>(null);
+
   const [foundIds, setFoundIds] = useState<number[]>(() => {
     try {
       const raw = localStorage.getItem(DEAD_PIXELS_KEY);
@@ -53,7 +50,6 @@ export function SpaceBackdrop() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Deterministic seeded PRNG for 160 stars in 3 depth layers
     let seed = 42069;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
@@ -73,6 +69,25 @@ export function SpaceBackdrop() {
         tint: rand() > 0.82 ? '#3EE6FF' : rand() > 0.7 ? '#A3A8CC' : '#F2F4FF',
       };
     });
+
+    let pointerX = 0;
+    let pointerY = 0;
+    const onPointerMove = (e: PointerEvent) => {
+      if (reduced) return;
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const onScroll = () => {
+      if (reduced) return;
+      const y = window.scrollY || 0;
+      if (milkyRef.current) milkyRef.current.style.transform = `translate3d(0, ${-y * 0.04}px, 0) rotate(-22deg)`;
+      if (neb1Ref.current) neb1Ref.current.style.transform = `translate3d(0, ${-y * 0.06}px, 0)`;
+      if (neb2Ref.current) neb2Ref.current.style.transform = `translate3d(0, ${-y * 0.09}px, 0)`;
+      if (neb3Ref.current) neb3Ref.current.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     let shootingStar: {
       x: number;
@@ -105,10 +120,13 @@ export function SpaceBackdrop() {
       const scrollY = window.scrollY || 0;
 
       for (const s of stars) {
-        const driftX = reduced ? 0 : t * (s.layer + 1) * 1.6;
+        const driftX = reduced ? 0 : t * (s.layer + 1) * 1.4;
         const parallaxY = scrollY * (s.layer + 1) * 0.04;
-        const px = ((s.x * w - driftX) % w + w) % w;
-        const py = ((s.y * h - parallaxY) % h + h) % h;
+        const cursorShiftX = reduced ? 0 : -pointerX * (s.layer + 1) * 2;
+        const cursorShiftY = reduced ? 0 : -pointerY * (s.layer + 1) * 2;
+
+        const px = (((s.x * w - driftX + cursorShiftX) % w) + w) % w;
+        const py = (((s.y * h - parallaxY + cursorShiftY) % h) + h) % h;
         const twinkle = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * s.speed + s.phase);
 
         ctx.globalAlpha = s.alpha * twinkle;
@@ -168,6 +186,8 @@ export function SpaceBackdrop() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
@@ -190,23 +210,40 @@ export function SpaceBackdrop() {
   return (
     <>
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {/* Soft off-center nebula gradients (8-14% opacity) */}
+        {/* Faint diagonal Milky Way band */}
         <div
-          className="absolute inset-0"
+          ref={milkyRef}
+          className="absolute -inset-x-1/4 top-1/4 h-72 opacity-10"
           style={{
+            transform: 'rotate(-22deg)',
             background:
-              'radial-gradient(ellipse 55% 45% at 18% 12%, rgba(124, 92, 255, 0.13), transparent 70%), radial-gradient(ellipse 50% 40% at 85% 32%, rgba(42, 90, 255, 0.10), transparent 70%), radial-gradient(ellipse 50% 45% at 30% 82%, rgba(62, 230, 255, 0.08), transparent 70%)',
+              'linear-gradient(90deg, transparent, rgba(163, 168, 204, 0.7) 35%, rgba(124, 92, 255, 0.8) 55%, rgba(62, 230, 255, 0.6) 75%, transparent)',
+            filter: 'blur(64px)',
           }}
+        />
+
+        {/* Three drifting nebula clouds (blurred 120px, 10-16% opacity) */}
+        <div
+          ref={neb1Ref}
+          className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full opacity-15"
+          style={{ background: '#7C5CFF', filter: 'blur(120px)' }}
+        />
+        <div
+          ref={neb2Ref}
+          className="absolute top-1/3 -right-28 w-[460px] h-[460px] rounded-full opacity-12"
+          style={{ background: '#3EE6FF', filter: 'blur(120px)' }}
+        />
+        <div
+          ref={neb3Ref}
+          className="absolute -bottom-32 left-1/4 w-[480px] h-[480px] rounded-full opacity-12"
+          style={{ background: '#FF5FA2', filter: 'blur(120px)' }}
         />
 
         {/* 160-star 3-layer canvas */}
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-
-        {/* 3% CRT scanlines */}
-        <div className="absolute inset-0 crt-scanlines" />
       </div>
 
-      {/* 14 deterministic clickable dead pixels */}
+      {/* 6 deterministic clickable dead pixels */}
       <div className="pointer-events-none fixed inset-0 z-10" aria-hidden="true">
         {DEAD_PIXELS.map((p) => {
           const isFound = foundIds.includes(p.id);
@@ -234,7 +271,7 @@ export function SpaceBackdrop() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-16 right-4 z-50 rounded-button border border-border-hover bg-panel/95 px-3 py-1.5 text-xs text-fg shadow-lg backdrop-blur-md"
+          className="fixed top-20 right-4 z-50 rounded-full glass-pill px-4 py-1.5 text-xs text-fg"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           {toast}

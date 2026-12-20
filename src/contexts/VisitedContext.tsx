@@ -6,6 +6,7 @@ export const VisitedContext = createContext<{
   visited: Set<string>;
   toggleVisited: (id: string) => void;
   markVisited: (id: string) => void;
+  clearVisited: () => void;
   isVisited: (id: string) => boolean;
   visitedCount: number;
   totalCount: number;
@@ -44,10 +45,14 @@ export function VisitedProvider({ children, totalCount }: { children: React.Reac
     });
   };
 
+  const clearVisited = () => {
+    setVisited(new Set());
+  };
+
   const isVisited = (id: string) => visited.has(id);
 
   return (
-    <VisitedContext.Provider value={{ visited, toggleVisited, markVisited, isVisited, visitedCount: visited.size, totalCount }}>
+    <VisitedContext.Provider value={{ visited, toggleVisited, markVisited, clearVisited, isVisited, visitedCount: visited.size, totalCount }}>
       {children}
     </VisitedContext.Provider>
   );

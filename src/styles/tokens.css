@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Space + Dead Pixels Dark Palette */
-  --color-bg: #04050D;
-  --color-panel: #0B0D1C;
-  --color-surface: #0B0D1C;
-  --color-surface-raised: #12152B;
-  --color-border: rgba(160, 170, 255, 0.14);
-  --color-border-hover: rgba(160, 170, 255, 0.35);
+  /* Deep Space Palette */
+  --color-bg: #02030A;
+  --color-bg-deep: #0A0820;
+  --color-panel: rgba(11, 13, 28, 0.65);
+  --color-surface: rgba(11, 13, 28, 0.65);
+  --color-surface-raised: rgba(18, 21, 43, 0.78);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(160, 170, 255, 0.25);
 
   --color-fg: #F2F4FF;
   --color-secondary: #A3A8CC;
   --color-muted: #6D739C;
 
   --color-accent: #7C5CFF;
-  --color-accent-hover: #8F73FF;
+  --color-accent-hover: #9175FF;
   --color-accent-text: #FFFFFF;
   --color-cyan: #3EE6FF;
 
-  /* Dead-pixel colors (pixel effects only) */
+  /* Dead-pixel colors */
   --color-px-red: #FF2A2A;
   --color-px-green: #2AFF5A;
   --color-px-blue: #2A5AFF;
@@ -33,24 +34,19 @@
 
   --color-logo-tile: #FFFFFF;
 
-  /* shadcn token aliases for TiltedGridHero & NavigationMenu */
-  --color-background: var(--color-bg);
-  --color-foreground: var(--color-fg);
-  --color-muted-foreground: var(--color-secondary);
-  --color-popover: var(--color-panel);
-  --color-popover-foreground: var(--color-fg);
-  --color-accent-foreground: var(--color-fg);
-  --color-ring: var(--color-cyan);
+  /* shadcn token aliases for NavigationMenu */
+  --color-background: #02030A;
+  --color-foreground: #F2F4FF;
+  --color-muted-foreground: #A3A8CC;
+  --color-popover: #0B0D1C;
+  --color-popover-foreground: #F2F4FF;
+  --color-accent-foreground: #F2F4FF;
+  --color-ring: #3EE6FF;
 
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-hud: 'Silkscreen', monospace;
-
-  --radius-card: 10px;
-  --radius-button: 8px;
-  --radius-input: 8px;
-  --radius-badge: 9999px;
 }
 
 @layer base {
@@ -69,7 +65,8 @@
 
   body {
     margin: 0;
-    background-color: var(--color-bg);
+    background: linear-gradient(180deg, #02030A 0%, #0A0820 50%, #02030A 100%);
+    background-attachment: fixed;
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 14px;
@@ -108,10 +105,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [class*="tgh-t-"] {
-      animation-play-state: paused !important;
-    }
-    *:not([class*="tgh-t-"]),
+    *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
@@ -131,24 +125,37 @@
   display: none;
 }
 
-/* CRT scanline overlay at 3% opacity */
-.crt-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+/* Glass panel with soft top-left inner highlight and gradient hairline mask (no hard 1px border) */
+.glass-card {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(18, 21, 43, 0.72) 0%, rgba(9, 11, 24, 0.62) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.07), 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .crt-scanlines {
-    display: none;
-  }
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-/* RGB-split glitch on main headline (400ms on load & on hover) */
+.glass-pill {
+  background: rgba(11, 13, 28, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 32px rgba(124, 92, 255, 0.14);
+}
+
+/* RGB-split glitch on main headline */
 @keyframes rgb-split-anim {
   0% { text-shadow: -1px 0 var(--color-px-red), 1px 0 var(--color-cyan); }
   25% { text-shadow: 1.5px 0 var(--color-px-red), -1.5px 0 var(--color-cyan); }
@@ -161,13 +168,8 @@
   animation: rgb-split-anim 400ms steps(2) 1;
 }
 
-.rgb-glitch-hover:hover {
-  text-shadow: -1px 0 var(--color-px-red), 1px 0 var(--color-cyan);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .rgb-glitch-load,
-  .rgb-glitch-hover:hover {
+  .rgb-glitch-load {
     animation: none;
     text-shadow: none;
   }
@@ -185,17 +187,6 @@
   animation: dead-px-flicker 4.5s steps(1) infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dead-px-flicker {
-    animation: none;
-  }
-}
-
-/* Card inner highlight */
-.space-panel {
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.06);
-}
-
 /* Popular now marquee */
 @keyframes popular-marquee {
   from { transform: translateX(0); }
@@ -210,9 +201,21 @@
   animation-play-state: paused;
 }
 
+/* Weightless card bob */
+@keyframes weightless-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-bob {
+  animation: weightless-bob 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-popular-marquee {
-    animation: none;
+  .dead-px-flicker,
+  .animate-popular-marquee,
+  .animate-bob {
+    animation: none !important;
   }
 }
 
@@ -225,4 +228,35 @@
 
 .animate-pixel-repair {
   animation: pixel-repair-flash 380ms steps(2) 1;
+}
+
+/* Orbital ring rotation */
+@keyframes orbit-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-track {
+  animation: orbit-rotate var(--orbit-duration, 48s) linear infinite;
+}
+
+.orbit-planet-upright {
+  animation: orbit-counter var(--orbit-duration, 48s) linear infinite;
+}
+
+.orbit-system:hover .orbit-track,
+.orbit-system:hover .orbit-planet-upright {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-track,
+  .orbit-planet-upright {
+    animation: none !important;
+  }
 }
