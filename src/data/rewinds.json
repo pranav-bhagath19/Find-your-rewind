@@ -148,5 +148,175 @@
     "requiresLogin": false,
     "logo": "/logos/cfviz.png",
     "addedOn": "2026-12-20"
+  },
+  {
+    "id": "github-wrap-community",
+    "name": "GitHub Wrap (Community)",
+    "url": "https://github-wrap-teal.vercel.app/",
+    "category": "dev-tools",
+    "tagline": "Public API-based 2026 commit and repository recap.",
+    "requiresLogin": false,
+    "logo": "/logos/github-wrap-community.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "devto-wrapped-26",
+    "name": "DEV.to Wrapped 2026 (Community)",
+    "url": "https://dev.to/hemapriya_kanagala/dev-wrapped-2026-a-little-year-end-surprise-for-our-community-16la",
+    "category": "community",
+    "tagline": "11-slide recap of 2026 tech articles and reactions using a public username.",
+    "requiresLogin": false,
+    "logo": "/logos/devto-wrapped-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "devtherapy-wrapped-26",
+    "name": "Devtherapy Wrapped 2026",
+    "url": "https://devtherapy.ge/wrapped",
+    "category": "dev-tools",
+    "tagline": "Developer culture and engineering recap.",
+    "requiresLogin": false,
+    "logo": "/logos/devtherapy-wrapped-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "github-octoverse",
+    "name": "GitHub Octoverse",
+    "url": "https://github.blog/news-insights/octoverse",
+    "category": "dev-tools",
+    "tagline": "Official global open-source and AI repository metrics.",
+    "requiresLogin": false,
+    "logo": "/logos/github-octoverse.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "stackoverflow-developer-survey",
+    "name": "Stack Overflow Developer Survey",
+    "url": "https://survey.stackoverflow.co",
+    "category": "dev-tools",
+    "tagline": "Official annual developer tooling, framework, and AI data.",
+    "requiresLogin": false,
+    "logo": "/logos/stackoverflow-developer-survey.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "spotify-wrapped-26",
+    "name": "Spotify Wrapped 2026",
+    "url": "https://spotify.com/wrapped",
+    "category": "platforms",
+    "tagline": "Official 2026 listening stats, trading cards, and audio twin recap.",
+    "requiresLogin": true,
+    "logo": "/logos/spotify-wrapped-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "steam-replay-26",
+    "name": "Steam Replay 2026",
+    "url": "https://store.steampowered.com/replay",
+    "category": "platforms",
+    "tagline": "Official 2026 PC gaming hours, streaks, and top-played titles.",
+    "requiresLogin": true,
+    "logo": "/logos/steam-replay-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "youtube-recap-26",
+    "name": "YouTube Recap 2026",
+    "url": "https://youtube.com",
+    "category": "platforms",
+    "tagline": "Official 2026 watch history memory box and top creator badges.",
+    "requiresLogin": true,
+    "logo": "/logos/youtube-recap-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "youtube-music-recap-26",
+    "name": "YouTube Music Recap 2026",
+    "url": "https://youtube.com",
+    "category": "platforms",
+    "tagline": "Official 2026 music streaming recap.",
+    "requiresLogin": true,
+    "logo": "/logos/youtube-music-recap-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "apple-music-replay-26",
+    "name": "Apple Music Replay 2026",
+    "url": "https://apple.com",
+    "category": "platforms",
+    "tagline": "Official 2026 Apple Music listening highlights.",
+    "requiresLogin": true,
+    "logo": "/logos/apple-music-replay-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "playstation-wrap-up-26",
+    "name": "PlayStation Wrap-Up 2026",
+    "url": "https://playstation.com",
+    "category": "platforms",
+    "tagline": "Official 2026 console gaming hours and trophy stats.",
+    "requiresLogin": true,
+    "logo": "/logos/playstation-wrap-up-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "xbox-year-in-review-26",
+    "name": "Xbox Year in Review 2026",
+    "url": "https://xbox.com",
+    "category": "platforms",
+    "tagline": "Official 2026 Xbox gaming stats and achievements.",
+    "requiresLogin": true,
+    "logo": "/logos/xbox-year-in-review-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "nintendo-switch-year-in-review-26",
+    "name": "Nintendo Switch Year in Review 2026",
+    "url": "https://nintendo.com",
+    "category": "platforms",
+    "tagline": "Official 2026 Switch playtime and favorite games.",
+    "requiresLogin": true,
+    "logo": "/logos/nintendo-switch-year-in-review-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "twitch-recap-26",
+    "name": "Twitch Recap 2026",
+    "url": "https://twitch.tv/recap",
+    "category": "platforms",
+    "tagline": "Official 2026 live stream watch hours and chat emotes.",
+    "requiresLogin": true,
+    "logo": "/logos/twitch-recap-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "duolingo-year-in-review-26",
+    "name": "Duolingo Year in Review 2026",
+    "url": "https://duolingo.com/year-in-review",
+    "category": "platforms",
+    "tagline": "Official 2026 streak, XP, and learner type recap.",
+    "requiresLogin": true,
+    "logo": "/logos/duolingo-year-in-review-26.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "yearcap-2026-tracker",
+    "name": "Yearcap 2026 Tracker",
+    "url": "https://yearcap.co/guides/year-in-review-2026",
+    "category": "dev-tools",
+    "tagline": "Live status tracker of consumer and tech 2026 recaps.",
+    "requiresLogin": false,
+    "logo": "/logos/yearcap-2026-tracker.png",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "ditto-recap-watch-26",
+    "name": "Ditto Recap Watch",
+    "url": "https://dittoditto.io/recap-watch/2026-tracker",
+    "category": "dev-tools",
+    "tagline": "Curated breakdown of 2026 year-in-review launches.",
+    "requiresLogin": false,
+    "logo": "/logos/ditto-recap-watch-26.png",
+    "addedOn": "2026-12-20"
   }
 ]
