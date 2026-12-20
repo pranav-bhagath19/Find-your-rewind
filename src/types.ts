@@ -1,4 +1,4 @@
-export type Category = 'dev-tools' | 'ai' | 'learning' | 'finance' | 'media' | 'other';
+export type Category = 'dev-tools' | 'coding' | 'platforms' | 'community' | 'other';
 
 export interface Rewind {
   id: string;
@@ -13,9 +13,8 @@ export interface Rewind {
 
 export const CATEGORIES: Record<Category, string> = {
   'dev-tools': 'Dev tools',
-  ai: 'AI',
-  learning: 'Learning',
-  finance: 'Finance',
-  media: 'Media',
+  coding: 'Coding',
+  platforms: 'Platforms',
+  community: 'Community',
   other: 'Other',
 };

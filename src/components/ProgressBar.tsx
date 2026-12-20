@@ -15,7 +15,7 @@ export function ProgressBar() {
           className="text-xs text-secondary shrink-0"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
-          telemetry: <strong className="text-fg font-medium">{visitedCount}</strong> / {totalCount} opened
+          progress: <strong className="text-fg font-medium">{visitedCount}</strong> / {totalCount} opened
         </span>
 
         <div

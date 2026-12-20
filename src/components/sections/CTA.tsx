@@ -10,7 +10,7 @@ export function CTA() {
               Missing a Rewind?
             </h2>
             <p className="mt-1 text-sm text-secondary">
-              Know a 2026 Wrapped or Year-in-Review page that isn&apos;t listed? Open a GitHub issue.
+              Know a 2026 coding recap or dev wrap-up that isn&apos;t listed? Open a GitHub issue.
             </p>
           </div>
 

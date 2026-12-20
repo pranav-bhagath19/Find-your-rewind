@@ -2,9 +2,8 @@ import type { Category } from '../types';
 
 export const CATEGORY_COLOR_VAR: Record<Category, string> = {
   'dev-tools': 'var(--color-cat-dev-tools)',
-  ai: 'var(--color-cat-ai)',
-  learning: 'var(--color-cat-learning)',
-  finance: 'var(--color-cat-finance)',
-  media: 'var(--color-cat-media)',
+  coding: 'var(--color-cat-coding)',
+  platforms: 'var(--color-cat-platforms)',
+  community: 'var(--color-cat-community)',
   other: 'var(--color-cat-other)',
 };

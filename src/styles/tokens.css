@@ -6,7 +6,7 @@
   --color-surface: #0C0D14;
   --color-surface-raised: #12141F;
   --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(129, 140, 248, 0.38);
+  --color-border-hover: rgba(59, 130, 246, 0.35);
 
   --color-fg: #F1F5F9;
   --color-secondary: #94A3B8;
@@ -15,16 +15,15 @@
   --color-accent: #6366F1;
   --color-accent-hover: #818CF8;
   --color-accent-text: #FFFFFF;
-  --color-success: #34D399;
+  --color-success: #22C55E;
   --color-warning: #FBBF24;
   --color-danger: #F87171;
 
-  /* Category starlight accents */
-  --color-cat-dev-tools: #38BDF8;
-  --color-cat-ai: #A78BFA;
-  --color-cat-learning: #FBBF24;
-  --color-cat-finance: #34D399;
-  --color-cat-media: #FB7185;
+  /* Category accents (muted dev palette) */
+  --color-cat-dev-tools: #3B82F6;
+  --color-cat-coding: #22C55E;
+  --color-cat-platforms: #D97706;
+  --color-cat-community: #818CF8;
   --color-cat-other: #94A3B8;
 
   --color-logo-tile: #FFFFFF;
@@ -103,30 +102,3 @@
   }
 }
 
-/* Deep-space nebula & dead-pixel grid */
-.space-nebula {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(99, 102, 241, 0.22), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 80% 15%, rgba(56, 189, 248, 0.1), transparent 65%);
-}
-
-.dead-pixel-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.space-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-@keyframes dead-pixel-flicker {
-  0%, 72%, 100% { opacity: 0.85; }
-  74%, 78% { opacity: 0.15; }
-  80%, 84% { opacity: 0.95; }
-}
-
-.dead-pixel-flicker {
-  animation: dead-pixel-flicker 5s steps(1) infinite;
-}

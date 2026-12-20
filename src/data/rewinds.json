@@ -1,62 +1,112 @@
 [
   {
-    "id": "example-devtools",
-    "name": "EXAMPLE — DevTool Rewind",
-    "url": "#",
+    "id": "leetcode-rewind-26",
+    "name": "LeetCode Rewind '26",
+    "url": "https://leetcode.com",
+    "category": "coding",
+    "tagline": "View your 2026 problem-solving stats, streaks, and contest rankings on the LeetCode Rewind 2026 page (available until February 28, 2027).",
+    "requiresLogin": true,
+    "logo": "/logos/leetcode-rewind-26.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "openrouter-wrapped-26",
+    "name": "OpenRouter Wrapped 2026",
+    "url": "https://openrouter.ai",
     "category": "dev-tools",
-    "tagline": "Placeholder entry. Replace with real data.",
-    "requiresLogin": false,
-    "logo": "/logos/example-devtools.svg",
-    "addedOn": "2026-12-01"
-  },
-  {
-    "id": "example-ai",
-    "name": "EXAMPLE — AI Rewind",
-    "url": "#",
-    "category": "ai",
-    "tagline": "Placeholder entry. Replace with real data.",
+    "tagline": "Top LLM models, token usage, and API habits from your account dashboard, plus the OpenRouter State of AI 2026 report.",
     "requiresLogin": true,
-    "logo": "/logos/example-ai.svg",
-    "addedOn": "2026-12-01"
+    "logo": "/logos/openrouter-wrapped-26.svg",
+    "addedOn": "2026-12-20"
   },
   {
-    "id": "example-learning",
-    "name": "EXAMPLE — Learning Rewind",
-    "url": "#",
-    "category": "learning",
-    "tagline": "Placeholder entry. Replace with real data.",
-    "requiresLogin": false,
-    "logo": "/logos/example-learning.svg",
-    "addedOn": "2026-12-01"
-  },
-  {
-    "id": "example-finance",
-    "name": "EXAMPLE — Finance Wrapped",
-    "url": "#",
-    "category": "finance",
-    "tagline": "Placeholder entry. Replace with real data.",
+    "id": "waketime-wrapped-26",
+    "name": "WakaTime Wrapped",
+    "url": "https://wakatime.com/wrapped",
+    "category": "coding",
+    "tagline": "Total hours coded, top languages, and favorite IDEs for 2026.",
     "requiresLogin": true,
-    "logo": "/logos/example-finance.svg",
-    "addedOn": "2026-12-01"
+    "logo": "/logos/waketime-wrapped-26.svg",
+    "addedOn": "2026-12-20"
   },
   {
-    "id": "example-media",
-    "name": "EXAMPLE — Media Rewind",
-    "url": "#",
-    "category": "media",
-    "tagline": "Placeholder entry. Replace with real data.",
+    "id": "raycast-wrapped-26",
+    "name": "Raycast Wrapped 2026",
+    "url": "https://raycast.com",
+    "category": "dev-tools",
+    "tagline": "Launcher productivity stats, dictation counts, and custom wallpaper — search 'Raycast Wrapped 2026' inside the Raycast app.",
     "requiresLogin": false,
-    "logo": "/logos/example-media.svg",
-    "addedOn": "2026-12-01"
+    "logo": "/logos/raycast-wrapped-26.svg",
+    "addedOn": "2026-12-20"
   },
   {
-    "id": "example-other",
-    "name": "EXAMPLE — Other Rewind",
-    "url": "#",
-    "category": "other",
-    "tagline": "Placeholder entry. Replace with real data.",
+    "id": "github-unwrapped",
+    "name": "GitHub Unwrapped (Community)",
+    "url": "https://githubunwrapped.com/",
+    "category": "dev-tools",
+    "tagline": "Personalized Remotion video of your 2026 commits and languages — open source, public stats without signing in.",
     "requiresLogin": false,
-    "logo": "/logos/example-other.svg",
-    "addedOn": "2026-12-01"
+    "logo": "/logos/github-unwrapped.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "git-wrapped",
+    "name": "Git-Wrapped (Community)",
+    "url": "https://git-wrapped.com/",
+    "category": "dev-tools",
+    "tagline": "Quick 2026 Git stats and shareable cards without signing in.",
+    "requiresLogin": false,
+    "logo": "/logos/git-wrapped.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "vercel-wrapped-26",
+    "name": "Vercel Wrapped 2026 (Community)",
+    "url": "https://vercel.com",
+    "category": "platforms",
+    "tagline": "2026 deployments, build times, and frameworks — with AI-generated roasts of your commit messages. Look for the Wrapped banner in your Vercel dashboard (community tool).",
+    "requiresLogin": true,
+    "logo": "/logos/vercel-wrapped-26.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "dev-wrapped-26",
+    "name": "DEV Wrapped 2026 (Community)",
+    "url": "https://dev.to/hemapriya_kanagala/dev-wrapped-2026-a-little-year-end-surprise-for-our-community-16la",
+    "category": "community",
+    "tagline": "11-slide recap of your 2026 articles, reactions, and tags from your public DEV username.",
+    "requiresLogin": false,
+    "logo": "/logos/dev-wrapped-26.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "cloudflare-radar-26",
+    "name": "Cloudflare Radar 2026 Year in Review",
+    "url": "https://radar.cloudflare.com",
+    "category": "platforms",
+    "tagline": "Global internet trends, AI bot vs. human traffic shifts, and top model rankings for 2026.",
+    "requiresLogin": false,
+    "logo": "/logos/cloudflare-radar-26.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "chrome-css-wrapped-26",
+    "name": "Chrome CSS Wrapped 2026",
+    "url": "https://developer.chrome.com",
+    "category": "dev-tools",
+    "tagline": "New CSS, HTML, and web UI features shipped in 2026 on Chrome for Developers.",
+    "requiresLogin": false,
+    "logo": "/logos/chrome-css-wrapped-26.svg",
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "discord-checkpoint-26",
+    "name": "Discord Checkpoint 2026",
+    "url": "https://discord.com",
+    "category": "community",
+    "tagline": "Server activity, top games, and messaging stats in your Discord profile tab (available through January 15, 2027).",
+    "requiresLogin": true,
+    "logo": "/logos/discord-checkpoint-26.svg",
+    "addedOn": "2026-12-20"
   }
 ]

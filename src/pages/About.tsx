@@ -20,7 +20,7 @@ export function About() {
           <article className="rounded-card border border-border bg-surface p-6 space-y-2">
             <h2 className="text-base font-semibold text-fg">What is this?</h2>
             <p className="text-sm text-secondary leading-relaxed">
-              Every December, developer tools, AI apps, and media platforms ship their year-in-review pages. All
+              Every year, coding tools, dev platforms, and communities ship their year-in-review pages. All
               Rewinds collects them in one place so you can find yours quickly and check them off as you go.
             </p>
           </article>
