@@ -87,7 +87,7 @@ export function Logo({ url, name, logo, category = 'other', size = 48, className
 
   return (
     <div
-      className={`shrink-0 flex items-center justify-center rounded-[8px] border border-border bg-logo-tile p-2 ${className}`}
+      className={`shrink-0 flex items-center justify-center rounded-[10px] ring-1 ring-white/20 bg-logo-tile p-2 ${className}`}
       style={{ width: size, height: size }}
     >
       <img

@@ -19,6 +19,31 @@ interface Props {
   showSearchInToolbar?: boolean;
 }
 
+function DeadPixelEmptyArt() {
+  return (
+    <div className="mx-auto grid grid-cols-6 gap-1 w-14 h-14 p-2 rounded-card border border-border bg-bg" aria-hidden="true">
+      <span className="w-1.5 h-1.5 bg-px-red" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-white/40" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-blue" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-green" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-red/70" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-white/60" />
+      <span className="w-1.5 h-1.5 bg-px-blue/60" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-white/30" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+      <span className="w-1.5 h-1.5 bg-px-green/70" />
+      <span className="w-1.5 h-1.5 bg-transparent" />
+    </div>
+  );
+}
+
 export function Finder({
   query,
   onQueryChange,
@@ -80,8 +105,8 @@ export function Finder({
           Rewind directory
         </h2>
 
-        {/* Toolbar */}
-        <div className="rounded-card border border-border bg-surface p-4 mb-6 flex flex-col gap-4">
+        {/* Sticky Glass Toolbar */}
+        <div className="sticky top-14 z-30 rounded-card border border-border bg-panel/85 backdrop-blur-md p-4 mb-6 flex flex-col gap-4 space-panel">
           {showSearchInToolbar && (
             <div className="max-w-md">
               <SearchBox value={query} onChange={onQueryChange} />
@@ -98,7 +123,7 @@ export function Finder({
               />
             ) : (
               <div className="text-xs text-secondary" style={{ fontFamily: 'var(--font-mono)' }}>
-                category: <span className="text-fg">{CATEGORIES[fixedCategory]}</span>
+                sector: <span className="text-fg">{CATEGORIES[fixedCategory]}</span>
               </div>
             )}
 
@@ -115,7 +140,7 @@ export function Finder({
                   id="sort-rewinds"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="rounded-input border border-border bg-bg px-2.5 py-1 text-xs text-fg hover:border-border-hover"
+                  className="rounded-input border border-border bg-bg px-2.5 py-1.5 text-xs text-fg hover:border-border-hover"
                 >
                   <option value="newest">Newest</option>
                   <option value="az">A–Z</option>
@@ -127,9 +152,9 @@ export function Finder({
                 role="switch"
                 aria-checked={hideVisited}
                 onClick={() => setHideVisited((v) => !v)}
-                className={`inline-flex items-center gap-2 rounded-input border px-2.5 py-1 text-xs transition-colors duration-150 ${
+                className={`inline-flex items-center gap-2 rounded-input border px-3 py-1.5 text-xs transition-colors duration-150 ${
                   hideVisited
-                    ? 'border-accent bg-accent/15 text-fg'
+                    ? 'border-accent bg-accent/20 text-fg'
                     : 'border-border bg-bg text-secondary hover:border-border-hover hover:text-fg'
                 }`}
               >
@@ -137,7 +162,7 @@ export function Finder({
               </button>
 
               <span
-                className="text-xs text-muted"
+                className="text-xs text-secondary"
                 style={{ fontFamily: 'var(--font-mono)' }}
                 aria-live="polite"
               >
@@ -149,17 +174,18 @@ export function Finder({
 
         {/* Grid or Empty State */}
         {filtered.length === 0 ? (
-          <div className="rounded-card border border-border bg-surface py-14 px-6 text-center space-y-3">
-            <h3 className="text-base font-semibold text-fg">No matching rewinds</h3>
+          <div className="rounded-card border border-border bg-panel py-16 px-6 text-center space-y-4 space-panel">
+            <DeadPixelEmptyArt />
+            <h3 className="text-base font-semibold text-fg">No signal.</h3>
             <p className="text-sm text-secondary">
-              Try a different search query or reset your active filters.
+              No rewinds match your current query or filters.
             </p>
             <button
               type="button"
               onClick={clearFilters}
               className="mt-2 inline-flex items-center rounded-button bg-accent px-4 py-2 text-xs font-medium text-accent-text hover:bg-accent-hover transition-colors"
             >
-              Clear filters
+              No signal. Clear filters
             </button>
           </div>
         ) : (
@@ -171,11 +197,11 @@ export function Finder({
             {filtered.map((r, idx) => (
               <motion.li
                 key={r.id}
-                id={r.id}
                 layout
+                className="h-full"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.16, delay: Math.min(idx * 0.03, 0.18) }}
+                transition={{ duration: 0.16, delay: Math.min(idx * 0.02, 0.18) }}
               >
                 <Card rewind={r} />
               </motion.li>

@@ -1,3 +1,4 @@
+import { CATEGORY_COLOR_VAR } from '../lib/categoryColors';
 import { CATEGORIES, type Category } from '../types';
 
 interface Props {
@@ -15,38 +16,46 @@ export function FilterChips({ active, onSelect, counts, totalCount, className = 
         type="button"
         onClick={() => onSelect(null)}
         aria-pressed={active === null}
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-badge text-xs font-medium border transition-colors duration-150 ${
-          active === null
-            ? 'bg-fg text-bg border-fg'
-            : 'bg-bg text-secondary border-border hover:border-border-hover hover:text-fg'
-        }`}
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-badge text-xs font-medium border transition-colors duration-150"
+        style={{
+          borderColor: active === null ? 'var(--color-accent)' : 'var(--color-border)',
+          backgroundColor:
+            active === null ? 'color-mix(in srgb, var(--color-accent) 18%, transparent)' : 'var(--color-bg)',
+          color: active === null ? 'var(--color-fg)' : 'var(--color-secondary)',
+        }}
       >
+        <span className="w-1.5 h-1.5 rounded-full bg-fg" aria-hidden="true" />
         <span>All</span>
         {typeof totalCount === 'number' && (
-          <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-75">
+          <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] text-secondary">
             {totalCount}
           </span>
         )}
       </button>
 
       {(Object.entries(CATEGORIES) as [Category, string][]).map(([key, label]) => {
+        const count = counts ? (counts[key] ?? 0) : null;
+        if (count === 0) return null;
         const isActive = active === key;
+        const color = CATEGORY_COLOR_VAR[key];
         return (
           <button
             key={key}
             type="button"
             onClick={() => onSelect(key)}
             aria-pressed={isActive}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-badge text-xs font-medium border transition-colors duration-150 ${
-              isActive
-                ? 'bg-accent text-accent-text border-accent'
-                : 'bg-bg text-secondary border-border hover:border-border-hover hover:text-fg'
-            }`}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-badge text-xs font-medium border transition-colors duration-150"
+            style={{
+              borderColor: isActive ? color : 'var(--color-border)',
+              backgroundColor: isActive ? `color-mix(in srgb, ${color} 18%, transparent)` : 'var(--color-bg)',
+              color: isActive ? 'var(--color-fg)' : 'var(--color-secondary)',
+            }}
           >
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
             <span>{label}</span>
-            {counts && (
-              <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] opacity-75">
-                {counts[key] ?? 0}
+            {count !== null && (
+              <span style={{ fontFamily: 'var(--font-mono)' }} className="text-[11px] text-secondary">
+                {count}
               </span>
             )}
           </button>
