@@ -28,6 +28,13 @@
 
   --color-logo-tile: #FFFFFF;
 
+  /* shadcn token aliases for TiltedGridHero */
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-fg);
+  --color-muted: var(--color-secondary);
+  --color-muted-foreground: var(--color-muted);
+  --color-border: var(--color-border);
+
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
