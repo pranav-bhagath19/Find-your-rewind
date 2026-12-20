@@ -90,9 +90,21 @@ export function Hero({ query, onQueryChange }: Props) {
     }
   };
 
+  const marqueeItems = [...featured, ...featured];
+
   return (
     <>
-      <section aria-label="Featured Rewinds">
+      <section className="relative overflow-hidden" aria-label="Featured Rewinds">
+        {/* Large soft planet / horizon glow behind bottom of hero */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-80 z-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 60% at 50% 100%, rgba(124, 92, 255, 0.28), rgba(62, 230, 255, 0.14) 45%, transparent 75%)',
+          }}
+          aria-hidden="true"
+        />
+
         <TiltedGridHero
           images={heroImages}
           speed={4}
@@ -102,21 +114,24 @@ export function Hero({ query, onQueryChange }: Props) {
           axis={52}
           curve={75}
           fade={14}
-          className="h-[640px] lg:h-[760px] w-full border-b border-border bg-background"
+          className="h-[640px] lg:h-[740px] w-full border-b border-border bg-transparent"
         >
           <div className="relative z-10 flex h-full flex-col justify-between text-center">
             {/* Top scrim + headline */}
-            <div className="bg-gradient-to-b from-bg via-bg/85 to-transparent pt-8 sm:pt-12 pb-12 px-4 sm:px-6">
+            <div className="bg-gradient-to-b from-bg via-bg/85 to-transparent pt-8 sm:pt-12 pb-14 px-4 sm:px-6">
               <div className="max-w-[1200px] mx-auto flex flex-col items-center">
                 <div
-                  className="inline-flex items-center gap-2 rounded-badge border border-border bg-surface/90 px-3 py-1 text-xs text-secondary mb-4"
+                  className="inline-flex items-center gap-2 rounded-badge border border-border bg-panel/90 px-3 py-1 text-xs text-secondary mb-4"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" aria-hidden="true" />
                   <span>Rewind 2026 · {allRewinds.length} pages</span>
                 </div>
 
-                <h1 className="max-w-3xl text-3xl sm:text-5xl font-bold leading-[1.1] bg-gradient-to-b from-[#F1F5F9] to-[#94A3B8] bg-clip-text text-transparent">
+                <h1
+                  className="max-w-3xl text-3xl sm:text-5xl font-bold leading-[1.1] text-fg rgb-glitch-load rgb-glitch-hover"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   Every Rewind 2026, in one place.
                 </h1>
 
@@ -127,7 +142,7 @@ export function Hero({ query, onQueryChange }: Props) {
             </div>
 
             {/* Bottom scrim + search + browse CTA */}
-            <div className="bg-gradient-to-t from-bg via-bg/85 to-transparent pt-12 pb-8 sm:pb-10 px-4 sm:px-6">
+            <div className="bg-gradient-to-t from-bg via-bg/85 to-transparent pt-14 pb-8 sm:pb-10 px-4 sm:px-6">
               <div className="max-w-xl mx-auto flex flex-col items-center gap-3">
                 <form onSubmit={handleSubmit} className="w-full" role="search">
                   <SearchBox
@@ -143,10 +158,10 @@ export function Hero({ query, onQueryChange }: Props) {
                 <button
                   type="button"
                   onClick={scrollToGrid}
-                  className="inline-flex items-center gap-1.5 rounded-button border border-border bg-surface/95 px-4 py-2 text-xs font-medium text-fg hover:border-border-hover hover:bg-surface-raised transition-colors duration-150"
+                  className="inline-flex items-center gap-1.5 rounded-button border border-border bg-panel/90 px-4 py-2 text-xs font-medium text-fg hover:border-border-hover hover:bg-surface-raised transition-colors duration-150"
                 >
                   <span>Browse all Rewinds</span>
-                  <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowDown className="w-3.5 h-3.5 text-cyan" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -154,34 +169,43 @@ export function Hero({ query, onQueryChange }: Props) {
         </TiltedGridHero>
       </section>
 
-      {/* Slim Popular now row */}
-      <div className="border-b border-border bg-surface/60">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 overflow-x-auto">
+      {/* Popular now auto-scrolling marquee (no native scrollbar, edge fade masks) */}
+      <div className="border-b border-border bg-panel/75 backdrop-blur-sm">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
           <span
             className="text-[11px] uppercase tracking-wider text-muted shrink-0"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             Popular now
           </span>
-          <div className="flex items-center gap-2">
-            {featured.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToCard(item.id)}
-                className="inline-flex items-center gap-2 rounded-badge border border-border bg-bg px-2.5 py-1 text-xs text-secondary hover:text-fg hover:border-border-hover transition-colors shrink-0"
-              >
-                <Logo
-                  url={item.url}
-                  name={item.name}
-                  logo={item.logo}
-                  category={item.category}
-                  size={20}
-                  className="!p-0.5 !rounded-[4px]"
-                />
-                <span className="whitespace-nowrap">{item.name}</span>
-              </button>
-            ))}
+
+          <div
+            className="flex-1 overflow-hidden no-scrollbar"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            }}
+          >
+            <div className="flex w-max gap-2.5 animate-popular-marquee">
+              {marqueeItems.map((item, idx) => (
+                <button
+                  key={`${item.id}-${idx}`}
+                  type="button"
+                  onClick={() => scrollToCard(item.id)}
+                  className="inline-flex items-center gap-2 rounded-badge border border-border bg-bg/90 px-2.5 py-1 text-xs text-secondary hover:text-fg hover:border-border-hover transition-colors shrink-0"
+                >
+                  <Logo
+                    url={item.url}
+                    name={item.name}
+                    logo={item.logo}
+                    category={item.category}
+                    size={24}
+                    className="!p-0.5 !rounded-[6px]"
+                  />
+                  <span className="whitespace-nowrap">{item.name}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
