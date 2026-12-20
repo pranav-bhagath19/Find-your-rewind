@@ -19,7 +19,11 @@ export function Card({ rewind }: Props) {
   };
 
   return (
-    <article className="relative flex flex-col justify-between h-full rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-hover hover:bg-surface-raised">
+    <article
+      id={`rewind-${rewind.id}`}
+      tabIndex={0}
+      className="relative flex flex-col justify-between h-full rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-hover hover:bg-surface-raised"
+    >
       <div className="relative z-10 flex flex-col gap-3.5">
         <div className="flex items-start justify-between gap-3">
           <Logo url={rewind.url} name={rewind.name} logo={rewind.logo} category={rewind.category} size={48} />
