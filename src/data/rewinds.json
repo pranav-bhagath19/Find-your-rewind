@@ -1,5 +1,44 @@
 [
   {
+    "id": "state-of-javascript-2026",
+    "name": "State of JavaScript 2026",
+    "brand": "Devographics",
+    "title": "State of JavaScript 2026",
+    "url": "https://2026.stateofjs.com/en-US",
+    "logoDomain": "stateofjs.com",
+    "category": "coding",
+    "tagline": "State of JavaScript 2026.",
+    "requiresLogin": false,
+    "featured": false,
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "state-of-css-2026",
+    "name": "State of CSS 2026",
+    "brand": "Devographics",
+    "title": "State of CSS 2026",
+    "url": "https://2026.stateofcss.com/en-US",
+    "logoDomain": "stateofcss.com",
+    "category": "dev-tools",
+    "tagline": "State of CSS 2026.",
+    "requiresLogin": false,
+    "featured": false,
+    "addedOn": "2026-12-20"
+  },
+  {
+    "id": "trueelo-chess-year-recap-2026",
+    "name": "TrueElo Chess Year Recap 2026",
+    "brand": "TrueElo",
+    "title": "Chess Year Recap 2026",
+    "url": "https://trueelo.app/recap",
+    "logoDomain": "trueelo.app",
+    "category": "community",
+    "tagline": "Free 2026 Chess.com and Lichess recap of games and rating.",
+    "requiresLogin": false,
+    "featured": false,
+    "addedOn": "2026-12-20"
+  },
+  {
     "id": "leetcode-rewind-26",
     "name": "LeetCode Rewind '26",
     "brand": "LeetCode",

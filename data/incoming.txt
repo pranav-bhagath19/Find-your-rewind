@@ -1,3 +1,12 @@
 # Paste one entry per line as:
 # Name | URL | optional category
 # Categories: Dev tools, Coding, Platforms, Community
+State of JavaScript 2026 | https://2026.stateofjs.com/en-US | Coding
+State of CSS 2026 | https://2026.stateofcss.com/en-US | Dev tools
+State of React 2026 | https://stateofreact.com | Coding
+JetBrains Annual Highlights 2026 | https://www.jetbrains.com/lp/annualreport-2026/ | Dev tools
+TrueElo Chess Year Recap 2026 | https://trueelo.app/recap | Community
+Google Year in Search 2026 | https://trends.withgoogle.com/year-in-search/2026/ | Platforms
+GitLab Rebased | https://rebased.gitlab.com | Dev tools
+Letterboxd Year in Review | https://letterboxd.com/yir/ | Platforms
+Monkeytype Wrapped 2026 | https://monkeytypewrapped.com/ | Coding
