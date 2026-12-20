@@ -12,6 +12,11 @@
   --color-secondary: #94A3B8;
   --color-muted: #64748B;
 
+  /* shadcn token aliases for ui components */
+  --color-background: #06060A;
+  --color-foreground: #F1F5F9;
+  --color-muted-foreground: #94A3B8;
+
   --color-accent: #6366F1;
   --color-accent-hover: #818CF8;
   --color-accent-text: #FFFFFF;
@@ -98,7 +103,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
+    *:not([class*="tgh-t-"]),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
