@@ -242,10 +242,12 @@
 }
 
 .orbit-track {
+  transform-style: preserve-3d;
   animation: orbit-rotate var(--orbit-duration, 48s) linear infinite;
 }
 
 .orbit-planet-upright {
+  transform-style: preserve-3d;
   animation: orbit-counter var(--orbit-duration, 48s) linear infinite;
 }
 

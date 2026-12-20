@@ -85,13 +85,13 @@ export function Hero({ query, onQueryChange }: Props) {
   const planets = isMobile ? featured.slice(0, 5) : featured.slice(0, 8);
   const ringConfigs = isMobile
     ? [
-        { radius: 92, duration: '34s', items: planets.slice(0, 2) },
-        { radius: 138, duration: '50s', items: planets.slice(2, 5) },
+        { radius: 92, duration: '34s', offset: 35, items: planets.slice(0, 2) },
+        { radius: 138, duration: '50s', offset: 145, items: planets.slice(2, 5) },
       ]
     : [
-        { radius: 130, duration: '36s', items: planets.slice(0, 2) },
-        { radius: 205, duration: '52s', items: planets.slice(2, 5) },
-        { radius: 280, duration: '70s', items: planets.slice(5, 8) },
+        { radius: 130, duration: '36s', offset: 25, items: planets.slice(0, 2) },
+        { radius: 205, duration: '52s', offset: 140, items: planets.slice(2, 5) },
+        { radius: 280, duration: '70s', offset: 255, items: planets.slice(5, 8) },
       ];
 
   const planetSize = isMobile ? 54 : 72;
@@ -194,7 +194,7 @@ export function Hero({ query, onQueryChange }: Props) {
                   style={{ '--orbit-duration': ring.duration, transformStyle: 'preserve-3d' } as React.CSSProperties}
                 >
                   {ring.items.map((item, idx) => {
-                    const angle = (360 / ring.items.length) * idx;
+                    const angle = ring.offset + (360 / ring.items.length) * idx;
                     return (
                       <div
                         key={item.id}
@@ -225,7 +225,7 @@ export function Hero({ query, onQueryChange }: Props) {
                               className="transition-transform duration-200 group-hover:scale-110"
                             />
                             <span
-                              className="px-2 py-0.5 rounded-full glass-pill text-[10px] text-fg/90 whitespace-nowrap opacity-90 group-hover:opacity-100"
+                              className="px-2 py-0.5 rounded-full glass-pill text-[10px] text-fg/90 whitespace-nowrap max-w-[115px] truncate opacity-90 group-hover:opacity-100"
                               style={{ fontFamily: 'var(--font-mono)' }}
                             >
                               {getShortName(item.name)}
