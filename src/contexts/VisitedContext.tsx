@@ -5,6 +5,7 @@ const VISITED_KEY = 'all-rewinds-visited';
 export const VisitedContext = createContext<{
   visited: Set<string>;
   toggleVisited: (id: string) => void;
+  markVisited: (id: string) => void;
   isVisited: (id: string) => boolean;
   visitedCount: number;
   totalCount: number;
@@ -34,10 +35,19 @@ export function VisitedProvider({ children, totalCount }: { children: React.Reac
     });
   };
 
+  const markVisited = (id: string) => {
+    setVisited((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
+
   const isVisited = (id: string) => visited.has(id);
 
   return (
-    <VisitedContext.Provider value={{ visited, toggleVisited, isVisited, visitedCount: visited.size, totalCount }}>
+    <VisitedContext.Provider value={{ visited, toggleVisited, markVisited, isVisited, visitedCount: visited.size, totalCount }}>
       {children}
     </VisitedContext.Provider>
   );

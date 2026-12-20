@@ -1,55 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dead Pixels + OpenRouter-Wrapped Space Dark Palette */
-  --color-bg: #06060A;
-  --color-surface: #0C0D14;
-  --color-surface-raised: #12141F;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(59, 130, 246, 0.35);
+  /* Space + Dead Pixels Dark Palette */
+  --color-bg: #04050D;
+  --color-panel: #0B0D1C;
+  --color-surface: #0B0D1C;
+  --color-surface-raised: #12152B;
+  --color-border: rgba(160, 170, 255, 0.14);
+  --color-border-hover: rgba(160, 170, 255, 0.35);
 
-  --color-fg: #F1F5F9;
-  --color-secondary: #94A3B8;
-  --color-muted: #64748B;
+  --color-fg: #F2F4FF;
+  --color-secondary: #A3A8CC;
+  --color-muted: #6D739C;
 
-  /* shadcn token aliases for ui components */
-  --color-background: #06060A;
-  --color-foreground: #F1F5F9;
-  --color-muted-foreground: #94A3B8;
-
-  --color-accent: #6366F1;
-  --color-accent-hover: #818CF8;
+  --color-accent: #7C5CFF;
+  --color-accent-hover: #8F73FF;
   --color-accent-text: #FFFFFF;
-  --color-success: #22C55E;
-  --color-warning: #FBBF24;
-  --color-danger: #F87171;
+  --color-cyan: #3EE6FF;
 
-  /* Category accents (muted dev palette) */
-  --color-cat-dev-tools: #3B82F6;
-  --color-cat-coding: #22C55E;
-  --color-cat-platforms: #D97706;
-  --color-cat-community: #818CF8;
-  --color-cat-other: #94A3B8;
+  /* Dead-pixel colors (pixel effects only) */
+  --color-px-red: #FF2A2A;
+  --color-px-green: #2AFF5A;
+  --color-px-blue: #2A5AFF;
+  --color-px-white: #FFFFFF;
+
+  /* Category colors */
+  --color-cat-dev-tools: #3EE6FF;
+  --color-cat-coding: #7C5CFF;
+  --color-cat-platforms: #FFB02E;
+  --color-cat-community: #FF5FA2;
+  --color-cat-other: #6D739C;
 
   --color-logo-tile: #FFFFFF;
 
   /* shadcn token aliases for TiltedGridHero & NavigationMenu */
   --color-background: var(--color-bg);
   --color-foreground: var(--color-fg);
-  --color-muted: var(--color-secondary);
-  --color-muted-foreground: var(--color-muted);
-  --color-border: var(--color-border);
-  --color-popover: var(--color-surface);
+  --color-muted-foreground: var(--color-secondary);
+  --color-popover: var(--color-panel);
   --color-popover-foreground: var(--color-fg);
   --color-accent-foreground: var(--color-fg);
-  --color-ring: var(--color-accent-hover);
+  --color-ring: var(--color-cyan);
 
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-hud: 'Silkscreen', monospace;
 
-  --radius-card: 8px;
-  --radius-button: 6px;
-  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-button: 8px;
+  --radius-input: 8px;
   --radius-badge: 9999px;
 }
 
@@ -81,6 +81,7 @@
   h2,
   h3,
   h4 {
+    font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
 
@@ -102,7 +103,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-hover);
+    outline: 2px solid var(--color-cyan) !important;
     outline-offset: 2px;
   }
 
@@ -121,3 +122,107 @@
   }
 }
 
+/* Hide scrollbars cleanly */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* CRT scanline overlay at 3% opacity */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines {
+    display: none;
+  }
+}
+
+/* RGB-split glitch on main headline (400ms on load & on hover) */
+@keyframes rgb-split-anim {
+  0% { text-shadow: -1px 0 var(--color-px-red), 1px 0 var(--color-cyan); }
+  25% { text-shadow: 1.5px 0 var(--color-px-red), -1.5px 0 var(--color-cyan); }
+  50% { text-shadow: -1px 0 var(--color-px-red), 1px 0 var(--color-cyan); }
+  75% { text-shadow: 1px 0 var(--color-px-red), -1px 0 var(--color-cyan); }
+  100% { text-shadow: 0 0 transparent; }
+}
+
+.rgb-glitch-load {
+  animation: rgb-split-anim 400ms steps(2) 1;
+}
+
+.rgb-glitch-hover:hover {
+  text-shadow: -1px 0 var(--color-px-red), 1px 0 var(--color-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgb-glitch-load,
+  .rgb-glitch-hover:hover {
+    animation: none;
+    text-shadow: none;
+  }
+}
+
+/* Dead pixel irregular flicker */
+@keyframes dead-px-flicker {
+  0%, 62%, 100% { opacity: 1; }
+  64%, 68% { opacity: 0.1; }
+  70%, 73% { opacity: 0.9; }
+  75%, 77% { opacity: 0.2; }
+}
+
+.dead-px-flicker {
+  animation: dead-px-flicker 4.5s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dead-px-flicker {
+    animation: none;
+  }
+}
+
+/* Card inner highlight */
+.space-panel {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Popular now marquee */
+@keyframes popular-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-popular-marquee {
+  animation: popular-marquee 42s linear infinite;
+}
+
+.animate-popular-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-popular-marquee {
+    animation: none;
+  }
+}
+
+/* Card repair pixel flash */
+@keyframes pixel-repair-flash {
+  0% { transform: scale(1); background-color: var(--color-px-white); }
+  50% { transform: scale(2.2); background-color: var(--color-px-green); }
+  100% { transform: scale(1); background-color: var(--color-px-green); }
+}
+
+.animate-pixel-repair {
+  animation: pixel-repair-flash 380ms steps(2) 1;
+}

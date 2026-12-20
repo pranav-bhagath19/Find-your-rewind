@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { VisitedProvider } from './contexts/VisitedContext';
 import rewinds from './data/rewinds.json';
+import { SpaceBackdrop } from './components/SpaceBackdrop';
 import { Home } from './pages/Home';
 import { Category } from './pages/Category';
 import { Submit } from './pages/Submit';
@@ -13,6 +14,7 @@ export function App() {
       <VisitedProvider totalCount={rewinds.length}>
         <BrowserRouter>
           <div className="relative min-h-screen flex flex-col bg-bg text-fg">
+            <SpaceBackdrop />
             <div className="relative z-10 flex flex-col min-h-screen">
               <Routes>
                 <Route path="/" element={<Home />} />
