@@ -171,6 +171,7 @@ export function Finder({
             {filtered.map((r, idx) => (
               <motion.li
                 key={r.id}
+                id={r.id}
                 layout
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
