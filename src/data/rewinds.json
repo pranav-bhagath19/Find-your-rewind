@@ -6,6 +6,7 @@
     "category": "coding",
     "tagline": "Personalized 2026 problem-solving and contest recap.",
     "requiresLogin": true,
+    "featured": true,
     "logo": "/logos/leetcode-rewind-26.png",
     "addedOn": "2026-12-20"
   },
@@ -16,6 +17,7 @@
     "category": "dev-tools",
     "tagline": "Personalized 2026 LLM usage and model recap.",
     "requiresLogin": true,
+    "featured": true,
     "logo": "/logos/openrouter-universe.png",
     "addedOn": "2026-12-20"
   },
@@ -26,6 +28,7 @@
     "category": "dev-tools",
     "tagline": "Interactive 2026 global AI usage and token report.",
     "requiresLogin": false,
+    "featured": true,
     "logo": "/logos/openrouter-state-of-ai-26.png",
     "addedOn": "2026-12-20"
   },
@@ -36,6 +39,7 @@
     "category": "coding",
     "tagline": "Personalized 2026 IDE, language, and coding hours recap.",
     "requiresLogin": true,
+    "featured": true,
     "logo": "/logos/waketime-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
@@ -46,6 +50,7 @@
     "category": "dev-tools",
     "tagline": "Interactive 2026 web platform and CSS feature recap.",
     "requiresLogin": false,
+    "featured": true,
     "logo": "/logos/chrome-css-wrapped-26.png",
     "addedOn": "2026-12-20"
   },
@@ -56,6 +61,7 @@
     "category": "platforms",
     "tagline": "Interactive 2026 internet traffic, security, and AI bot trends.",
     "requiresLogin": false,
+    "featured": true,
     "logo": "/logos/cloudflare-radar-26.png",
     "addedOn": "2026-12-20"
   },
@@ -66,6 +72,7 @@
     "category": "dev-tools",
     "tagline": "No-login 2026 commit, streak, and language recap.",
     "requiresLogin": false,
+    "featured": true,
     "logo": "/logos/git-wrapped.png",
     "addedOn": "2026-12-20"
   },
@@ -76,6 +83,7 @@
     "category": "dev-tools",
     "tagline": "Open-source 2026 scrollable GitHub year-in-review.",
     "requiresLogin": true,
+    "featured": true,
     "logo": "/logos/git-rewind.png",
     "addedOn": "2026-12-20"
   },

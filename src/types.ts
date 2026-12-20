@@ -8,6 +8,8 @@ export interface Rewind {
   tagline: string;
   requiresLogin: boolean;
   logo?: string;
+  featured?: boolean;
+  tile?: string;
   addedOn: string;
 }
 
